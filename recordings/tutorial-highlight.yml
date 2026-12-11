@@ -1,0 +1,28 @@
+# The tutorial tutorials/highlight. The program of the tutorial highlights
+# a Go file in a terminal. The recorder builds it as the command highlight.
+title: The program of the tutorial highlights a Go file
+size: 100x22
+files:
+  area.go: |
+    package shapes
+
+    import "math"
+
+    // Circle is a circle with a radius.
+    type Circle struct {
+    	Radius float64 `json:"radius"`
+    }
+
+    // Area returns the area of c.
+    func (c Circle) Area() float64 {
+    	return math.Pi * c.Radius * c.Radius
+    }
+steps:
+  - type: highlight
+  - wait: "$ "
+  - sleep: 1.5s
+  - type: highlight area.go
+  - wait: "$ "
+  - sleep: 2.5s
+downloads:
+  - area.go

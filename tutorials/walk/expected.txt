@@ -1,0 +1,22 @@
+"id" = 7 (number)
+"tags" = ["go", "parser"] (array)
+"draft" = false (false)
+
+document "{\"id\": 7, \"tags\": [\"go\", \"parser\"], \"draft\": false}"
+  object "{\"id\": 7, \"tags\": [\"go\", \"parser\"], \"draft\": false}"
+    pair "\"id\": 7"
+      key: string "\"id\""
+        string_content "id"
+      value: number "7"
+    pair "\"tags\": [\"go\", \"parser\"]"
+      key: string "\"tags\""
+        string_content "tags"
+      value: array "[\"go\", \"parser\"]"
+        string "\"go\""
+          string_content "go"
+        string "\"parser\""
+          string_content "parser"
+    pair "\"draft\": false"
+      key: string "\"draft\""
+        string_content "draft"
+      value: false "false"

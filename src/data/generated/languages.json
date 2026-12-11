@@ -1,0 +1,496 @@
+{
+  "version": "0.8.2",
+  "languages": [
+    {
+      "name": "bash",
+      "aliases": [
+        "sh",
+        "shell",
+        "zsh"
+      ],
+      "extensions": [
+        ".sh",
+        ".bash",
+        ".zsh",
+        ".bashrc",
+        ".bash_profile",
+        ".profile",
+        ".zshrc"
+      ],
+      "package": "github.com/xo/transit/grammars/bash",
+      "source": "https://github.com/tree-sitter/tree-sitter-bash",
+      "group": "Programming languages",
+      "sample": "#!/usr/bin/env bash\n# Count the lines of each file.\nset -euo pipefail\n\ncount() {\n  local file=\"$1\"\n  wc -l \u003c \"$file\"\n}\n\nfor f in \"${@:-.}\"/*.go; do\n  if [[ -f $f ]]; then\n    printf '%s: %d\\n' \"$f\" \"$(count \"$f\")\"\n  fi\ndone\nexport TOTAL=42\n"
+    },
+    {
+      "name": "c",
+      "aliases": [
+        "h"
+      ],
+      "extensions": [
+        ".c",
+        ".h"
+      ],
+      "package": "github.com/xo/transit/grammars/c",
+      "source": "https://github.com/tree-sitter/tree-sitter-c",
+      "group": "Programming languages",
+      "sample": "#include \u003cstdio.h\u003e\n#define MAX 16\n\n/* A point on the plane. */\ntypedef struct {\n\tint x, y;\n} point;\n\nstatic int sum(const point *p, size_t n) {\n\tint total = 0;\n\tfor (size_t i = 0; i \u003c n; i++) {\n\t\ttotal += p[i].x * p[i].y; // area\n\t}\n\treturn total;\n}\n\nint main(void) {\n\tpoint pts[MAX] = {{1, 2}, {3, 4}};\n\tprintf(\"%d\\n\", sum(pts, 2));\n\treturn 0;\n}\n"
+    },
+    {
+      "name": "clickhouse",
+      "aliases": [
+        "ch"
+      ],
+      "extensions": [
+        ".clickhouse"
+      ],
+      "package": "github.com/xo/transit/grammars/clickhouse",
+      "source": "https://github.com/xo/transit",
+      "group": "SQL",
+      "sample": "-- Daily page views for the last week.\nCREATE TABLE IF NOT EXISTS hits\n(\n    event_date Date,\n    url String,\n    user_id UInt64\n)\nENGINE = MergeTree\nORDER BY (event_date, url);\n\nSELECT event_date, count() AS views, uniq(user_id) AS users\nFROM hits\nWHERE event_date \u003e= today() - 7\nGROUP BY event_date\nORDER BY event_date\nLIMIT 10;\n"
+    },
+    {
+      "name": "cpp",
+      "aliases": [
+        "c++",
+        "cc",
+        "cxx"
+      ],
+      "extensions": [
+        ".cc",
+        ".cpp",
+        ".cxx",
+        ".c++",
+        ".hpp",
+        ".hxx",
+        ".hh",
+        ".h++"
+      ],
+      "package": "github.com/xo/transit/grammars/cpp",
+      "source": "https://github.com/tree-sitter/tree-sitter-cpp",
+      "group": "Programming languages",
+      "sample": "#include \u003cstring\u003e\n#include \u003cvector\u003e\n\nnamespace geo {\n\n// A named shape.\ntemplate \u003ctypename T\u003e\nclass Shape {\npublic:\n\texplicit Shape(std::string name) : name_(std::move(name)) {}\n\tvirtual ~Shape() = default;\n\tvirtual T area() const = 0;\n\tconst std::string \u0026name() const noexcept { return name_; }\n\nprivate:\n\tstd::string name_;\n};\n\nauto total(const std::vector\u003cShape\u003cdouble\u003e *\u003e \u0026v) -\u003e double {\n\tdouble sum = 0.0;\n\tfor (auto *s : v) sum += s-\u003earea();\n\treturn sum;\n}\n\n} // namespace geo\n"
+    },
+    {
+      "name": "cql",
+      "aliases": [
+        "cassandra",
+        "scylla",
+        "scylladb"
+      ],
+      "extensions": [
+        ".cql"
+      ],
+      "package": "github.com/xo/transit/grammars/cql",
+      "source": "https://github.com/shotover/tree-sitter-cql",
+      "group": "SQL",
+      "sample": "CREATE KEYSPACE IF NOT EXISTS shop\n  WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 3};\n\nCREATE TABLE IF NOT EXISTS shop.logins (\n  user_id uuid,\n  at timestamp,\n  ip inet,\n  PRIMARY KEY (user_id, at)\n) WITH CLUSTERING ORDER BY (at DESC);\n\nINSERT INTO shop.logins (user_id, at, ip)\n  VALUES (5132b130-ae79-11e4-ab27-0800200c9a66, '2026-12-02', '10.0.0.1');\n\nSELECT at, ip FROM shop.logins\n  WHERE user_id = 5132b130-ae79-11e4-ab27-0800200c9a66 LIMIT 5;\n"
+    },
+    {
+      "name": "cypher",
+      "aliases": [
+        "neo4j"
+      ],
+      "extensions": [
+        ".cypher",
+        ".cyp"
+      ],
+      "package": "github.com/xo/transit/grammars/neo4j",
+      "source": "https://github.com/taekwombo/tree-sitter-cypher",
+      "group": "Other query languages",
+      "sample": "// Friends of friends that Alice does not know yet.\nMATCH (alice:Person {name: 'Alice'})-[:KNOWS]-\u003e(friend)-[:KNOWS]-\u003e(fof)\nWHERE NOT (alice)-[:KNOWS]-\u003e(fof) AND fof \u003c\u003e alice\nRETURN fof.name AS name, count(friend) AS mutual\nORDER BY mutual DESC\nLIMIT 10\n"
+    },
+    {
+      "name": "duckdb",
+      "aliases": [],
+      "extensions": [
+        ".duckdb"
+      ],
+      "package": "github.com/xo/transit/grammars/duckdb",
+      "source": "https://github.com/xo/transit",
+      "group": "SQL",
+      "sample": "-- Read a CSV file and summarize it.\nCREATE TABLE trips AS\n    SELECT * FROM read_csv('trips.csv', header = true);\n\nSELECT\n    date_trunc('month', pickup_at) AS month,\n    count(*) AS trips,\n    round(avg(fare), 2) AS mean_fare\nFROM trips\nWHERE fare \u003e 0\nGROUP BY ALL\nORDER BY month;\n"
+    },
+    {
+      "name": "ejs",
+      "aliases": [],
+      "extensions": [
+        ".ejs"
+      ],
+      "package": "github.com/xo/transit/grammars/embeddedtemplate",
+      "source": "https://github.com/tree-sitter/tree-sitter-embedded-template",
+      "group": "Markup and templates",
+      "sample": "\u003cul\u003e\n\u003c%# A list of the users %\u003e\n\u003c% users.forEach(function (user) { %\u003e\n  \u003cli class=\"user\"\u003e\u003c%= user.name %\u003e\u003c/li\u003e\n\u003c% }) %\u003e\n\u003c/ul\u003e\n"
+    },
+    {
+      "name": "erb",
+      "aliases": [
+        "embedded_template",
+        "embeddedtemplate"
+      ],
+      "extensions": [
+        ".erb"
+      ],
+      "package": "github.com/xo/transit/grammars/embeddedtemplate",
+      "source": "https://github.com/tree-sitter/tree-sitter-embedded-template",
+      "group": "Markup and templates",
+      "sample": "\u003cul\u003e\n\u003c%# A list of the users %\u003e\n\u003c% users.each do |user| %\u003e\n  \u003cli class=\"user\"\u003e\u003c%= user.name %\u003e\u003c/li\u003e\n\u003c% end %\u003e\n\u003c/ul\u003e\n\u003c%- if admin -%\u003e\n  \u003ca href=\"/admin\"\u003eAdmin\u003c/a\u003e\n\u003c%- end -%\u003e\n"
+    },
+    {
+      "name": "go",
+      "aliases": [
+        "golang"
+      ],
+      "extensions": [
+        ".go"
+      ],
+      "package": "github.com/xo/transit/grammars/go",
+      "source": "https://github.com/tree-sitter/tree-sitter-go",
+      "group": "Programming languages",
+      "sample": "// Package shapes measures shapes.\npackage shapes\n\nimport (\n\t\"fmt\"\n\t\"math\"\n)\n\n// Circle is a circle with a radius.\ntype Circle struct {\n\tRadius float64 `json:\"radius\"`\n}\n\n// Area returns the area of c.\nfunc (c Circle) Area() float64 {\n\treturn math.Pi * c.Radius * c.Radius\n}\n\nfunc Describe(shapes ...interface{ Area() float64 }) string {\n\tvar total float64\n\tfor i, s := range shapes {\n\t\ttotal += s.Area()\n\t\t_ = i\n\t}\n\treturn fmt.Sprintf(\"total: %.2f, ok=%t\", total, true)\n}\n"
+    },
+    {
+      "name": "graphql",
+      "aliases": [
+        "gql"
+      ],
+      "extensions": [
+        ".graphql",
+        ".graphqls",
+        ".gql"
+      ],
+      "package": "github.com/xo/transit/grammars/graphql",
+      "source": "https://github.com/bkegley/tree-sitter-graphql",
+      "group": "Other query languages",
+      "sample": "# The latest posts of a user.\nquery UserPosts($id: ID!, $first: Int = 10) {\n  user(id: $id) {\n    name\n    posts(first: $first) {\n      edges {\n        node {\n          id\n          title\n          publishedAt\n        }\n      }\n    }\n  }\n}\n"
+    },
+    {
+      "name": "html",
+      "aliases": [
+        "htm",
+        "xhtml"
+      ],
+      "extensions": [
+        ".html",
+        ".htm",
+        ".xhtml"
+      ],
+      "package": "github.com/xo/transit/grammars/html",
+      "source": "https://github.com/tree-sitter/tree-sitter-html",
+      "group": "Markup and templates",
+      "sample": "\u003c!DOCTYPE html\u003e\n\u003chtml lang=\"en\"\u003e\n\u003chead\u003e\n  \u003cmeta charset=\"utf-8\"\u003e\n  \u003ctitle\u003eShapes \u0026amp; colors\u003c/title\u003e\n  \u003cstyle\u003ebody { color: #333; }\u003c/style\u003e\n\u003c/head\u003e\n\u003cbody\u003e\n  \u003c!-- the main list --\u003e\n  \u003cul id=\"shapes\" class=\"list\"\u003e\n    \u003cli data-sides=\"3\"\u003eTriangle\u003c/li\u003e\n    \u003cli data-sides=\"4\" hidden\u003eSquare\u003c/li\u003e\n  \u003c/ul\u003e\n  \u003cscript\u003edocument.title = \"ready\";\u003c/script\u003e\n\u003c/body\u003e\n\u003c/html\u003e\n"
+    },
+    {
+      "name": "java",
+      "aliases": [],
+      "extensions": [
+        ".java"
+      ],
+      "package": "github.com/xo/transit/grammars/java",
+      "source": "https://github.com/tree-sitter/tree-sitter-java",
+      "group": "Programming languages",
+      "sample": "package geo;\n\nimport java.util.List;\n\n/** A shape with an area. */\npublic abstract class Shape implements Comparable\u003cShape\u003e {\n    private static final int SIDES = 0;\n    protected final String name;\n\n    protected Shape(String name) {\n        this.name = name;\n    }\n\n    public abstract double area();\n\n    @Override\n    public int compareTo(Shape other) {\n        return Double.compare(area(), other.area());\n    }\n\n    public static double total(List\u003c? extends Shape\u003e shapes) {\n        return shapes.stream().mapToDouble(Shape::area).sum();\n    }\n}\n"
+    },
+    {
+      "name": "javascript",
+      "aliases": [
+        "js",
+        "jsx",
+        "node",
+        "mjs",
+        "cjs"
+      ],
+      "extensions": [
+        ".js",
+        ".mjs",
+        ".cjs",
+        ".jsx"
+      ],
+      "package": "github.com/xo/transit/grammars/javascript",
+      "source": "https://github.com/tree-sitter/tree-sitter-javascript",
+      "group": "Programming languages",
+      "sample": "import { readFile } from \"node:fs/promises\";\n\n// Shapes by name.\nconst SHAPES = new Map([[\"square\", 4], [\"triangle\", 3]]);\n\nexport class Shape {\n  #name;\n  constructor(name) {\n    this.#name = name;\n  }\n  get sides() {\n    return SHAPES.get(this.#name) ?? 0;\n  }\n}\n\nexport async function load(path, { strict = false } = {}) {\n  const text = await readFile(path, \"utf8\");\n  const names = text.split(/\\s+/).filter(Boolean);\n  if (strict \u0026\u0026 names.length === 0) throw new Error(`empty: ${path}`);\n  return names.map((n) =\u003e new Shape(n));\n}\n"
+    },
+    {
+      "name": "jsdoc",
+      "aliases": [],
+      "extensions": [],
+      "package": "github.com/xo/transit/grammars/jsdoc",
+      "source": "https://github.com/tree-sitter/tree-sitter-jsdoc",
+      "group": "Markup and templates",
+      "sample": "/**\n * Loads the shapes of a file, as {@link Shape} values.\n *\n * @param {string} path The path of the file.\n * @param {Object} [options] The options.\n * @param {boolean} options.strict Fail on an empty file.\n * @returns {Promise\u003cShape[]\u003e} The shapes.\n * @throws {Error} When the file is empty.\n */\n"
+    },
+    {
+      "name": "json",
+      "aliases": [],
+      "extensions": [
+        ".json",
+        ".prettierrc",
+        ".babelrc",
+        ".eslintrc"
+      ],
+      "package": "github.com/xo/transit/grammars/json",
+      "source": "https://github.com/tree-sitter/tree-sitter-json",
+      "group": "Markup and templates",
+      "sample": "{\n  \"name\": \"shapes\",\n  \"version\": \"1.2.0\",\n  \"private\": true,\n  \"sides\": [3, 4, 5.5, -1e3],\n  \"owner\": null,\n  \"scripts\": {\n    \"test\": \"go test ./...\",\n    \"escape\": \"a \\\"quoted\\\" word\\n\"\n  }\n}\n"
+    },
+    {
+      "name": "mysql",
+      "aliases": [
+        "mariadb"
+      ],
+      "extensions": [
+        ".mysql"
+      ],
+      "package": "github.com/xo/transit/grammars/mysql",
+      "source": "https://github.com/xo/transit",
+      "group": "SQL",
+      "sample": "/*!40101 SET NAMES utf8mb4 */;\nUSE `shop`;\n\n-- The orders of each customer, with a running total.\nCREATE TABLE IF NOT EXISTS `orders` (\n  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,\n  `customer_id` INT UNSIGNED NOT NULL,\n  `total` DECIMAL(10, 2) DEFAULT 0.00,\n  `placed` DATETIME DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (`id`),\n  KEY `idx_customer` (`customer_id`),\n  CONSTRAINT `fk_customer` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;\n\nSET @since = '2026-01-01', @@session.sql_mode = 'TRADITIONAL';\n\nWITH recent AS (\n  SELECT o.customer_id, o.total, o.placed\n    FROM orders AS o\n   WHERE o.placed \u003e= @since AND o.total \u003e 0x10\n)\nSELECT c.name, r.total,\n       sum(r.total) OVER (PARTITION BY c.id ORDER BY r.placed) AS running,\n       CASE WHEN r.total \u003e 100 THEN 'big' ELSE N'small' END AS size\n  FROM recent r\n  JOIN customers c ON c.id = r.customer_id\n GROUP BY c.name, r.total WITH ROLLUP\n ORDER BY running DESC\n LIMIT 10, 20;\n\nINSERT INTO orders (customer_id, total) VALUES (1, 9.99), (2, 1.5e2)\n  ON DUPLICATE KEY UPDATE total = total + VALUES(total); # merge\n\nCREATE PROCEDURE close_month (IN cutoff DATE)\nBEGIN\n  DECLARE done INT DEFAULT FALSE;\n  DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE;\n  IF cutoff IS NULL THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'no cutoff';\n  END IF;\n  DELETE FROM orders WHERE placed \u003c cutoff LIMIT 1000;\nEND;\n\nGRANT SELECT, INSERT ON shop.* TO 'app'@'%';\n"
+    },
+    {
+      "name": "oracle",
+      "aliases": [
+        "plsql",
+        "pl/sql"
+      ],
+      "extensions": [
+        ".pls",
+        ".pks",
+        ".pkb",
+        ".pck"
+      ],
+      "package": "github.com/xo/transit/grammars/oracle",
+      "source": "https://github.com/xo/transit",
+      "group": "SQL",
+      "sample": "-- Raise the salary of each employee of a department.\nCREATE OR REPLACE PROCEDURE raise_salaries (\n  p_dept_id IN NUMBER,\n  p_percent IN NUMBER DEFAULT 5\n) AS\nBEGIN\n  UPDATE employees\n     SET salary = salary * (1 + p_percent / 100)\n   WHERE department_id = p_dept_id;\n  DBMS_OUTPUT.PUT_LINE(SQL%ROWCOUNT || ' rows updated');\nEND;\n/\n"
+    },
+    {
+      "name": "php",
+      "aliases": [],
+      "extensions": [
+        ".php",
+        ".phtml"
+      ],
+      "package": "github.com/xo/transit/grammars/php/php",
+      "source": "https://github.com/tree-sitter/tree-sitter-php",
+      "group": "Programming languages",
+      "sample": "\u003c!DOCTYPE html\u003e\n\u003ch1\u003e\u003c?= htmlspecialchars($title) ?\u003e\u003c/h1\u003e\n\u003c?php\ndeclare(strict_types=1);\n\nnamespace App\\Geo;\n\n/** A shape with an area. */\nfinal class Circle implements Shape\n{\n    public const PI = 3.14159;\n\n    public function __construct(private float $radius) {}\n\n    public function area(): float\n    {\n        return self::PI * $this-\u003eradius ** 2;\n    }\n}\n\n$shapes = [new Circle(1.5), new Circle(2)];\necho \"total: \" . array_sum(array_map(fn($s) =\u003e $s-\u003earea(), $shapes)), \"\\n\";\n"
+    },
+    {
+      "name": "php_only",
+      "aliases": [
+        "phponly"
+      ],
+      "extensions": [],
+      "package": "github.com/xo/transit/grammars/php/phponly",
+      "source": "https://github.com/tree-sitter/tree-sitter-php",
+      "group": "Programming languages",
+      "sample": "declare(strict_types=1);\n\nnamespace App\\Geo;\n\n/** A shape with an area. */\nfinal class Circle implements Shape\n{\n    public const PI = 3.14159;\n\n    public function __construct(private float $radius) {}\n\n    public function area(): float\n    {\n        return self::PI * $this-\u003eradius ** 2;\n    }\n}\n\n$shapes = [new Circle(1.5), new Circle(2)];\necho \"total: \" . array_sum(array_map(fn($s) =\u003e $s-\u003earea(), $shapes)), \"\\n\";\n"
+    },
+    {
+      "name": "plpgsql",
+      "aliases": [],
+      "extensions": [],
+      "package": "github.com/xo/transit/grammars/postgres/plpgsql",
+      "source": "https://github.com/xo/transit",
+      "group": "SQL",
+      "sample": "DECLARE\n  total numeric := 0;\n  r record;\nBEGIN\n  FOR r IN SELECT amount FROM payments WHERE customer_id = $1 LOOP\n    total := total + r.amount;\n  END LOOP;\n  IF total \u003e 1000 THEN\n    RAISE NOTICE 'big spender: %', $1;\n  END IF;\n  RETURN total;\nEND;\n"
+    },
+    {
+      "name": "postgres",
+      "aliases": [
+        "postgresql",
+        "pgsql",
+        "pg"
+      ],
+      "extensions": [
+        ".pgsql"
+      ],
+      "package": "github.com/xo/transit/grammars/postgres/postgres",
+      "source": "https://github.com/xo/transit",
+      "group": "SQL",
+      "sample": "-- The orders of the last 30 days, with a running total.\nCREATE TABLE IF NOT EXISTS orders (\n  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  customer_id bigint NOT NULL REFERENCES customers (id),\n  total numeric(10, 2) DEFAULT 0,\n  tags text[] DEFAULT '{}',\n  placed timestamptz DEFAULT now()\n);\n\nWITH recent AS (\n  SELECT o.customer_id, o.total, o.placed\n    FROM orders AS o\n   WHERE o.placed \u003e now() - interval '30 days'\n)\nSELECT c.name, r.total::numeric(10, 2) AS total,\n       sum(r.total) OVER (PARTITION BY c.id ORDER BY r.placed) AS running\n  FROM recent r\n  JOIN customers c ON c.id = r.customer_id\n WHERE c.region = $1 AND NOT c.closed\n ORDER BY running DESC\n LIMIT 10;\n\n/* Keep the time of the last change. */\nCREATE FUNCTION touch() RETURNS trigger AS $$\nBEGIN\n  IF NEW.total \u003c 0 THEN\n    RAISE EXCEPTION 'negative total: %', NEW.total;\n  END IF;\n  NEW.placed := now();\n  RETURN NEW;\nEND;\n$$ LANGUAGE plpgsql;\n\nCREATE TRIGGER orders_touch BEFORE UPDATE ON orders\n  FOR EACH ROW EXECUTE FUNCTION touch();\n"
+    },
+    {
+      "name": "python",
+      "aliases": [
+        "py",
+        "python3"
+      ],
+      "extensions": [
+        ".py",
+        ".pyi",
+        ".pyw"
+      ],
+      "package": "github.com/xo/transit/grammars/python",
+      "source": "https://github.com/tree-sitter/tree-sitter-python",
+      "group": "Programming languages",
+      "sample": "\"\"\"Measure shapes.\"\"\"\nfrom dataclasses import dataclass\nimport math\n\n\n@dataclass(frozen=True)\nclass Circle:\n    radius: float = 1.0\n\n    def area(self) -\u003e float:\n        return math.pi * self.radius ** 2\n\n\ndef total(*shapes: Circle, strict: bool = False) -\u003e float:\n    # Sum the areas.\n    if strict and not shapes:\n        raise ValueError(f\"no shapes: {len(shapes)}\")\n    return sum(s.area() for s in shapes)\n\n\nmatch total(Circle(2), Circle(0.5)):\n    case float(x) if x \u003e 10:\n        print(\"big\", x, None, True)\n"
+    },
+    {
+      "name": "ruby",
+      "aliases": [
+        "rb"
+      ],
+      "extensions": [
+        ".rb",
+        ".rake",
+        ".gemspec",
+        ".ru",
+        "Rakefile",
+        "Gemfile",
+        "Guardfile",
+        "Vagrantfile"
+      ],
+      "package": "github.com/xo/transit/grammars/ruby",
+      "source": "https://github.com/tree-sitter/tree-sitter-ruby",
+      "group": "Programming languages",
+      "sample": "# Measure shapes.\nrequire \"json\"\n\nmodule Geo\n  class Circle\n    attr_reader :radius\n    PI = 3.14159\n\n    def initialize(radius = 1.0)\n      @radius = radius\n    end\n\n    def area\n      PI * @radius**2\n    end\n  end\n\n  def self.total(*shapes, strict: false)\n    raise ArgumentError, \"no shapes\" if strict \u0026\u0026 shapes.empty?\n    shapes.sum(\u0026:area)\n  end\nend\n\nputs \"total: #{Geo.total(Geo::Circle.new(2))}\", nil, true\n"
+    },
+    {
+      "name": "rust",
+      "aliases": [
+        "rs"
+      ],
+      "extensions": [
+        ".rs"
+      ],
+      "package": "github.com/xo/transit/grammars/rust",
+      "source": "https://github.com/tree-sitter/tree-sitter-rust",
+      "group": "Programming languages",
+      "sample": "use std::fmt;\n\n/// A circle with a radius.\n#[derive(Debug, Clone, Copy)]\npub struct Circle {\n    radius: f64,\n}\n\nimpl Circle {\n    pub const fn new(radius: f64) -\u003e Self {\n        Self { radius }\n    }\n}\n\nimpl fmt::Display for Circle {\n    fn fmt(\u0026self, f: \u0026mut fmt::Formatter\u003c'_\u003e) -\u003e fmt::Result {\n        write!(f, \"circle({})\", self.radius)\n    }\n}\n\npub fn total\u003c'a\u003e(shapes: impl Iterator\u003cItem = \u0026'a Circle\u003e) -\u003e f64 {\n    // Sum the areas.\n    shapes.map(|c| std::f64::consts::PI * c.radius.powi(2)).sum()\n}\n"
+    },
+    {
+      "name": "sparql",
+      "aliases": [
+        "rq"
+      ],
+      "extensions": [
+        ".sparql",
+        ".rq"
+      ],
+      "package": "github.com/xo/transit/grammars/sparql",
+      "source": "https://github.com/GordianDziwis/tree-sitter-sparql",
+      "group": "Other query languages",
+      "sample": "# Cities with more than a million people.\nPREFIX wd: \u003chttp://www.wikidata.org/entity/\u003e\nPREFIX wdt: \u003chttp://www.wikidata.org/prop/direct/\u003e\n\nSELECT ?city ?population\nWHERE {\n  ?city wdt:P31 wd:Q515 ;\n        wdt:P1082 ?population .\n  FILTER (?population \u003e 1000000)\n}\nORDER BY DESC(?population)\nLIMIT 10\n"
+    },
+    {
+      "name": "sql",
+      "aliases": [],
+      "extensions": [
+        ".sql"
+      ],
+      "package": "github.com/xo/transit/grammars/sql",
+      "source": "https://github.com/xo/transit",
+      "group": "SQL",
+      "sample": "-- The top customers of the last month.\nSELECT c.name, SUM(o.total) AS spent\n  FROM orders o\n  JOIN customers c ON c.id = o.customer_id\n WHERE o.created_at \u003e CURRENT_DATE - INTERVAL '30' DAY\n GROUP BY c.name\nHAVING SUM(o.total) \u003e 100\n ORDER BY spent DESC\n LIMIT 10;\n"
+    },
+    {
+      "name": "sqlite3",
+      "aliases": [
+        "sqlite"
+      ],
+      "extensions": [
+        ".sqlite3"
+      ],
+      "package": "github.com/xo/transit/grammars/sqlite3",
+      "source": "https://github.com/xo/transit",
+      "group": "SQL",
+      "sample": "-- A table of notes, with full text search.\nCREATE TABLE IF NOT EXISTS notes (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  title TEXT NOT NULL,\n  body TEXT,\n  created_at TEXT DEFAULT (datetime('now'))\n);\n\nINSERT INTO notes (title, body) VALUES ('hello', 'the first note');\n\nSELECT id, title, created_at\n  FROM notes\n WHERE title LIKE 'h%'\n ORDER BY created_at DESC\n LIMIT 5;\n"
+    },
+    {
+      "name": "sqlserver",
+      "aliases": [
+        "mssql",
+        "tsql",
+        "t-sql"
+      ],
+      "extensions": [
+        ".tsql"
+      ],
+      "package": "github.com/xo/transit/grammars/sqlserver",
+      "source": "https://github.com/xo/transit",
+      "group": "SQL",
+      "sample": "-- Orders of a customer, with a running total.\nCREATE OR ALTER PROCEDURE dbo.CustomerOrders\n    @CustomerId INT\nAS\nBEGIN\n    SET NOCOUNT ON;\n    SELECT TOP (10) o.OrderId, o.Total,\n           SUM(o.Total) OVER (ORDER BY o.OrderDate) AS RunningTotal\n      FROM dbo.Orders AS o\n     WHERE o.CustomerId = @CustomerId\n     ORDER BY o.OrderDate DESC;\nEND;\nGO\n"
+    },
+    {
+      "name": "surrealql",
+      "aliases": [
+        "surrealdb",
+        "surql"
+      ],
+      "extensions": [
+        ".surql",
+        ".surrealql"
+      ],
+      "package": "github.com/xo/transit/grammars/surrealdb",
+      "source": "https://github.com/surrealdb/surrealql-tree-sitter",
+      "group": "Other query languages",
+      "sample": "-- People and the posts that they wrote.\nCREATE person:tobie SET name = 'Tobie', tags = ['rust', 'go'];\nRELATE person:tobie-\u003ewrote-\u003epost:one SET at = time::now();\n\nSELECT name, -\u003ewrote-\u003epost.* AS posts\nFROM person\nWHERE 'rust' IN tags\nORDER BY name;\n"
+    },
+    {
+      "name": "trino",
+      "aliases": [
+        "presto",
+        "athena"
+      ],
+      "extensions": [
+        ".trino"
+      ],
+      "package": "github.com/xo/transit/grammars/trino",
+      "source": "https://github.com/xo/transit",
+      "group": "SQL",
+      "sample": "-- Sales by region, from two catalogs.\nSELECT r.name AS region,\n       sum(s.amount) AS sales,\n       approx_distinct(s.customer_id) AS customers\nFROM hive.sales.orders AS s\nJOIN postgresql.public.regions AS r ON r.id = s.region_id\nWHERE s.order_date \u003e= DATE '2026-01-01'\nGROUP BY r.name\nORDER BY sales DESC\nLIMIT 10;\n"
+    },
+    {
+      "name": "tsx",
+      "aliases": [],
+      "extensions": [
+        ".tsx"
+      ],
+      "package": "github.com/xo/transit/grammars/typescript/tsx",
+      "source": "https://github.com/tree-sitter/tree-sitter-typescript",
+      "group": "Programming languages",
+      "sample": "import { useState } from \"react\";\n\n// A list of shapes.\ntype Props = { names: string[]; title?: string };\n\nexport function Shapes({ names, title = \"Shapes\" }: Props) {\n  const [count, setCount] = useState\u003cnumber\u003e(0);\n  return (\n    \u003csection className=\"shapes\"\u003e\n      \u003ch1\u003e{title}\u003c/h1\u003e\n      \u003cul\u003e\n        {names.map((n) =\u003e (\n          \u003cli key={n} onClick={() =\u003e setCount(count + 1)}\u003e\n            {n}\n          \u003c/li\u003e\n        ))}\n      \u003c/ul\u003e\n    \u003c/section\u003e\n  );\n}\n"
+    },
+    {
+      "name": "typescript",
+      "aliases": [
+        "ts",
+        "mts",
+        "cts"
+      ],
+      "extensions": [
+        ".ts",
+        ".mts",
+        ".cts"
+      ],
+      "package": "github.com/xo/transit/grammars/typescript/typescript",
+      "source": "https://github.com/tree-sitter/tree-sitter-typescript",
+      "group": "Programming languages",
+      "sample": "import type { Readable } from \"node:stream\";\n\n// A shape with an area.\nexport interface Shape {\n  readonly name: string;\n  area(): number;\n}\n\nenum Kind { Circle = \"circle\", Square = \"square\" }\n\nexport class Circle implements Shape {\n  readonly name = Kind.Circle;\n  constructor(private radius: number = 1) {}\n  area(): number {\n    return Math.PI * this.radius ** 2;\n  }\n}\n\nexport function total\u003cT extends Shape\u003e(shapes: T[], strict?: boolean): number {\n  if (strict \u0026\u0026 shapes.length === 0) throw new Error(`empty: ${shapes}`);\n  return shapes.reduce((sum, s) =\u003e sum + s.area(), 0);\n}\n"
+    },
+    {
+      "name": "usql",
+      "aliases": [],
+      "extensions": [],
+      "package": "github.com/xo/transit/grammars/usql",
+      "source": "https://github.com/xo/transit",
+      "group": "SQL",
+      "sample": "-- Connect, set variables and run a report.\n\\c postgres://user@localhost/shop\n\\set limit 10\n\\set table orders\n\\timing on\n\n/* the top customers */\nselect c.name, sum(o.total)::numeric(10,2) as spent\n  from :\"table\" o\n  join customers c on c.id = o.customer_id\n where o.created_at \u003e now() - interval '30 days'\n   and c.region = :'region'\n group by c.name\n order by spent desc\n limit :limit \\gx\n\ncreate function touch() returns trigger as $$\nbegin new.updated_at := now(); return new; end;\n$$ language plpgsql;\n\n\\if :{?region}\n  \\echo -n 'region:' :region\n\\else\n  \\warn \"no region set\"\n\\endif\n\\dt+ public.ord* \\\\ select 1;\n\\o | gzip \u003e `date +%F`.out\n\\pset border 2\n"
+    },
+    {
+      "name": "yql",
+      "aliases": [
+        "ydb"
+      ],
+      "extensions": [
+        ".yql"
+      ],
+      "package": "github.com/xo/transit/grammars/ydb",
+      "source": "https://github.com/udovin/tree-sitter-yql",
+      "group": "Other query languages",
+      "sample": "-- Series and their episodes.\n$min_rating = 7.5;\n\nSELECT s.title AS series, COUNT(*) AS episodes\nFROM series AS s\nJOIN episodes AS e ON e.series_id = s.series_id\nWHERE s.rating \u003e= $min_rating\nGROUP BY s.title\nORDER BY episodes DESC\nLIMIT 10;\n"
+    }
+  ]
+}

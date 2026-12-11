@@ -1,0 +1,95 @@
+---
+// Starlight's head, with what the site adds for search engines and agents
+// (D10, D11): the link to the Markdown twin of the page, and structured data
+// as JSON-LD. The home page describes the source code of transit, the page of
+// the command describes the command, and every other page has the
+// breadcrumbs of its group. The scripts play the
+// recordings of a page and copy the code blocks that transit colors.
+import Default from "@astrojs/starlight/components/Head.astro";
+import { groups } from "../lib/twins";
+
+const site = Astro.site ?? new URL("https://transit.xoxo.sh");
+const route = Astro.locals.starlightRoute;
+const id = route.entry.id;
+const path = Astro.url.pathname.replace(/\/$/, "");
+const twin = (path === "" ? "/index" : path) + ".md";
+const pageURL = new URL(Astro.url.pathname, site).href;
+
+let data: object;
+if (path === "") {
+  data = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": new URL("/#website", site).href,
+        name: "transit",
+        url: site.href,
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": new URL("/#transit", site).href,
+        name: "transit",
+        description: route.entry.data.description,
+        url: site.href,
+        codeRepository: "https://github.com/xo/transit",
+        programmingLanguage: "Go",
+        runtimePlatform: "Go 1.27.1 or later",
+        license: "https://opensource.org/license/mit",
+        keywords: [
+          "tree-sitter",
+          "Go",
+          "parser",
+          "incremental parsing",
+          "syntax highlighting",
+          "no cgo",
+        ],
+      },
+    ],
+  };
+} else if (id === "start/command") {
+  data = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "transit",
+    description: route.entry.data.description,
+    url: pageURL,
+    applicationCategory: "DeveloperApplication",
+    operatingSystem: "Linux, macOS, Windows",
+    downloadUrl: "https://github.com/xo/transit/releases",
+    installUrl: new URL("/start/install/", site).href,
+    license: "https://opensource.org/license/mit",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    isPartOf: { "@id": new URL("/#transit", site).href },
+  };
+} else {
+  const group = groups.find(([, dir]) => id.startsWith(dir + "/"));
+  data = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "transit", item: site.href },
+      ...(group ? [{ "@type": "ListItem", position: 2, name: group[0] }] : []),
+      {
+        "@type": "ListItem",
+        position: group ? 3 : 2,
+        name: route.entry.data.title,
+        item: pageURL,
+      },
+    ],
+  };
+}
+const json = JSON.stringify(data).replaceAll("<", "\\u003c");
+---
+
+<Default>
+  <slot />
+</Default>
+{id !== "404" && (
+  <link rel="alternate" type="text/markdown" href={twin} title="This page as Markdown" />
+)}
+<script type="application/ld+json" set:html={json} />
+<script>
+  import "../scripts/cast.ts";
+  import "../scripts/code.ts";
+</script>

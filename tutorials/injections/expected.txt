@@ -1,0 +1,4 @@
+depth 0 postgres ["CREATE FUNCTION touch() RETURNS trigger AS $$\nBEGIN\n  NEW.placed := now();\n  RETURN NEW;\nEND;\n$$ LANGUAGE plpgsql;"]
+depth 1 plpgsql  ["BEGIN\n  NEW.placed := now();\n  RETURN NEW;\nEND;"]
+depth 2 postgres ["now()"]
+depth 2 postgres ["NEW"]

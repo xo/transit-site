@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="876" height="282" viewBox="0 0 876 282">
+<rect width="100%" height="100%" fill="#808080"/>
+<style>text{font-family:"DejaVu Sans Mono",Menlo,Consolas,monospace;font-size:13px;white-space:pre}</style>
+<g><rect x="16.0" y="16.0" width="414.0" height="250.0" rx="4" fill="#282c34"/>
+<text x="28.0" y="41.0" fill="#abb2bf" opacity="0.6" xml:space="preserve">sparql · onedark</text>
+<text y="63.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf"># Cities with more than a million people.</tspan></text>
+<text y="80.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">PREFIX wd: &lt;http://www.wikidata.org/entity/&gt;</tspan></text>
+<text y="97.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">PREFIX wdt: &lt;http://www.wikidata.org/prop/direct/&gt;</tspan></text>
+<text y="114.0" xml:space="preserve"></text>
+<text y="131.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">SELECT ?city ?population</tspan></text>
+<text y="148.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">WHERE {</tspan></text>
+<text y="165.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">  ?city wdt:P31 wd:Q515 ;</tspan></text>
+<text y="182.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">        wdt:P1082 ?population .</tspan></text>
+<text y="199.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">  FILTER (?population &gt; 1000000)</tspan></text>
+<text y="216.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">}</tspan></text>
+<text y="233.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">ORDER BY DESC(?population)</tspan></text>
+<text y="250.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">LIMIT 10</tspan></text>
+</g>
+<g><rect x="446.0" y="16.0" width="414.0" height="250.0" rx="4" fill="#f7f7f7"/>
+<text x="458.0" y="41.0" fill="#000000" opacity="0.6" xml:space="preserve">sparql · github</text>
+<text y="63.0" xml:space="preserve"><tspan x="458.0" fill="#000000"># Cities with more than a million people.</tspan></text>
+<text y="80.0" xml:space="preserve"><tspan x="458.0" fill="#000000">PREFIX wd: &lt;http://www.wikidata.org/entity/&gt;</tspan></text>
+<text y="97.0" xml:space="preserve"><tspan x="458.0" fill="#000000">PREFIX wdt: &lt;http://www.wikidata.org/prop/direct/&gt;</tspan></text>
+<text y="114.0" xml:space="preserve"></text>
+<text y="131.0" xml:space="preserve"><tspan x="458.0" fill="#000000">SELECT ?city ?population</tspan></text>
+<text y="148.0" xml:space="preserve"><tspan x="458.0" fill="#000000">WHERE {</tspan></text>
+<text y="165.0" xml:space="preserve"><tspan x="458.0" fill="#000000">  ?city wdt:P31 wd:Q515 ;</tspan></text>
+<text y="182.0" xml:space="preserve"><tspan x="458.0" fill="#000000">        wdt:P1082 ?population .</tspan></text>
+<text y="199.0" xml:space="preserve"><tspan x="458.0" fill="#000000">  FILTER (?population &gt; 1000000)</tspan></text>
+<text y="216.0" xml:space="preserve"><tspan x="458.0" fill="#000000">}</tspan></text>
+<text y="233.0" xml:space="preserve"><tspan x="458.0" fill="#000000">ORDER BY DESC(?population)</tspan></text>
+<text y="250.0" xml:space="preserve"><tspan x="458.0" fill="#000000">LIMIT 10</tspan></text>
+</g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="642" height="265" viewBox="0 0 642 265">
+<rect width="100%" height="100%" fill="#808080"/>
+<style>text{font-family:"DejaVu Sans Mono",Menlo,Consolas,monospace;font-size:13px;white-space:pre}</style>
+<g><rect x="16.0" y="16.0" width="297.0" height="233.0" rx="4" fill="#282c34"/>
+<text x="28.0" y="41.0" fill="#abb2bf" opacity="0.6" xml:space="preserve">json · onedark</text>
+<text y="63.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">{</tspan></text>
+<text y="80.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">  </tspan><tspan x="43.6" fill="#98c379">&#34;name&#34;</tspan><tspan x="90.4" fill="#abb2bf">: </tspan><tspan x="106.0" fill="#98c379">&#34;shapes&#34;</tspan><tspan x="168.4" fill="#abb2bf">,</tspan></text>
+<text y="97.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">  </tspan><tspan x="43.6" fill="#98c379">&#34;version&#34;</tspan><tspan x="113.8" fill="#abb2bf">: </tspan><tspan x="129.4" fill="#98c379">&#34;1.2.0&#34;</tspan><tspan x="184.0" fill="#abb2bf">,</tspan></text>
+<text y="114.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">  </tspan><tspan x="43.6" fill="#98c379">&#34;private&#34;</tspan><tspan x="113.8" fill="#abb2bf">: </tspan><tspan x="129.4" fill="#d19a66">true</tspan><tspan x="160.6" fill="#abb2bf">,</tspan></text>
+<text y="131.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">  </tspan><tspan x="43.6" fill="#98c379">&#34;sides&#34;</tspan><tspan x="98.2" fill="#abb2bf">: [</tspan><tspan x="121.6" fill="#d19a66">3</tspan><tspan x="129.4" fill="#abb2bf">, </tspan><tspan x="145.0" fill="#d19a66">4</tspan><tspan x="152.8" fill="#abb2bf">, </tspan><tspan x="168.4" fill="#d19a66">5.5</tspan><tspan x="191.8" fill="#abb2bf">, </tspan><tspan x="207.4" fill="#d19a66">-1e3</tspan><tspan x="238.6" fill="#abb2bf">],</tspan></text>
+<text y="148.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">  </tspan><tspan x="43.6" fill="#98c379">&#34;owner&#34;</tspan><tspan x="98.2" fill="#abb2bf">: </tspan><tspan x="113.8" fill="#d19a66">null</tspan><tspan x="145.0" fill="#abb2bf">,</tspan></text>
+<text y="165.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">  </tspan><tspan x="43.6" fill="#98c379">&#34;scripts&#34;</tspan><tspan x="113.8" fill="#abb2bf">: {</tspan></text>
+<text y="182.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">    </tspan><tspan x="59.2" fill="#98c379">&#34;test&#34;</tspan><tspan x="106.0" fill="#abb2bf">: </tspan><tspan x="121.6" fill="#98c379">&#34;go test ./...&#34;</tspan><tspan x="238.6" fill="#abb2bf">,</tspan></text>
+<text y="199.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">    </tspan><tspan x="59.2" fill="#98c379">&#34;escape&#34;</tspan><tspan x="121.6" fill="#abb2bf">: </tspan><tspan x="137.2" fill="#98c379">&#34;a </tspan><tspan x="160.6" fill="#61afef">\&#34;</tspan><tspan x="176.2" fill="#98c379">quoted</tspan><tspan x="223.0" fill="#61afef">\&#34;</tspan><tspan x="238.6" fill="#98c379"> word</tspan><tspan x="277.6" fill="#61afef">\n</tspan><tspan x="293.2" fill="#98c379">&#34;</tspan></text>
+<text y="216.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">  }</tspan></text>
+<text y="233.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">}</tspan></text>
+</g>
+<g><rect x="329.0" y="16.0" width="297.0" height="233.0" rx="4" fill="#f7f7f7"/>
+<text x="341.0" y="41.0" fill="#000000" opacity="0.6" xml:space="preserve">json · github</text>
+<text y="63.0" xml:space="preserve"><tspan x="341.0" fill="#000000">{</tspan></text>
+<text y="80.0" xml:space="preserve"><tspan x="341.0" fill="#000000">  </tspan><tspan x="356.6" fill="#0a3069">&#34;name&#34;</tspan><tspan x="403.4" fill="#000000">: </tspan><tspan x="419.0" fill="#0a3069">&#34;shapes&#34;</tspan><tspan x="481.4" fill="#000000">,</tspan></text>
+<text y="97.0" xml:space="preserve"><tspan x="341.0" fill="#000000">  </tspan><tspan x="356.6" fill="#0a3069">&#34;version&#34;</tspan><tspan x="426.8" fill="#000000">: </tspan><tspan x="442.4" fill="#0a3069">&#34;1.2.0&#34;</tspan><tspan x="497.0" fill="#000000">,</tspan></text>
+<text y="114.0" xml:space="preserve"><tspan x="341.0" fill="#000000">  </tspan><tspan x="356.6" fill="#0a3069">&#34;private&#34;</tspan><tspan x="426.8" fill="#000000">: </tspan><tspan x="442.4" fill="#cf222e">true</tspan><tspan x="473.6" fill="#000000">,</tspan></text>
+<text y="131.0" xml:space="preserve"><tspan x="341.0" fill="#000000">  </tspan><tspan x="356.6" fill="#0a3069">&#34;sides&#34;</tspan><tspan x="411.2" fill="#000000">: [</tspan><tspan x="434.6" fill="#0550ae">3</tspan><tspan x="442.4" fill="#000000">, </tspan><tspan x="458.0" fill="#0550ae">4</tspan><tspan x="465.8" fill="#000000">, </tspan><tspan x="481.4" fill="#0550ae">5.5</tspan><tspan x="504.8" fill="#000000">, </tspan><tspan x="520.4" fill="#0550ae">-1e3</tspan><tspan x="551.6" fill="#000000">],</tspan></text>
+<text y="148.0" xml:space="preserve"><tspan x="341.0" fill="#000000">  </tspan><tspan x="356.6" fill="#0a3069">&#34;owner&#34;</tspan><tspan x="411.2" fill="#000000">: </tspan><tspan x="426.8" fill="#cf222e">null</tspan><tspan x="458.0" fill="#000000">,</tspan></text>
+<text y="165.0" xml:space="preserve"><tspan x="341.0" fill="#000000">  </tspan><tspan x="356.6" fill="#0a3069">&#34;scripts&#34;</tspan><tspan x="426.8" fill="#000000">: {</tspan></text>
+<text y="182.0" xml:space="preserve"><tspan x="341.0" fill="#000000">    </tspan><tspan x="372.2" fill="#0a3069">&#34;test&#34;</tspan><tspan x="419.0" fill="#000000">: </tspan><tspan x="434.6" fill="#0a3069">&#34;go test ./...&#34;</tspan><tspan x="551.6" fill="#000000">,</tspan></text>
+<text y="199.0" xml:space="preserve"><tspan x="341.0" fill="#000000">    </tspan><tspan x="372.2" fill="#0a3069">&#34;escape&#34;</tspan><tspan x="434.6" fill="#000000">: </tspan><tspan x="450.2" fill="#0a3069">&#34;a </tspan><tspan x="473.6" fill="#0a3069">\&#34;</tspan><tspan x="489.2" fill="#0a3069">quoted</tspan><tspan x="536.0" fill="#0a3069">\&#34;</tspan><tspan x="551.6" fill="#0a3069"> word</tspan><tspan x="590.6" fill="#0a3069">\n</tspan><tspan x="606.2" fill="#0a3069">&#34;</tspan></text>
+<text y="216.0" xml:space="preserve"><tspan x="341.0" fill="#000000">  }</tspan></text>
+<text y="233.0" xml:space="preserve"><tspan x="341.0" fill="#000000">}</tspan></text>
+</g>
+</svg>

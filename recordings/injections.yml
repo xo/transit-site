@@ -1,0 +1,26 @@
+# The page guides/sql. A file of PostgreSQL with a function in PL/pgSQL and
+# a function in PL/Python. The grammar of PostgreSQL gives each body to the
+# grammar of its language, and transit colors each one.
+title: Code inside SQL, highlighted with the grammar of its language
+size: 100x26
+files:
+  functions.sql: |
+    CREATE FUNCTION touch() RETURNS trigger AS $$
+    BEGIN
+      NEW.updated := now();
+      RETURN NEW;
+    END;
+    $$ LANGUAGE plpgsql;
+
+    CREATE FUNCTION slug(title text) RETURNS text AS $$
+      import re
+      return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+    $$ LANGUAGE plpython3u;
+
+    DO $$ BEGIN RAISE NOTICE 'ready'; END $$;
+steps:
+  - type: transit -l postgres functions.sql
+  - wait: "$ "
+  - sleep: 3s
+downloads:
+  - functions.sql

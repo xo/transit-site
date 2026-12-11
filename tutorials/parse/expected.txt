@@ -1,0 +1,2 @@
+(document (object (pair key: (string (string_content)) value: (string (string_content))) (pair key: (string (string_content)) value: (array (number) (number)))))
+kind document, bytes 0 to 35, 1 children, error false

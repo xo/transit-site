@@ -1,0 +1,28 @@
+# The page guides/command. The flags of the command: a style, the line
+# numbers and the background, the standard input, and the output as HTML.
+title: The flags of the command transit
+size: 100x26
+files:
+  fib.py: |
+    def fib(n: int) -> int:
+        """Return the n-th Fibonacci number."""
+        a, b = 0, 1
+        for _ in range(n):
+            a, b = b, a + b
+        return a
+
+    print([fib(i) for i in range(10)])
+steps:
+  - type: transit -s github -b -n fib.py
+  - wait: "$ "
+  - sleep: 2s
+  - type: cat fib.py | transit --filename fib.py -s catppuccin-mocha
+  - wait: "$ "
+  - sleep: 2s
+  - type: clear
+  - wait: "$ "
+  - type: transit -f html fib.py | head -8
+  - wait: "$ "
+  - sleep: 2.5s
+downloads:
+  - fib.py

@@ -1,0 +1,3 @@
+before: (document (array (number) (number)))
+after:  (document (array (number) (number) (string (string_content))))
+changed: bytes 5 to 14 ", \"three\""

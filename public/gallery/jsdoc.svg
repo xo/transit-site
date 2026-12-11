@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="985" height="231" viewBox="0 0 985 231">
+<rect width="100%" height="100%" fill="#808080"/>
+<style>text{font-family:"DejaVu Sans Mono",Menlo,Consolas,monospace;font-size:13px;white-space:pre}</style>
+<g><rect x="16.0" y="16.0" width="468.6" height="199.0" rx="4" fill="#282c34"/>
+<text x="28.0" y="41.0" fill="#abb2bf" opacity="0.6" xml:space="preserve">jsdoc · onedark</text>
+<text y="63.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">/**</tspan></text>
+<text y="80.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf"> * Loads the shapes of a file, as {</tspan><tspan x="301.0" fill="#c678dd">@link</tspan><tspan x="340.0" fill="#abb2bf"> Shape} values.</tspan></text>
+<text y="97.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf"> *</tspan></text>
+<text y="114.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf"> * </tspan><tspan x="51.4" fill="#c678dd">@param</tspan><tspan x="98.2" fill="#abb2bf"> {</tspan><tspan x="113.8" fill="#e5c07b">string</tspan><tspan x="160.6" fill="#abb2bf">} path The path of the file.</tspan></text>
+<text y="131.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf"> * </tspan><tspan x="51.4" fill="#c678dd">@param</tspan><tspan x="98.2" fill="#abb2bf"> {</tspan><tspan x="113.8" fill="#e5c07b">Object</tspan><tspan x="160.6" fill="#abb2bf">} [options] The options.</tspan></text>
+<text y="148.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf"> * </tspan><tspan x="51.4" fill="#c678dd">@param</tspan><tspan x="98.2" fill="#abb2bf"> {</tspan><tspan x="113.8" fill="#e5c07b">boolean</tspan><tspan x="168.4" fill="#abb2bf">} options.strict Fail on an empty file.</tspan></text>
+<text y="165.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf"> * </tspan><tspan x="51.4" fill="#c678dd">@returns</tspan><tspan x="113.8" fill="#abb2bf"> {</tspan><tspan x="129.4" fill="#e5c07b">Promise&lt;Shape[]&gt;</tspan><tspan x="254.2" fill="#abb2bf">} The shapes.</tspan></text>
+<text y="182.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf"> * </tspan><tspan x="51.4" fill="#c678dd">@throws</tspan><tspan x="106.0" fill="#abb2bf"> {</tspan><tspan x="121.6" fill="#e5c07b">Error</tspan><tspan x="160.6" fill="#abb2bf">} When the file is empty.</tspan></text>
+<text y="199.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf"> */</tspan></text>
+</g>
+<g><rect x="500.6" y="16.0" width="468.6" height="199.0" rx="4" fill="#f7f7f7"/>
+<text x="512.6" y="41.0" fill="#000000" opacity="0.6" xml:space="preserve">jsdoc · github</text>
+<text y="63.0" xml:space="preserve"><tspan x="512.6" fill="#000000">/**</tspan></text>
+<text y="80.0" xml:space="preserve"><tspan x="512.6" fill="#000000"> * Loads the shapes of a file, as {</tspan><tspan x="785.6" fill="#cf222e">@link</tspan><tspan x="824.6" fill="#000000"> Shape} values.</tspan></text>
+<text y="97.0" xml:space="preserve"><tspan x="512.6" fill="#000000"> *</tspan></text>
+<text y="114.0" xml:space="preserve"><tspan x="512.6" fill="#000000"> * </tspan><tspan x="536.0" fill="#cf222e">@param</tspan><tspan x="582.8" fill="#000000"> {</tspan><tspan x="598.4" fill="#cf222e">string</tspan><tspan x="645.2" fill="#000000">} path The path of the file.</tspan></text>
+<text y="131.0" xml:space="preserve"><tspan x="512.6" fill="#000000"> * </tspan><tspan x="536.0" fill="#cf222e">@param</tspan><tspan x="582.8" fill="#000000"> {</tspan><tspan x="598.4" fill="#cf222e">Object</tspan><tspan x="645.2" fill="#000000">} [options] The options.</tspan></text>
+<text y="148.0" xml:space="preserve"><tspan x="512.6" fill="#000000"> * </tspan><tspan x="536.0" fill="#cf222e">@param</tspan><tspan x="582.8" fill="#000000"> {</tspan><tspan x="598.4" fill="#cf222e">boolean</tspan><tspan x="653.0" fill="#000000">} options.strict Fail on an empty file.</tspan></text>
+<text y="165.0" xml:space="preserve"><tspan x="512.6" fill="#000000"> * </tspan><tspan x="536.0" fill="#cf222e">@returns</tspan><tspan x="598.4" fill="#000000"> {</tspan><tspan x="614.0" fill="#cf222e">Promise&lt;Shape[]&gt;</tspan><tspan x="738.8" fill="#000000">} The shapes.</tspan></text>
+<text y="182.0" xml:space="preserve"><tspan x="512.6" fill="#000000"> * </tspan><tspan x="536.0" fill="#cf222e">@throws</tspan><tspan x="590.6" fill="#000000"> {</tspan><tspan x="606.2" fill="#cf222e">Error</tspan><tspan x="645.2" fill="#000000">} When the file is empty.</tspan></text>
+<text y="199.0" xml:space="preserve"><tspan x="512.6" fill="#000000"> */</tspan></text>
+</g>
+</svg>

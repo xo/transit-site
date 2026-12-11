@@ -1,0 +1,11 @@
+default:
+  line 1: CREATE PROCEDURE add_row (a IN NUMBER) IS
+  line 4: COMMIT;
+  line 5: END;
+  line 6: BEGIN add_row(1);
+  line 6: END;
+  line 7: SELECT * FROM t;
+oracle:
+  line 1: CREATE PROCEDURE add_row (a IN NUMBER) IS
+  line 6: BEGIN add_row(1); END;
+  line 7: SELECT * FROM t;

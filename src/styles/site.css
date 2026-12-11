@@ -1,0 +1,622 @@
+/* The colors of the site. The accent is the cyan of the style onedark of
+   transit, which colors the code of the site.
+   The column of the content is wider than Starlight's 45rem, so that a
+   recording shows the terminal at a larger font. The table of contents at the
+   right is narrower than Starlight's, which takes half of the free width. */
+:root {
+  --sl-content-width: 50rem;
+  --transit-toc-width: 14rem;
+  --sl-color-accent-low: #0e3236;
+  --sl-color-accent: #56b6c2;
+  --sl-color-accent-high: #c4eef3;
+  --transit-action: #56b6c2;
+  --transit-action-hover: #7fcad3;
+  --transit-action-text: #0b1016;
+}
+
+:root[data-theme="light"] {
+  --sl-color-accent-low: #d5f2f5;
+  --sl-color-accent: #0e7c86;
+  --sl-color-accent-high: #063c41;
+  --transit-action: #0e7c86;
+  --transit-action-hover: #0a5f67;
+  --transit-action-text: #ffffff;
+}
+
+/* The buttons of the home page that lead to the next step. Starlight draws a
+   primary button in the pale text color of the accent. These are solid, in
+   the color of the accent. */
+.sl-link-button.primary {
+  border-color: var(--transit-action);
+  background: var(--transit-action);
+  color: var(--transit-action-text);
+}
+
+.sl-link-button.primary:hover {
+  border-color: var(--transit-action-hover);
+  background: var(--transit-action-hover);
+  color: var(--transit-action-text);
+}
+
+/* A recording, and its caption. src/scripts/cast.ts draws the terminal in
+   .transit-cast__screen and adds the controls below it. The terminal has the
+   colors of a dark terminal in both themes of the site, so that a recording
+   looks as it did in the terminal. cast.ts reads the colors from the
+   variables --transit-cast-*. The controls take the colors of the theme. */
+.transit-cast {
+  --transit-cast-foreground: #e6e6e6;
+  --transit-cast-background: #1b1d23;
+  --transit-cast-color-0: #282c34;
+  --transit-cast-color-1: #e06c75;
+  --transit-cast-color-2: #98c379;
+  --transit-cast-color-3: #e5c07b;
+  --transit-cast-color-4: #61afef;
+  --transit-cast-color-5: #c678dd;
+  --transit-cast-color-6: #56b6c2;
+  --transit-cast-color-7: #dcdfe4;
+  --transit-cast-color-8: #5c6370;
+  --transit-cast-color-9: #e06c75;
+  --transit-cast-color-10: #98c379;
+  --transit-cast-color-11: #e5c07b;
+  --transit-cast-color-12: #61afef;
+  --transit-cast-color-13: #c678dd;
+  --transit-cast-color-14: #56b6c2;
+  --transit-cast-color-15: #ffffff;
+  margin: 1.5rem 0;
+}
+
+.transit-cast__player {
+  min-height: 4rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.625rem;
+  overflow: hidden;
+  background: var(--transit-cast-background);
+  box-shadow:
+    0 12px 32px rgb(0 0 0 / 28%),
+    0 2px 6px rgb(0 0 0 / 18%);
+}
+
+.transit-cast__player > a {
+  display: block;
+  padding: 1rem;
+  color: var(--transit-cast-foreground);
+}
+
+/* The bar at the top of the terminal window: its three buttons, and the
+   title that the output sets, in the middle. */
+.transit-cast__top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 2.25rem;
+  padding: 0 0.75rem;
+  background: #2c313a;
+  border-bottom: 1px solid #181a1f;
+  color: #abb2bf;
+  font-family: system-ui, sans-serif;
+  font-size: 0.8rem;
+}
+
+.transit-cast__dots {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.transit-cast__dots i {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+
+.transit-cast__dots i:nth-child(2) {
+  background: #febc2e;
+}
+
+.transit-cast__dots i:nth-child(3) {
+  background: #28c840;
+}
+
+.transit-cast__title {
+  position: absolute;
+  inset: 0 5rem;
+  overflow: hidden;
+  line-height: 2.25rem;
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.transit-cast__screen {
+  position: relative;
+  padding: 0.75rem;
+  background: var(--transit-cast-background);
+}
+
+.transit-cast__screen [role="img"] {
+  outline: none;
+}
+
+/* ghostty-web gives the canvas a width and a height in pixels. On a column
+   that is narrower than the terminal at its smallest font, the canvas
+   scales down to the width of the column. */
+.transit-cast__screen canvas {
+  max-width: 100%;
+  height: auto !important;
+}
+
+/* The images that the output showed, over the terminal. src/scripts/cast.ts
+   places each one at its line and column. */
+.transit-cast__images {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.transit-cast__images img {
+  position: absolute;
+  max-width: none;
+}
+
+.transit-cast[data-state="poster"] .transit-cast__images {
+  opacity: 0.55;
+}
+
+/* Before the recording plays, the terminal is dimmed, with a button over
+   it. */
+.transit-cast[data-state="poster"] .transit-cast__term {
+  opacity: 0.55;
+}
+
+.transit-cast__start {
+  display: inline-flex;
+  white-space: nowrap;
+  align-items: center;
+  gap: 0.5rem;
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  padding: 0.75rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--transit-action);
+  color: var(--transit-action-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.transit-cast__start svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+}
+
+.transit-cast__start:focus-visible {
+  outline: 3px solid var(--sl-color-accent-high);
+  outline-offset: 3px;
+}
+
+.transit-cast:not([data-state="poster"]) .transit-cast__start {
+  display: none;
+}
+
+/* The controls under the terminal: play from the start, play or pause, the
+   position, the time and the speed. */
+.transit-cast__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  border-top: 1px solid var(--sl-color-gray-5);
+  background: var(--sl-color-gray-6);
+  color: var(--sl-color-white);
+  font-size: var(--sl-text-sm);
+}
+
+.transit-cast__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 999px;
+  background: var(--sl-color-gray-7, var(--sl-color-black));
+  color: var(--sl-color-white);
+  cursor: pointer;
+}
+
+.transit-cast__btn svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: currentColor;
+}
+
+.transit-cast__btn:hover {
+  border-color: var(--sl-color-accent);
+}
+
+.transit-cast__btn:focus-visible {
+  outline: 2px solid var(--sl-color-accent-high);
+  outline-offset: 2px;
+}
+
+.transit-cast__toggle {
+  width: 2.75rem;
+  height: 2.75rem;
+  background: var(--transit-action);
+  color: var(--transit-action-text);
+  border-color: var(--transit-action);
+}
+
+.transit-cast__toggle svg {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.transit-cast__progress {
+  flex: 1 1 3rem;
+  min-width: 3rem;
+  margin: 0;
+  accent-color: var(--sl-color-accent);
+}
+
+.transit-cast__time {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--sl-color-gray-2);
+}
+
+.transit-cast__speed {
+  height: 2.25rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.375rem;
+  background: var(--sl-color-gray-7, var(--sl-color-black));
+  color: var(--sl-color-white);
+  font: inherit;
+  font-size: var(--sl-text-sm);
+}
+
+/* The links to the files of the example of a recording, under its
+   caption. */
+.transit-cast__downloads {
+  margin-top: 0.25rem;
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-3);
+}
+
+.transit-cast figcaption {
+  margin-top: 0.5rem;
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-3);
+}
+
+/* The bar "On this page", which shows until the table of contents at the
+   right has room, at 72rem. It is lower than the 3rem of Starlight. */
+@media (max-width: 71.99rem) {
+  :root {
+    --sl-mobile-toc-height: 2.375rem;
+  }
+
+  mobile-starlight-toc summary {
+    padding-block: 0.25rem;
+  }
+
+  mobile-starlight-toc .toggle {
+    padding-block: 0.3rem;
+  }
+}
+
+/* The columns of a page. The table of contents at the right is
+   --transit-toc-width wide, and the content is in the middle of the space
+   between the two sidebars. A page with no table of contents, which is only
+   the home page, keeps the same columns and leaves the place of the table
+   empty, so that the content and the search box do not move between pages.
+   --__toc-width and --__main-column-fr are variables of the header of
+   Starlight, which places the search box at the left edge of the content
+   with them. */
+@media (min-width: 50rem) {
+  :root:not([data-has-toc]) {
+    --__toc-width: initial;
+  }
+}
+
+@media (min-width: 72rem) {
+  .right-sidebar-container {
+    width: var(--transit-toc-width);
+  }
+
+  .right-sidebar-panel .sl-container {
+    width: calc(var(--transit-toc-width) - 2 * var(--sl-sidebar-pad-x));
+    max-width: none;
+  }
+
+  :root[data-has-sidebar] .main-pane {
+    --sl-content-margin-inline: auto;
+    width: calc(100% - var(--transit-toc-width));
+  }
+
+  .header {
+    --__main-column-fr: calc(
+      (
+          100% + var(--__sidebar-pad, 0rem) - var(--transit-toc-width) -
+            var(--sl-content-inline-start, 0rem) - var(--sl-content-width)
+        ) /
+        2
+    );
+  }
+}
+
+/* The code blocks that transit colors, with the style onedark (D9).
+   src/lib/highlight.mjs writes them, and each colored part has its color in
+   its style attribute. The block copies the frame and the copy button of
+   Expressive Code, which draws the other code blocks with the theme
+   one-dark-pro. The sizes and the colors are the values of that theme. The
+   stylesheet of Expressive Code loads only on a page that has one of its
+   blocks, so they are written out here. The theme is dark, so a block is
+   dark in the light theme of the site too, as a block of Expressive Code
+   is. */
+.transit-code {
+  --transit-code-fg: #abb2bf;
+  --transit-code-bg: #282c34;
+  --transit-code-border: #3c424e;
+  position: relative;
+  display: block;
+  box-shadow: 0.1rem 0.1rem 0.2rem #0000005b;
+  font-family: var(--__sl-font);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.transit-code__pre {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--transit-code-border);
+  border-radius: 0;
+  background: var(--transit-code-bg);
+  color: var(--transit-code-fg);
+  font-family: var(--__sl-font-mono);
+  font-size: var(--sl-text-code);
+  line-height: var(--sl-line-height);
+}
+
+/* The bar at the top of a block of a shell, with the three dots of a
+   terminal window. */
+.transit-code__bar {
+  position: relative;
+  /* The bar of Expressive Code holds a line of text and its padding. */
+  height: calc(1px + 0.25rem + 1.65 * 0.9rem + 0.25rem + 1px);
+  border: 1px solid var(--transit-code-border);
+  border-bottom: none;
+  background: var(--transit-code-bg);
+}
+
+.transit-code__bar::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  width: 2.1rem;
+  height: 0.56rem;
+  transform: translateY(-50%);
+  background-color: #9da5b4;
+  opacity: 0.15;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2060%2016'%20preserveAspectRatio%3D'xMidYMid%20meet'%3E%3Ccircle%20cx%3D'8'%20cy%3D'8'%20r%3D'8'%2F%3E%3Ccircle%20cx%3D'30'%20cy%3D'8'%20r%3D'8'%2F%3E%3Ccircle%20cx%3D'52'%20cy%3D'8'%20r%3D'8'%2F%3E%3C%2Fsvg%3E")
+    no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2060%2016'%20preserveAspectRatio%3D'xMidYMid%20meet'%3E%3Ccircle%20cx%3D'8'%20cy%3D'8'%20r%3D'8'%2F%3E%3Ccircle%20cx%3D'30'%20cy%3D'8'%20r%3D'8'%2F%3E%3Ccircle%20cx%3D'52'%20cy%3D'8'%20r%3D'8'%2F%3E%3C%2Fsvg%3E")
+    no-repeat;
+}
+
+.transit-code__bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-bottom: 1px solid var(--transit-code-border);
+  pointer-events: none;
+}
+
+.transit-code--framed .transit-code__pre {
+  border-top: none;
+}
+
+.transit-code__pre:focus-visible {
+  outline: 3px solid #3e4452;
+  outline-offset: -3px;
+}
+
+.transit-code__pre code {
+  all: unset;
+  display: block;
+  /* The space of the copy button, at the end of the first line. */
+  padding-inline-end: 2rem;
+  white-space: pre;
+}
+
+.transit-code__pre ::selection {
+  background: #67769660;
+}
+
+.transit-code__copy {
+  display: flex;
+  gap: 0.25rem;
+  position: absolute;
+  inset-block-start: calc(1px + 0.4rem);
+  inset-inline-end: calc(1px + 0.5rem);
+}
+
+.transit-code--framed .transit-code__copy {
+  inset-block-start: calc(1px + 1.9rem + 1px + 2 * 0.25rem);
+}
+
+/* On a screen with no mouse, such as a phone, the button is larger and
+   always shows. With a mouse, it shows when the pointer is on the block. */
+.transit-code__copy button {
+  position: relative;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0.2rem;
+  background: var(--transit-code-bg);
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@media (hover: hover) {
+  .transit-code__copy button {
+    width: 2rem;
+    height: 2rem;
+    opacity: 0;
+  }
+}
+
+/* The border of the button, and its icon, the icon of Expressive Code. */
+.transit-code__copy button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--transit-code-fg);
+  border-radius: inherit;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.transit-code__copy button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: 0.475rem;
+  background-color: var(--transit-code-fg);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'1.75'%3E%3Cpath%20d%3D'M3%2019a2%202%200%200%201-1-2V2a2%202%200%200%201%201-1h13a2%202%200%200%201%202%201'%2F%3E%3Crect%20x%3D'6'%20y%3D'5'%20width%3D'16'%20height%3D'18'%20rx%3D'1.5'%20ry%3D'1.5'%2F%3E%3C%2Fsvg%3E")
+    no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'1.75'%3E%3Cpath%20d%3D'M3%2019a2%202%200%200%201-1-2V2a2%202%200%200%201%201-1h13a2%202%200%200%201%202%201'%2F%3E%3Crect%20x%3D'6'%20y%3D'5'%20width%3D'16'%20height%3D'18'%20rx%3D'1.5'%20ry%3D'1.5'%2F%3E%3C%2Fsvg%3E")
+    no-repeat;
+  pointer-events: none;
+}
+
+.transit-code:hover .transit-code__copy button,
+.transit-code:focus-within .transit-code__copy button {
+  opacity: 0.75;
+}
+
+.transit-code__copy button:hover,
+.transit-code__copy button:focus-visible {
+  background: color-mix(in srgb, var(--transit-code-fg) 20%, var(--transit-code-bg));
+  opacity: 1;
+}
+
+.transit-code__feedback {
+  position: relative;
+  align-self: center;
+  margin-inline-end: 0.35rem;
+  padding: 0.125rem 0.75rem;
+  border-radius: 0.2rem;
+  background: #5c7f42;
+  color: white;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  transform: translate3d(0, 0.25rem, 0);
+  transition-property: opacity, transform;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
+}
+
+.transit-code__feedback::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 0.35rem);
+  inset-inline-end: calc(-2 * (0.35rem - 0.5px));
+  border: 0.35rem solid transparent;
+  border-inline-start-color: #5c7f42;
+}
+
+.transit-code__feedback--show {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (scripting: none) {
+  .transit-code__copy {
+    display: none;
+  }
+}
+
+/* The bar of a block that names a file, such as the main.go of a tutorial.
+   It shows the name of the file in place of the dots of a terminal. */
+.transit-code__bar--titled::before {
+  content: none;
+}
+
+.transit-code__title {
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  transform: translateY(-50%);
+  color: var(--transit-code-fg);
+  font-family: var(--__sl-font-mono);
+  font-size: var(--sl-text-xs);
+  opacity: 0.8;
+}
+
+/* The list of the commands of a recording, under its player. */
+.transit-cast__commands {
+  margin-top: 0.5rem;
+  font-size: var(--sl-text-sm);
+}
+
+.transit-cast__commands summary {
+  cursor: pointer;
+  color: var(--sl-color-gray-3);
+}
+
+/* An image of the gallery of the languages, which the command transit
+   draws. The image keeps its own colors in both themes of the site. */
+.transit-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.25rem;
+}
+
+.transit-gallery figcaption {
+  margin-top: 0.4rem;
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-sm);
+}
+
+/* The grid of the styles. Each item is the image of the sample of Go in one
+   style, and its name. */
+.transit-styles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.transit-styles li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.transit-styles img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.25rem;
+}
+
+.transit-styles li:target code {
+  background: var(--sl-color-accent-low);
+}

@@ -1,0 +1,3 @@
+pattern 1: @receiver="Circle" @method="Area" (line 7)
+pattern 0: @function="Describe" (line 9)
+pattern 2: @println="fmt.Println(\"area\", c.Area())" @package="fmt" @name="Println" (line 10)
