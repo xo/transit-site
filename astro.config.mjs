@@ -28,7 +28,6 @@ export default defineConfig({
         "transit is tree-sitter in pure Go, with no cgo: incremental parsing, queries, injections and syntax highlighting, with 35 languages as Go packages.",
       favicon: "/favicon.svg",
       social: [{ icon: "github", label: "GitHub", href: "https://github.com/xo/transit" }],
-      editLink: { baseUrl: "https://github.com/xo/transit-site/edit/main/" },
       customCss: ["./src/styles/site.css"],
       // The image that a link to any page shows when it is shared, which
       // scripts/og.mjs makes (D11). Starlight writes the other tags of Open

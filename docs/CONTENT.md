@@ -14,7 +14,8 @@ of a page is its group in the sidebar, and its file name is its address:
 | `guides/`                   | Guides               | `cms/collections/30-guides.yml`    |
 | `project/`                  | Project              | `cms/collections/90-project.yml`   |
 
-The home page uses the template `splash` of Starlight, with no sidebar.
+The home page uses the template `doc` of Starlight, with the sidebar, as every
+other page does. Its hero holds the title, the tagline and the buttons.
 
 To add a group, add four things in one change: the folder, a group in the
 `sidebar` of `astro.config.mjs`, a row in `groups` of `src/lib/twins.ts`, and
