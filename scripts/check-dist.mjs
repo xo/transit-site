@@ -2,7 +2,7 @@
 // another host (D6): a script, a style, a font, an image, a frame or a media
 // file. An SVG file, such as a chart, is checked for an image, a script or a
 // style that it loads. A link that a reader follows is not a load, and is not
-// checked. The editor at dist/admin/ is not checked.
+// checked.
 //
 // It also checks that no page shows the HTML of a colored code block as
 // text, which happens when the HTML goes into Markdown that is parsed again,
@@ -22,7 +22,6 @@ async function* walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const path = join(dir, entry.name);
     if (entry.isDirectory()) {
-      if (path === join(dist, "admin")) continue;
       yield* walk(path);
     } else {
       yield path;

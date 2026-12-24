@@ -38,9 +38,8 @@ add a row for it or delete it.
 
 ## Hard rules
 
-1. Do not edit generated files. `public/admin/` is made by
-   `scripts/prepare.mjs` from `cms/`. A file of `public/casts/` and a folder
-   of `public/downloads/` are made by `cmd/record` from the script of the same
+1. Do not edit generated files. A file of `public/casts/` and a folder of
+   `public/downloads/` are made by `cmd/record` from the script of the same
    name in `recordings/`. `src/data/generated/languages.json`,
    `src/data/generated/styles.json` and the images of `public/gallery/` and
    `public/styles/` are made by `go run ./cmd/gen` (D7). `public/og.png` is
@@ -48,16 +47,13 @@ add a row for it or delete it.
    by each build (D9), and it is not committed. Change the source, then make
    the file again.
 
-2. A page is a `.md` file, never `.mdx`, so that the web editor can open it.
-   A page imports no component. Anything that is more than Markdown is a
-   directive of `src/lib/directives.mjs`, with an HTML form and a Markdown
-   form for the twin of the page (D4, D10).
+2. A page is a `.md` file, never `.mdx`. A page imports no component. Anything
+   that is more than Markdown is a directive of `src/lib/directives.mjs`, with
+   an HTML form and a Markdown form for the twin of the page (D4, D10).
 
-3. A field of a page is in two places: the schema in `src/content.config.ts`
-   and the editor fields in `cms/fields/page.yml` or `cms/collections/`.
-   Change both in the same change. A new folder of pages also needs a group
-   in the sidebar in `astro.config.mjs`, in `groups` of `src/lib/twins.ts`,
-   and a file in `cms/collections/`.
+3. The fields of a page are in the schema in `src/content.config.ts`. A new
+   folder of pages needs a group in the sidebar in `astro.config.mjs` and in
+   `groups` of `src/lib/twins.ts`.
 
 4. The pages load nothing from another host: no font, no script, no style,
    no image and no analytics. `scripts/precommit.sh` checks the built pages

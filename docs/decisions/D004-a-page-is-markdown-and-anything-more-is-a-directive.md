@@ -1,9 +1,9 @@
 # D4. A page is Markdown, and anything more is a directive
 
-Status: Proposed.
+Status: Proposed, amended by D13.
 
-A page is a `.md` file, never `.mdx`, so that the web editor can open it. A
-page imports no component. Anything that is more than Markdown is a leaf
+A page is a `.md` file, never `.mdx`, so that its Markdown twin can hold its
+text (D10). A page imports no component. Anything that is more than Markdown is a leaf
 directive on a line of its own, which `src/lib/directives.mjs` expands:
 
 - `::cast[caption]{name="..."}` shows a recording (D5, D8).

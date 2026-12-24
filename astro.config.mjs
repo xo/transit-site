@@ -53,17 +53,12 @@ export default defineConfig({
       expressiveCode: { themes: ["one-dark-pro"] },
       components: { Head: "./src/components/Head.astro" },
       // A link to a page that does not exist stops the build. A link to a file
-      // of public/ passes. The editor at /admin/ is a directory of public/
-      // that scripts/prepare.mjs makes, and the twins and llms.txt are
-      // endpoints of src/pages/, so they are named here.
+      // of public/ passes. The twins and llms.txt are endpoints of
+      // src/pages/, so they are named here.
       plugins: [
         starlightLinksValidator({
           exclude: ({ link }) =>
-            link === "/admin" ||
-            link === "/admin/" ||
-            link === "/llms.txt" ||
-            link === "/llms-full.txt" ||
-            link.endsWith(".md"),
+            link === "/llms.txt" || link === "/llms-full.txt" || link.endsWith(".md"),
         }),
       ],
       sidebar: [

@@ -2,7 +2,6 @@ dist/
 .astro/
 node_modules/
 pnpm-lock.yaml
-public/admin/
 public/casts/
 .agents/
 .claude/

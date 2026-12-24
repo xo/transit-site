@@ -6,21 +6,19 @@ of a page is its group in the sidebar, and its file name is its address:
 
 ## The groups
 
-| Folder                      | Group of the sidebar | Editor collection                  |
-| --------------------------- | -------------------- | ---------------------------------- |
-| `src/content/docs/index.md` | the home page        | `cms/collections/00-home.yml`      |
-| `start/`                    | Get started          | `cms/collections/10-start.yml`     |
-| `tutorials/`                | Tutorials            | `cms/collections/20-tutorials.yml` |
-| `guides/`                   | Guides               | `cms/collections/30-guides.yml`    |
-| `project/`                  | Project              | `cms/collections/90-project.yml`   |
+| Folder                      | Group of the sidebar |
+| --------------------------- | -------------------- |
+| `src/content/docs/index.md` | the home page        |
+| `start/`                    | Get started          |
+| `tutorials/`                | Tutorials            |
+| `guides/`                   | Guides               |
+| `project/`                  | Project              |
 
 The home page uses the template `doc` of Starlight, with the sidebar, as every
 other page does. Its hero holds the title, the tagline and the buttons.
 
-To add a group, add four things in one change: the folder, a group in the
-`sidebar` of `astro.config.mjs`, a row in `groups` of `src/lib/twins.ts`, and
-a file in `cms/collections/`. A collection with no `fields` gets the fields of
-`cms/fields/page.yml`.
+To add a group, add three things in one change: the folder, a group in the
+`sidebar` of `astro.config.mjs`, and a row in `groups` of `src/lib/twins.ts`.
 
 ## The front matter
 
@@ -106,6 +104,6 @@ name, so a recording can run it.
 
 ## Pictures
 
-The editor saves a picture to `public/images/`, and a page shows it as
+Put a picture in `public/images/`. A page shows it as
 `![text](/images/name.png)`. Give every picture a text that says what it
 shows.

@@ -244,8 +244,8 @@ func TestEveryRecordingHasAScript(t *testing.T) {
 	}
 }
 
-// TestEveryPageIsMarkdown checks that no page is MDX, which the editor cannot
-// open. See D4.
+// TestEveryPageIsMarkdown checks that no page is MDX, because the Markdown twin
+// of a page holds its text. See D4.
 func TestEveryPageIsMarkdown(t *testing.T) {
 	t.Parallel()
 	err := filepath.WalkDir(filepath.Join(root, "src", "content", "docs"), func(p string, d fs.DirEntry, err error) error {
@@ -254,7 +254,7 @@ func TestEveryPageIsMarkdown(t *testing.T) {
 		}
 		if filepath.Ext(p) != ".md" {
 			rel, _ := filepath.Rel(root, p)
-			t.Errorf("%s is not a .md file. A page is Markdown, so that the editor can open it. See D4", rel)
+			t.Errorf("%s is not a .md file. A page is Markdown, so that its twin can hold its text. See D4", rel)
 		}
 		return nil
 	})

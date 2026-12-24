@@ -33,8 +33,7 @@ transit v0.13.1. Every page, tutorial and recording below exists. GitHub Pages p
 1. GitHub Pages cannot send the canonical header of a twin (D12). If a
    search engine shows twins in place of pages, does the site move to a host
    that can send it?
-2. Does the site need the web editor at `/admin/`? It came with the setup of
-   usql-site. If no person edits the pages on the site, D3 can drop it.
-3. Do the proposed decisions D3 to D11 hold? A maintainer confirms each one.
-4. Does a logo come later? transit has none, so the site has a plain favicon
-   of a small tree and a share image with the name and a code sample.
+2. Do the proposed decisions D3 to D11 hold? A maintainer confirms each one.
+
+On 2026-12-25, the maintainer dropped the web editor (D13), and decided that
+the site needs no logo for now.

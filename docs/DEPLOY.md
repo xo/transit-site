@@ -11,14 +11,13 @@ pnpm install --frozen-lockfile
 pnpm run build
 ```
 
-`pnpm run build` runs `scripts/prepare.mjs`, which makes `public/admin/` and
-the colors of the code blocks (D9), then `astro build`. The colors come from
-the program `highlight/`, so the build needs Go. These variables change it:
+`pnpm run build` runs `scripts/prepare.mjs`, which makes the colors
+of the code blocks (D9), then `astro build`. The colors come from the program
+`highlight/`, so the build needs Go. This variable changes it:
 
-| Variable       | What it sets                                                                | Default                                  |
-| -------------- | --------------------------------------------------------------------------- | ---------------------------------------- |
-| `SITE_URL`     | the address of the site, for the canonical links, the sitemap and the twins | `https://transit.xoxo.sh`                |
-| `CMS_AUTH_URL` | the service that signs an editor in to GitHub                               | none, so an editor signs in with a token |
+| Variable   | What it sets                                                                | Default                   |
+| ---------- | --------------------------------------------------------------------------- | ------------------------- |
+| `SITE_URL` | the address of the site, for the canonical links, the sitemap and the twins | `https://transit.xoxo.sh` |
 
 The build does not run `cmd/gen`, `scripts/og.mjs` or the recorder. Their
 files are committed. CONTRIBUTING.md says when to make them again.
@@ -37,9 +36,3 @@ its own. A host that can send headers would add
 `Link: <https://transit.xoxo.sh/start/install/>; rel="canonical"` to the twin
 `/start/install.md`, so that a search engine indexes the page and not the twin
 (D11).
-
-## The editor
-
-The editor is served at `/admin/`. A save is a commit to `main`. An editor
-signs in with a GitHub token that can write to `xo/transit-site`: a
-fine-grained token with "Contents: read and write" for that repository.

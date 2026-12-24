@@ -22,9 +22,8 @@ only lock file, and `pnpm-workspace.yaml` holds the settings of pnpm.
 
 A person without write access opens a pull request.
 
-Open the page in `src/content/docs/`, or in the editor at
-`http://localhost:4321/admin/`. [docs/CONTENT.md](docs/CONTENT.md) says how
-a page is written, and [docs/RECORDING.md](docs/RECORDING.md) says how to add
+Open the page in `src/content/docs/`. [docs/CONTENT.md](docs/CONTENT.md) says
+how a page is written, and [docs/RECORDING.md](docs/RECORDING.md) says how to add
 a terminal recording.
 
 ## Before you commit
