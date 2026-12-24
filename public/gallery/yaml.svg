@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="611" height="384" viewBox="0 0 611 384">
+<rect width="100%" height="100%" fill="#808080"/>
+<style>text{font-family:"DejaVu Sans Mono",Menlo,Consolas,monospace;font-size:13px;white-space:pre}</style>
+<g><rect x="16.0" y="16.0" width="281.4" height="352.0" rx="4" fill="#282c34"/>
+<text x="28.0" y="41.0" fill="#abb2bf" opacity="0.6" xml:space="preserve">yaml · onedark</text>
+<text y="63.0" xml:space="preserve"><tspan x="28.0" fill="#5c6370" font-style="italic"># The workflow that tests shapes.</tspan></text>
+<text y="80.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">name</tspan><tspan x="59.2" fill="#abb2bf">:</tspan><tspan x="67.0" fill="#abb2bf"> </tspan><tspan x="74.8" fill="#98c379">test</tspan></text>
+<text y="97.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">on</tspan><tspan x="43.6" fill="#abb2bf">:</tspan></text>
+<text y="114.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">  </tspan><tspan x="43.6" fill="#abb2bf">push</tspan><tspan x="74.8" fill="#abb2bf">:</tspan></text>
+<text y="131.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">    </tspan><tspan x="59.2" fill="#abb2bf">branches</tspan><tspan x="121.6" fill="#abb2bf">:</tspan><tspan x="129.4" fill="#abb2bf"> </tspan><tspan x="137.2" fill="#abb2bf">[</tspan><tspan x="145.0" fill="#98c379">main</tspan><tspan x="176.2" fill="#abb2bf">]</tspan></text>
+<text y="148.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">jobs</tspan><tspan x="59.2" fill="#abb2bf">:</tspan></text>
+<text y="165.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">  </tspan><tspan x="43.6" fill="#abb2bf">test</tspan><tspan x="74.8" fill="#abb2bf">:</tspan></text>
+<text y="182.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">    </tspan><tspan x="59.2" fill="#abb2bf">runs-on</tspan><tspan x="113.8" fill="#abb2bf">:</tspan><tspan x="121.6" fill="#abb2bf"> </tspan><tspan x="129.4" fill="#98c379">ubuntu-latest</tspan></text>
+<text y="199.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">    </tspan><tspan x="59.2" fill="#abb2bf">timeout-minutes</tspan><tspan x="176.2" fill="#abb2bf">:</tspan><tspan x="184.0" fill="#abb2bf"> </tspan><tspan x="191.8" fill="#d19a66">10</tspan></text>
+<text y="216.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">    </tspan><tspan x="59.2" fill="#abb2bf">steps</tspan><tspan x="98.2" fill="#abb2bf">:</tspan></text>
+<text y="233.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">      </tspan><tspan x="74.8" fill="#abb2bf">-</tspan><tspan x="82.6" fill="#abb2bf"> </tspan><tspan x="90.4" fill="#abb2bf">uses</tspan><tspan x="121.6" fill="#abb2bf">:</tspan><tspan x="129.4" fill="#abb2bf"> </tspan><tspan x="137.2" fill="#98c379">actions/checkout@v4</tspan></text>
+<text y="250.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">      </tspan><tspan x="74.8" fill="#abb2bf">-</tspan><tspan x="82.6" fill="#abb2bf"> </tspan><tspan x="90.4" fill="#abb2bf">name</tspan><tspan x="121.6" fill="#abb2bf">:</tspan><tspan x="129.4" fill="#abb2bf"> </tspan><tspan x="137.2" fill="#98c379">Test</tspan></text>
+<text y="267.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">        </tspan><tspan x="90.4" fill="#abb2bf">env</tspan><tspan x="113.8" fill="#abb2bf">:</tspan></text>
+<text y="284.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">          </tspan><tspan x="106.0" fill="#abb2bf">GOFLAGS</tspan><tspan x="160.6" fill="#abb2bf">:</tspan><tspan x="168.4" fill="#abb2bf"> </tspan><tspan x="176.2" fill="#98c379">-mod=readonly</tspan></text>
+<text y="301.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">          </tspan><tspan x="106.0" fill="#abb2bf">CGO</tspan><tspan x="129.4" fill="#abb2bf">:</tspan><tspan x="137.2" fill="#abb2bf"> </tspan><tspan x="145.0" fill="#d19a66">false</tspan></text>
+<text y="318.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">        </tspan><tspan x="90.4" fill="#abb2bf">run</tspan><tspan x="113.8" fill="#abb2bf">:</tspan><tspan x="121.6" fill="#abb2bf"> </tspan><tspan x="129.4" fill="#61afef">|</tspan></text>
+<text y="335.0" xml:space="preserve"><tspan x="28.0" fill="#98c379">          go vet ./...</tspan></text>
+<text y="352.0" xml:space="preserve"><tspan x="28.0" fill="#98c379">          go test -race ./...</tspan></text>
+</g>
+<g><rect x="313.4" y="16.0" width="281.4" height="352.0" rx="4" fill="#f7f7f7"/>
+<text x="325.4" y="41.0" fill="#000000" opacity="0.6" xml:space="preserve">yaml · github</text>
+<text y="63.0" xml:space="preserve"><tspan x="325.4" fill="#57606a"># The workflow that tests shapes.</tspan></text>
+<text y="80.0" xml:space="preserve"><tspan x="325.4" fill="#000000">name</tspan><tspan x="356.6" fill="#1f2328">:</tspan><tspan x="364.4" fill="#000000"> </tspan><tspan x="372.2" fill="#0a3069">test</tspan></text>
+<text y="97.0" xml:space="preserve"><tspan x="325.4" fill="#000000">on</tspan><tspan x="341.0" fill="#1f2328">:</tspan></text>
+<text y="114.0" xml:space="preserve"><tspan x="325.4" fill="#000000">  </tspan><tspan x="341.0" fill="#000000">push</tspan><tspan x="372.2" fill="#1f2328">:</tspan></text>
+<text y="131.0" xml:space="preserve"><tspan x="325.4" fill="#000000">    </tspan><tspan x="356.6" fill="#000000">branches</tspan><tspan x="419.0" fill="#1f2328">:</tspan><tspan x="426.8" fill="#000000"> </tspan><tspan x="434.6" fill="#1f2328">[</tspan><tspan x="442.4" fill="#0a3069">main</tspan><tspan x="473.6" fill="#1f2328">]</tspan></text>
+<text y="148.0" xml:space="preserve"><tspan x="325.4" fill="#000000">jobs</tspan><tspan x="356.6" fill="#1f2328">:</tspan></text>
+<text y="165.0" xml:space="preserve"><tspan x="325.4" fill="#000000">  </tspan><tspan x="341.0" fill="#000000">test</tspan><tspan x="372.2" fill="#1f2328">:</tspan></text>
+<text y="182.0" xml:space="preserve"><tspan x="325.4" fill="#000000">    </tspan><tspan x="356.6" fill="#000000">runs-on</tspan><tspan x="411.2" fill="#1f2328">:</tspan><tspan x="419.0" fill="#000000"> </tspan><tspan x="426.8" fill="#0a3069">ubuntu-latest</tspan></text>
+<text y="199.0" xml:space="preserve"><tspan x="325.4" fill="#000000">    </tspan><tspan x="356.6" fill="#000000">timeout-minutes</tspan><tspan x="473.6" fill="#1f2328">:</tspan><tspan x="481.4" fill="#000000"> </tspan><tspan x="489.2" fill="#0550ae">10</tspan></text>
+<text y="216.0" xml:space="preserve"><tspan x="325.4" fill="#000000">    </tspan><tspan x="356.6" fill="#000000">steps</tspan><tspan x="395.6" fill="#1f2328">:</tspan></text>
+<text y="233.0" xml:space="preserve"><tspan x="325.4" fill="#000000">      </tspan><tspan x="372.2" fill="#1f2328">-</tspan><tspan x="380.0" fill="#000000"> </tspan><tspan x="387.8" fill="#000000">uses</tspan><tspan x="419.0" fill="#1f2328">:</tspan><tspan x="426.8" fill="#000000"> </tspan><tspan x="434.6" fill="#0a3069">actions/checkout@v4</tspan></text>
+<text y="250.0" xml:space="preserve"><tspan x="325.4" fill="#000000">      </tspan><tspan x="372.2" fill="#1f2328">-</tspan><tspan x="380.0" fill="#000000"> </tspan><tspan x="387.8" fill="#000000">name</tspan><tspan x="419.0" fill="#1f2328">:</tspan><tspan x="426.8" fill="#000000"> </tspan><tspan x="434.6" fill="#0a3069">Test</tspan></text>
+<text y="267.0" xml:space="preserve"><tspan x="325.4" fill="#000000">        </tspan><tspan x="387.8" fill="#000000">env</tspan><tspan x="411.2" fill="#1f2328">:</tspan></text>
+<text y="284.0" xml:space="preserve"><tspan x="325.4" fill="#000000">          </tspan><tspan x="403.4" fill="#000000">GOFLAGS</tspan><tspan x="458.0" fill="#1f2328">:</tspan><tspan x="465.8" fill="#000000"> </tspan><tspan x="473.6" fill="#0a3069">-mod=readonly</tspan></text>
+<text y="301.0" xml:space="preserve"><tspan x="325.4" fill="#000000">          </tspan><tspan x="403.4" fill="#000000">CGO</tspan><tspan x="426.8" fill="#1f2328">:</tspan><tspan x="434.6" fill="#000000"> </tspan><tspan x="442.4" fill="#cf222e">false</tspan></text>
+<text y="318.0" xml:space="preserve"><tspan x="325.4" fill="#000000">        </tspan><tspan x="387.8" fill="#000000">run</tspan><tspan x="411.2" fill="#1f2328">:</tspan><tspan x="419.0" fill="#000000"> </tspan><tspan x="426.8" fill="#0a3069">|</tspan></text>
+<text y="335.0" xml:space="preserve"><tspan x="325.4" fill="#0a3069">          go vet ./...</tspan></text>
+<text y="352.0" xml:space="preserve"><tspan x="325.4" fill="#0a3069">          go test -race ./...</tspan></text>
+</g>
+</svg>

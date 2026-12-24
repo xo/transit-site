@@ -25,8 +25,8 @@ how. To add a grammar to transit itself, open an issue in
 ## How much does a grammar add to a binary?
 
 It depends on the grammar. A grammar is a parse table and a lexer, and a large
-grammar adds more. The MySQL grammar adds about 1 MB, and the Oracle grammar
-about 3.3 MB. Each grammar is a module of its own, so a program pays only for
+grammar adds more. In a stripped binary for Linux on amd64, the MySQL grammar adds
+about 0.3 MB, and the PostgreSQL grammar about 0.5 MB. Each grammar is a module of its own, so a program pays only for
 the grammars that it imports.
 
 ## Does it read the queries of Neovim?

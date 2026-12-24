@@ -60,3 +60,10 @@ an account or a post as the project (D11):
 `transit generate --backend go` writes a parser in Go from a `grammar.json`.
 A recording of it, on a small grammar of `recordings/`, would show the part
 of transit that no page shows yet. The page `start/command` would show it.
+
+## W5. Make the recordings again with transit v0.13.1
+
+The recordings of `public/casts/` show transit v0.8.2. The recording `tour`
+shows the old output of `transit languages`, and the colors of some code in
+`tour`, `command` and `injections` changed. On a machine with Zig, run
+`bash scripts/record.sh -all`, review the changes, and run the browser test.

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="782" height="435" viewBox="0 0 782 435">
+<rect width="100%" height="100%" fill="#808080"/>
+<style>text{font-family:"DejaVu Sans Mono",Menlo,Consolas,monospace;font-size:13px;white-space:pre}</style>
+<g><rect x="16.0" y="16.0" width="367.2" height="403.0" rx="4" fill="#282c34"/>
+<text x="28.0" y="41.0" fill="#abb2bf" opacity="0.6" xml:space="preserve">gherkin · onedark</text>
+<text y="63.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd"># language: en</tspan></text>
+<text y="80.0" xml:space="preserve"><tspan x="28.0" fill="#d19a66">@checkout</tspan></text>
+<text y="97.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">Feature:</tspan><tspan x="90.4" fill="#abb2bf"> </tspan><tspan x="98.2" fill="#98c379">Checkout</tspan></text>
+<text y="114.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">  A customer pays for the items in the cart.</tspan></text>
+<text y="131.0" xml:space="preserve"></text>
+<text y="148.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">  </tspan><tspan x="43.6" fill="#c678dd">Background:</tspan></text>
+<text y="165.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">    </tspan><tspan x="59.2" fill="#c678dd">Given</tspan><tspan x="98.2" fill="#abb2bf"> the store has </tspan><tspan x="215.2" fill="#98c379">&#34;apples&#34;</tspan><tspan x="277.6" fill="#abb2bf"> in stock</tspan></text>
+<text y="182.0" xml:space="preserve"></text>
+<text y="199.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">  </tspan><tspan x="43.6" fill="#c678dd">Scenario Outline:</tspan><tspan x="176.2" fill="#abb2bf"> </tspan><tspan x="184.0" fill="#98c379">Pay for </tspan><tspan x="246.4" fill="#abb2bf">&lt;count&gt;</tspan><tspan x="301.0" fill="#98c379"> items</tspan></text>
+<text y="216.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">    </tspan><tspan x="59.2" fill="#c678dd">Given</tspan><tspan x="98.2" fill="#abb2bf"> I have </tspan><tspan x="160.6" fill="#abb2bf">&lt;count&gt;</tspan><tspan x="215.2" fill="#abb2bf"> items in the cart</tspan></text>
+<text y="233.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">    </tspan><tspan x="59.2" fill="#c678dd">When</tspan><tspan x="90.4" fill="#abb2bf"> I pay with a </tspan><tspan x="199.6" fill="#98c379">&#34;credit card&#34;</tspan></text>
+<text y="250.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">    </tspan><tspan x="59.2" fill="#c678dd">Then</tspan><tspan x="90.4" fill="#abb2bf"> the total is </tspan><tspan x="199.6" fill="#abb2bf">&lt;total&gt;</tspan></text>
+<text y="267.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">    </tspan><tspan x="59.2" fill="#c678dd">And</tspan><tspan x="82.6" fill="#abb2bf"> I get a receipt:</tspan></text>
+<text y="284.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">      </tspan><tspan x="74.8" fill="#abb2bf">&#34;&#34;&#34;</tspan><tspan x="98.2" fill="#61afef">json</tspan></text>
+<text y="301.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">      </tspan><tspan x="74.8" fill="#abb2bf">{</tspan><tspan x="82.6" fill="#abb2bf"> </tspan><tspan x="90.4" fill="#d19a66">&#34;status&#34;</tspan><tspan x="152.8" fill="#abb2bf">:</tspan><tspan x="160.6" fill="#abb2bf"> </tspan><tspan x="168.4" fill="#98c379">&#34;paid&#34;</tspan><tspan x="215.2" fill="#abb2bf"> </tspan><tspan x="223.0" fill="#abb2bf">}</tspan></text>
+<text y="318.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">      &#34;&#34;&#34;</tspan></text>
+<text y="335.0" xml:space="preserve"></text>
+<text y="352.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">    </tspan><tspan x="59.2" fill="#c678dd">Examples:</tspan></text>
+<text y="369.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">      </tspan><tspan x="74.8" fill="#abb2bf">|</tspan><tspan x="82.6" fill="#abb2bf"> </tspan><tspan x="90.4" fill="#61afef">count</tspan><tspan x="129.4" fill="#abb2bf"> </tspan><tspan x="137.2" fill="#abb2bf">|</tspan><tspan x="145.0" fill="#abb2bf"> </tspan><tspan x="152.8" fill="#61afef">total</tspan><tspan x="191.8" fill="#abb2bf"> </tspan><tspan x="199.6" fill="#abb2bf">|</tspan></text>
+<text y="386.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">      </tspan><tspan x="74.8" fill="#abb2bf">|</tspan><tspan x="82.6" fill="#abb2bf"> </tspan><tspan x="90.4" fill="#d19a66">1</tspan><tspan x="98.2" fill="#abb2bf">     </tspan><tspan x="137.2" fill="#abb2bf">|</tspan><tspan x="145.0" fill="#abb2bf"> </tspan><tspan x="152.8" fill="#d19a66">2.50</tspan><tspan x="184.0" fill="#abb2bf">  </tspan><tspan x="199.6" fill="#abb2bf">|</tspan></text>
+<text y="403.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">      </tspan><tspan x="74.8" fill="#abb2bf">|</tspan><tspan x="82.6" fill="#abb2bf"> </tspan><tspan x="90.4" fill="#d19a66">3</tspan><tspan x="98.2" fill="#abb2bf">     </tspan><tspan x="137.2" fill="#abb2bf">|</tspan><tspan x="145.0" fill="#abb2bf"> </tspan><tspan x="152.8" fill="#d19a66">7.50</tspan><tspan x="184.0" fill="#abb2bf">  </tspan><tspan x="199.6" fill="#abb2bf">|</tspan></text>
+</g>
+<g><rect x="399.2" y="16.0" width="367.2" height="403.0" rx="4" fill="#f7f7f7"/>
+<text x="411.2" y="41.0" fill="#000000" opacity="0.6" xml:space="preserve">gherkin · github</text>
+<text y="63.0" xml:space="preserve"><tspan x="411.2" fill="#57606a"># language: en</tspan></text>
+<text y="80.0" xml:space="preserve"><tspan x="411.2" fill="#0550ae">@checkout</tspan></text>
+<text y="97.0" xml:space="preserve"><tspan x="411.2" fill="#cf222e">Feature:</tspan><tspan x="473.6" fill="#000000"> </tspan><tspan x="481.4" fill="#000000">Checkout</tspan></text>
+<text y="114.0" xml:space="preserve"><tspan x="411.2" fill="#000000">  A customer pays for the items in the cart.</tspan></text>
+<text y="131.0" xml:space="preserve"></text>
+<text y="148.0" xml:space="preserve"><tspan x="411.2" fill="#000000">  </tspan><tspan x="426.8" fill="#cf222e">Background:</tspan></text>
+<text y="165.0" xml:space="preserve"><tspan x="411.2" fill="#000000">    </tspan><tspan x="442.4" fill="#cf222e">Given</tspan><tspan x="481.4" fill="#000000"> the store has </tspan><tspan x="598.4" fill="#0a3069">&#34;apples&#34;</tspan><tspan x="660.8" fill="#000000"> in stock</tspan></text>
+<text y="182.0" xml:space="preserve"></text>
+<text y="199.0" xml:space="preserve"><tspan x="411.2" fill="#000000">  </tspan><tspan x="426.8" fill="#cf222e">Scenario Outline:</tspan><tspan x="559.4" fill="#000000"> </tspan><tspan x="567.2" fill="#000000">Pay for </tspan><tspan x="629.6" fill="#953800">&lt;count&gt;</tspan><tspan x="684.2" fill="#000000"> items</tspan></text>
+<text y="216.0" xml:space="preserve"><tspan x="411.2" fill="#000000">    </tspan><tspan x="442.4" fill="#cf222e">Given</tspan><tspan x="481.4" fill="#000000"> I have </tspan><tspan x="543.8" fill="#953800">&lt;count&gt;</tspan><tspan x="598.4" fill="#000000"> items in the cart</tspan></text>
+<text y="233.0" xml:space="preserve"><tspan x="411.2" fill="#000000">    </tspan><tspan x="442.4" fill="#cf222e">When</tspan><tspan x="473.6" fill="#000000"> I pay with a </tspan><tspan x="582.8" fill="#0a3069">&#34;credit card&#34;</tspan></text>
+<text y="250.0" xml:space="preserve"><tspan x="411.2" fill="#000000">    </tspan><tspan x="442.4" fill="#cf222e">Then</tspan><tspan x="473.6" fill="#000000"> the total is </tspan><tspan x="582.8" fill="#953800">&lt;total&gt;</tspan></text>
+<text y="267.0" xml:space="preserve"><tspan x="411.2" fill="#000000">    </tspan><tspan x="442.4" fill="#cf222e">And</tspan><tspan x="465.8" fill="#000000"> I get a receipt:</tspan></text>
+<text y="284.0" xml:space="preserve"><tspan x="411.2" fill="#000000">      </tspan><tspan x="458.0" fill="#1f2328">&#34;&#34;&#34;</tspan><tspan x="481.4" fill="#990000" font-weight="bold">json</tspan></text>
+<text y="301.0" xml:space="preserve"><tspan x="411.2" fill="#000000">      </tspan><tspan x="458.0" fill="#1f2328">{</tspan><tspan x="465.8" fill="#000000"> </tspan><tspan x="473.6" fill="#0a3069">&#34;status&#34;</tspan><tspan x="536.0" fill="#1f2328">:</tspan><tspan x="543.8" fill="#000000"> </tspan><tspan x="551.6" fill="#0a3069">&#34;paid&#34;</tspan><tspan x="598.4" fill="#000000"> </tspan><tspan x="606.2" fill="#1f2328">}</tspan></text>
+<text y="318.0" xml:space="preserve"><tspan x="411.2" fill="#1f2328">      &#34;&#34;&#34;</tspan></text>
+<text y="335.0" xml:space="preserve"></text>
+<text y="352.0" xml:space="preserve"><tspan x="411.2" fill="#000000">    </tspan><tspan x="442.4" fill="#cf222e">Examples:</tspan></text>
+<text y="369.0" xml:space="preserve"><tspan x="411.2" fill="#000000">      </tspan><tspan x="458.0" fill="#1f2328">|</tspan><tspan x="465.8" fill="#000000"> </tspan><tspan x="473.6" fill="#0a3069">count</tspan><tspan x="512.6" fill="#000000"> </tspan><tspan x="520.4" fill="#1f2328">|</tspan><tspan x="528.2" fill="#000000"> </tspan><tspan x="536.0" fill="#0a3069">total</tspan><tspan x="575.0" fill="#000000"> </tspan><tspan x="582.8" fill="#1f2328">|</tspan></text>
+<text y="386.0" xml:space="preserve"><tspan x="411.2" fill="#000000">      </tspan><tspan x="458.0" fill="#1f2328">|</tspan><tspan x="465.8" fill="#000000"> </tspan><tspan x="473.6" fill="#0550ae">1</tspan><tspan x="481.4" fill="#000000">     </tspan><tspan x="520.4" fill="#1f2328">|</tspan><tspan x="528.2" fill="#000000"> </tspan><tspan x="536.0" fill="#0550ae">2.50</tspan><tspan x="567.2" fill="#000000">  </tspan><tspan x="582.8" fill="#1f2328">|</tspan></text>
+<text y="403.0" xml:space="preserve"><tspan x="411.2" fill="#000000">      </tspan><tspan x="458.0" fill="#1f2328">|</tspan><tspan x="465.8" fill="#000000"> </tspan><tspan x="473.6" fill="#0550ae">3</tspan><tspan x="481.4" fill="#000000">     </tspan><tspan x="520.4" fill="#1f2328">|</tspan><tspan x="528.2" fill="#000000"> </tspan><tspan x="536.0" fill="#0550ae">7.50</tspan><tspan x="567.2" fill="#000000">  </tspan><tspan x="582.8" fill="#1f2328">|</tspan></text>
+</g>
+</svg>

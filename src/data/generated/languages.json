@@ -1,38 +1,70 @@
 {
-  "version": "0.8.2",
+  "version": "0.13.1",
   "languages": [
     {
-      "name": "bash",
+      "name": "asm",
       "aliases": [
-        "sh",
-        "shell",
-        "zsh"
+        "assembly",
+        "nasm",
+        "gas"
       ],
       "extensions": [
-        ".sh",
-        ".bash",
-        ".zsh",
-        ".bashrc",
-        ".bash_profile",
-        ".profile",
-        ".zshrc"
+        ".asm",
+        ".s",
+        ".nasm"
       ],
-      "package": "github.com/xo/transit/grammars/bash",
-      "source": "https://github.com/tree-sitter/tree-sitter-bash",
+      "package": "github.com/xo/transit/grammars/asm",
+      "source": "https://github.com/xo/transit",
       "group": "Programming languages",
-      "sample": "#!/usr/bin/env bash\n# Count the lines of each file.\nset -euo pipefail\n\ncount() {\n  local file=\"$1\"\n  wc -l \u003c \"$file\"\n}\n\nfor f in \"${@:-.}\"/*.go; do\n  if [[ -f $f ]]; then\n    printf '%s: %d\\n' \"$f\" \"$(count \"$f\")\"\n  fi\ndone\nexport TOTAL=42\n"
+      "sample": "; Add the areas of two shapes.\nsection .data\n    msg db \"total: %d\", 10, 0\n\nsection .text\nglobal main\nextern printf\n\nmain:\n    push rbp\n    mov rbp, rsp\n    mov eax, [rel width]\n    imul eax, 3\n    add eax, 12\n    lea rdi, [rel msg]\n    mov esi, eax\n    call printf\n    xor eax, eax\n    pop rbp\n    ret\n"
+    },
+    {
+      "name": "awk",
+      "aliases": [
+        "gawk",
+        "mawk",
+        "nawk"
+      ],
+      "extensions": [
+        ".awk",
+        ".auk",
+        ".gawk",
+        ".mawk",
+        ".nawk"
+      ],
+      "package": "github.com/xo/transit/grammars/awk",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "# Count the words of each user in a log, and print the top ten.\nBEGIN {\n    FS = \":\"\n    total = 0\n}\n\n/^#/ { next }\n\nNF \u003e= 2 {\n    words = split($2, parts, / +/)\n    count[$1] += words\n    total += words\n}\n\nEND {\n    for (user in count)\n        printf \"%-12s %6d %5.1f%%\\n\", user, count[user], 100 * count[user] / total | \"sort -k2 -nr | head\"\n}\n"
+    },
+    {
+      "name": "batchfile",
+      "aliases": [
+        "bat",
+        "batch",
+        "cmd"
+      ],
+      "extensions": [
+        ".bat",
+        ".cmd"
+      ],
+      "package": "github.com/xo/transit/grammars/batchfile",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "@echo off\nrem Measure the shapes in a folder.\nsetlocal enabledelayedexpansion\nset \"dir=%~dp0shapes\"\nset /a count=0\nif not exist \"%dir%\" (\n    echo no folder: %dir% 1\u003e\u00262\n    exit /b 1\n)\nfor %%f in (\"%dir%\\*.txt\") do (\n    set /a count+=1\n    echo !count!: %%~nxf\n)\ngoto :done\n:done\necho total: %count%\n"
     },
     {
       "name": "c",
       "aliases": [
-        "h"
+        "h",
+        "clite"
       ],
       "extensions": [
         ".c",
         ".h"
       ],
-      "package": "github.com/xo/transit/grammars/c",
-      "source": "https://github.com/tree-sitter/tree-sitter-c",
+      "package": "github.com/xo/transit/grammars/clite",
+      "source": "https://github.com/xo/transit",
       "group": "Programming languages",
       "sample": "#include \u003cstdio.h\u003e\n#define MAX 16\n\n/* A point on the plane. */\ntypedef struct {\n\tint x, y;\n} point;\n\nstatic int sum(const point *p, size_t n) {\n\tint total = 0;\n\tfor (size_t i = 0; i \u003c n; i++) {\n\t\ttotal += p[i].x * p[i].y; // area\n\t}\n\treturn total;\n}\n\nint main(void) {\n\tpoint pts[MAX] = {{1, 2}, {3, 4}};\n\tprintf(\"%d\\n\", sum(pts, 2));\n\treturn 0;\n}\n"
     },
@@ -50,11 +82,85 @@
       "sample": "-- Daily page views for the last week.\nCREATE TABLE IF NOT EXISTS hits\n(\n    event_date Date,\n    url String,\n    user_id UInt64\n)\nENGINE = MergeTree\nORDER BY (event_date, url);\n\nSELECT event_date, count() AS views, uniq(user_id) AS users\nFROM hits\nWHERE event_date \u003e= today() - 7\nGROUP BY event_date\nORDER BY event_date\nLIMIT 10;\n"
     },
     {
+      "name": "clojure",
+      "aliases": [
+        "clj",
+        "cljs",
+        "cljc",
+        "edn"
+      ],
+      "extensions": [
+        ".clj",
+        ".cljs",
+        ".cljc",
+        ".edn"
+      ],
+      "package": "github.com/xo/transit/grammars/clojure",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "(ns shapes.core\n  (:require [clojure.string :as str]))\n\n;; A shape with an area.\n(defrecord Circle [radius])\n\n(defn area\n  \"Returns the area of a circle.\"\n  [{:keys [radius]}]\n  (* Math/PI radius radius))\n\n(defn -main [\u0026 args]\n  (let [shapes [(-\u003eCircle 1.5) (-\u003eCircle 2)]\n        total (reduce + (map area shapes))]\n    (println (format \"total: %.2f, count: %d\" total (count shapes)))\n    (println (str/join \", \" (map :radius shapes)))))\n"
+    },
+    {
+      "name": "cmake",
+      "aliases": [],
+      "extensions": [
+        ".cmake",
+        "CMakeLists.txt"
+      ],
+      "package": "github.com/xo/transit/grammars/cmake",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "# Build the shapes.\ncmake_minimum_required(VERSION 3.20)\nproject(shapes VERSION 1.0 LANGUAGES CXX)\n\noption(SHAPES_TESTS \"Build the tests\" ON)\nset(SOURCES src/circle.cpp src/main.cpp)\n\nadd_executable(shapes ${SOURCES})\ntarget_compile_features(shapes PRIVATE cxx_std_20)\n\nif(SHAPES_TESTS AND NOT CMAKE_CROSSCOMPILING)\n  enable_testing()\n  add_test(NAME area COMMAND shapes --test)\nendif()\n\nfunction(shape_message name)\n  message(STATUS \"shape: ${name}\")\nendfunction()\n"
+    },
+    {
+      "name": "coffeescript",
+      "aliases": [
+        "coffee",
+        "coffee-script",
+        "iced"
+      ],
+      "extensions": [
+        ".coffee",
+        ".cake",
+        ".cjsx",
+        ".iced",
+        "Cakefile"
+      ],
+      "package": "github.com/xo/transit/grammars/coffeescript",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "# A shape with an area.\nclass Circle\n  constructor: (@radius = 1) -\u003e\n\n  area: -\u003e Math.PI * @radius * @radius\n\ntotal = (shapes) -\u003e\n  shapes\n    .map (s) -\u003e s.area()\n    .reduce ((a, b) -\u003e a + b), 0\n\nshapes = [new Circle(1.5), new Circle(2)]\nconsole.log \"total: #{total(shapes).toFixed 2}, count: #{shapes.length}\"\n"
+    },
+    {
+      "name": "commonlisp",
+      "aliases": [
+        "lisp",
+        "common-lisp",
+        "cl"
+      ],
+      "extensions": [
+        ".lisp",
+        ".asd",
+        ".cl",
+        ".l",
+        ".lsp",
+        ".ny",
+        ".podsl",
+        ".sexp"
+      ],
+      "package": "github.com/xo/transit/grammars/commonlisp",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "(defpackage :shapes\n  (:use :cl)\n  (:export #:main))\n(in-package :shapes)\n\n;;; A shape with an area.\n(defclass circle ()\n  ((radius :initarg :radius :reader radius)))\n\n(defgeneric area (shape)\n  (:documentation \"Returns the area of a shape.\"))\n\n(defmethod area ((c circle))\n  (* pi (radius c) (radius c)))\n\n(defparameter *shapes*\n  (list (make-instance 'circle :radius 1.5)\n        (make-instance 'circle :radius 2)))\n\n(defun main ()\n  (let ((total (reduce #'+ (mapcar #'area *shapes*))))\n    (format t \"total: ~,2f, count: ~d~%\" total (length *shapes*))\n    (loop for s in *shapes*\n          do (print (radius s)))))\n"
+    },
+    {
       "name": "cpp",
       "aliases": [
         "c++",
         "cc",
-        "cxx"
+        "cxx",
+        "hpp",
+        "cpplite"
       ],
       "extensions": [
         ".cc",
@@ -66,8 +172,8 @@
         ".hh",
         ".h++"
       ],
-      "package": "github.com/xo/transit/grammars/cpp",
-      "source": "https://github.com/tree-sitter/tree-sitter-cpp",
+      "package": "github.com/xo/transit/grammars/cpplite",
+      "source": "https://github.com/xo/transit",
       "group": "Programming languages",
       "sample": "#include \u003cstring\u003e\n#include \u003cvector\u003e\n\nnamespace geo {\n\n// A named shape.\ntemplate \u003ctypename T\u003e\nclass Shape {\npublic:\n\texplicit Shape(std::string name) : name_(std::move(name)) {}\n\tvirtual ~Shape() = default;\n\tvirtual T area() const = 0;\n\tconst std::string \u0026name() const noexcept { return name_; }\n\nprivate:\n\tstd::string name_;\n};\n\nauto total(const std::vector\u003cShape\u003cdouble\u003e *\u003e \u0026v) -\u003e double {\n\tdouble sum = 0.0;\n\tfor (auto *s : v) sum += s-\u003earea();\n\treturn sum;\n}\n\n} // namespace geo\n"
     },
@@ -82,9 +188,62 @@
         ".cql"
       ],
       "package": "github.com/xo/transit/grammars/cql",
-      "source": "https://github.com/shotover/tree-sitter-cql",
+      "source": "https://github.com/xo/transit",
       "group": "SQL",
       "sample": "CREATE KEYSPACE IF NOT EXISTS shop\n  WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 3};\n\nCREATE TABLE IF NOT EXISTS shop.logins (\n  user_id uuid,\n  at timestamp,\n  ip inet,\n  PRIMARY KEY (user_id, at)\n) WITH CLUSTERING ORDER BY (at DESC);\n\nINSERT INTO shop.logins (user_id, at, ip)\n  VALUES (5132b130-ae79-11e4-ab27-0800200c9a66, '2026-12-02', '10.0.0.1');\n\nSELECT at, ip FROM shop.logins\n  WHERE user_id = 5132b130-ae79-11e4-ab27-0800200c9a66 LIMIT 5;\n"
+    },
+    {
+      "name": "crystal",
+      "aliases": [
+        "cr"
+      ],
+      "extensions": [
+        ".cr"
+      ],
+      "package": "github.com/xo/transit/grammars/crystal",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "require \"math\"\n\n# A shape with an area.\nstruct Circle\n  getter radius : Float64\n\n  def initialize(@radius : Float64)\n  end\n\n  def area : Float64\n    Math::PI * @radius * @radius\n  end\nend\n\nshapes = [Circle.new(1.5), Circle.new(2.0)]\ntotal = shapes.sum(\u0026.area)\nputs \"total: #{total.round(2)}, count: #{shapes.size}\"\n"
+    },
+    {
+      "name": "csharp",
+      "aliases": [
+        "cs",
+        "c#"
+      ],
+      "extensions": [
+        ".cs",
+        ".csx"
+      ],
+      "package": "github.com/xo/transit/grammars/csharp",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "using System;\nusing System.Linq;\n\nnamespace Shapes;\n\n// A shape with an area.\npublic interface IShape { double Area(); }\n\n[Serializable]\npublic record Circle(double Radius) : IShape\n{\n    public double Area() =\u003e Math.PI * Radius * Radius;\n}\n\npublic static class Program\n{\n    public static void Main(string[] args)\n    {\n        var shapes = new IShape[] { new Circle(1.5), new Circle(2) };\n        var total = shapes.Sum(s =\u003e s.Area());\n        Console.WriteLine($\"total: {total:F2}, count: {shapes.Length}\");\n    }\n}\n"
+    },
+    {
+      "name": "css",
+      "aliases": [],
+      "extensions": [
+        ".css"
+      ],
+      "package": "github.com/xo/transit/grammars/css",
+      "source": "https://github.com/xo/transit",
+      "group": "Markup and templates",
+      "sample": "/* The card of a shape. */\n@import url(\"theme.css\");\n\n:root {\n  --accent: #3b82f6;\n}\n\n.card \u003e h1,\n.card a:hover::after {\n  color: var(--accent);\n  margin: 0 auto 1.5rem;\n  font: 600 1rem/1.4 \"Inter\", sans-serif !important;\n}\n\n@media (min-width: 640px) {\n  #shapes [data-kind=\"circle\"] {\n    width: calc(100% - 2em);\n  }\n}\n"
+    },
+    {
+      "name": "csv",
+      "aliases": [
+        "tsv"
+      ],
+      "extensions": [
+        ".csv",
+        ".tsv"
+      ],
+      "package": "github.com/xo/transit/grammars/csv",
+      "source": "https://github.com/xo/transit",
+      "group": "Data and configuration",
+      "sample": "name,sides,area,filled,color\ncircle,0,7.07,true,red\nsquare,4,4.00,false,blue\n\"right triangle\",3,6.00,true,\"dark green\"\nhexagon,6,10.39,false,\n"
     },
     {
       "name": "cypher",
@@ -96,9 +255,97 @@
         ".cyp"
       ],
       "package": "github.com/xo/transit/grammars/neo4j",
-      "source": "https://github.com/taekwombo/tree-sitter-cypher",
+      "source": "https://github.com/xo/transit",
       "group": "Other query languages",
       "sample": "// Friends of friends that Alice does not know yet.\nMATCH (alice:Person {name: 'Alice'})-[:KNOWS]-\u003e(friend)-[:KNOWS]-\u003e(fof)\nWHERE NOT (alice)-[:KNOWS]-\u003e(fof) AND fof \u003c\u003e alice\nRETURN fof.name AS name, count(friend) AS mutual\nORDER BY mutual DESC\nLIMIT 10\n"
+    },
+    {
+      "name": "d",
+      "aliases": [
+        "dlang"
+      ],
+      "extensions": [
+        ".d",
+        ".di"
+      ],
+      "package": "github.com/xo/transit/grammars/d",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "import std.algorithm : map, sum;\nimport std.math : PI;\nimport std.stdio;\n\n/// A shape with an area.\nstruct Circle\n{\n    double radius;\n\n    double area() const @safe pure\n    {\n        return PI * radius * radius;\n    }\n}\n\nvoid main()\n{\n    auto shapes = [Circle(1.5), Circle(2)];\n    double total = shapes.map!(s =\u003e s.area).sum;\n    writefln(\"total: %.2f, count: %d\", total, shapes.length);\n}\n"
+    },
+    {
+      "name": "dart",
+      "aliases": [],
+      "extensions": [
+        ".dart"
+      ],
+      "package": "github.com/xo/transit/grammars/dart",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "import 'dart:math';\n\n// A shape with an area.\nabstract class Shape {\n  double get area;\n}\n\nclass Circle implements Shape {\n  final double radius;\n  const Circle(this.radius);\n\n  @override\n  double get area =\u003e pi * radius * radius;\n}\n\nvoid main() {\n  final shapes = \u003cShape\u003e[Circle(1.5), Circle(2)];\n  final total = shapes.fold\u003cdouble\u003e(0, (sum, s) =\u003e sum + s.area);\n  print('total: ${total.toStringAsFixed(2)}, count: ${shapes.length}');\n}\n"
+    },
+    {
+      "name": "diff",
+      "aliases": [
+        "patch",
+        "udiff"
+      ],
+      "extensions": [
+        ".diff",
+        ".patch"
+      ],
+      "package": "github.com/xo/transit/grammars/diff",
+      "source": "https://github.com/xo/transit",
+      "group": "Data and configuration",
+      "sample": "diff --git a/shapes.go b/shapes.go\nindex 3b18e51..a1c9d2f 100644\n--- a/shapes.go\n+++ b/shapes.go\n@@ -12,7 +12,8 @@ func Area(s Shape) float64 {\n \tswitch s := s.(type) {\n \tcase Circle:\n-\t\treturn 3.14 * s.R * s.R\n+\t\treturn math.Pi * s.R * s.R\n+\tcase Square:\n+\t\treturn s.Side * s.Side\n \t}\n \treturn 0\n }\n\\ No newline at end of file\n"
+    },
+    {
+      "name": "dockerfile",
+      "aliases": [
+        "containerfile",
+        "docker"
+      ],
+      "extensions": [
+        ".dockerfile",
+        ".containerfile",
+        "Dockerfile",
+        "Containerfile"
+      ],
+      "package": "github.com/xo/transit/grammars/dockerfile",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "# syntax=docker/dockerfile:1\nFROM golang:1.27 AS build\nWORKDIR /src\nCOPY go.mod go.sum ./\nRUN go mod download\nCOPY . .\nARG VERSION=dev\nRUN CGO_ENABLED=0 go build -ldflags=\"-s -w -X main.version=${VERSION}\" \\\n    -o /out/shapes ./cmd/shapes\n\nFROM gcr.io/distroless/static\nCOPY --from=build /out/shapes /usr/local/bin/shapes\nEXPOSE 8080\nENTRYPOINT [\"shapes\", \"--listen\", \":8080\"]\n"
+    },
+    {
+      "name": "dot",
+      "aliases": [
+        "graphviz",
+        "gv"
+      ],
+      "extensions": [
+        ".dot",
+        ".gv"
+      ],
+      "package": "github.com/xo/transit/grammars/dot",
+      "source": "https://github.com/xo/transit",
+      "group": "Markup and templates",
+      "sample": "// The kinds of shapes.\ndigraph shapes {\n  rankdir = LR;\n  node [shape = box, style = filled, fillcolor = \"#eeeeee\"];\n\n  shape -\u003e circle;\n  shape -\u003e polygon [label = \"has sides\"];\n  polygon -\u003e square;\n  polygon -\u003e triangle;\n\n  subgraph cluster_round {\n    label = \"round\";\n    circle;\n  }\n}\n"
+    },
+    {
+      "name": "dotenv",
+      "aliases": [
+        "env"
+      ],
+      "extensions": [
+        ".env",
+        ".env",
+        ".env.example",
+        ".env.local"
+      ],
+      "package": "github.com/xo/transit/grammars/dotenv",
+      "source": "https://github.com/xo/transit",
+      "group": "Data and configuration",
+      "sample": "# The settings of shapes.\nAPP_NAME=shapes\nexport LISTEN=\":8080\"\nDATABASE_URL='postgres://shapes@localhost/shapes'\nDEBUG=false\nLOG_DIR=\"${HOME}/logs/$APP_NAME\"\n"
     },
     {
       "name": "duckdb",
@@ -123,6 +370,63 @@
       "sample": "\u003cul\u003e\n\u003c%# A list of the users %\u003e\n\u003c% users.forEach(function (user) { %\u003e\n  \u003cli class=\"user\"\u003e\u003c%= user.name %\u003e\u003c/li\u003e\n\u003c% }) %\u003e\n\u003c/ul\u003e\n"
     },
     {
+      "name": "elisp",
+      "aliases": [
+        "cask",
+        "eask",
+        "emacs",
+        "emacs-lisp",
+        "el"
+      ],
+      "extensions": [
+        ".el",
+        ".eld",
+        ".emacs",
+        ".abbrev_defs",
+        ".emacs",
+        ".emacs.desktop",
+        ".gnus",
+        ".spacemacs",
+        ".viper",
+        "Cask",
+        "Eask",
+        "Project.ede",
+        "_emacs",
+        "abbrev_defs"
+      ],
+      "package": "github.com/xo/transit/grammars/elisp",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": ";;; shapes.el --- Shapes with an area  -*- lexical-binding: t -*-\n\n(require 'cl-lib)\n\n(defcustom shapes-precision 2\n  \"The number of digits after the point.\"\n  :type 'integer\n  :group 'shapes)\n\n(cl-defstruct circle radius)\n\n(defun shapes-area (c)\n  \"Return the area of the circle C.\"\n  (* float-pi (circle-radius c) (circle-radius c)))\n\n(defun shapes-report ()\n  \"Show the total area of some circles.\"\n  (interactive)\n  (let* ((shapes (list (make-circle :radius 1.5) (make-circle :radius 2)))\n         (total (apply #'+ (mapcar #'shapes-area shapes))))\n    (message \"total: %.*f, count: %d\" shapes-precision total (length shapes))))\n\n(global-set-key (kbd \"C-c s\") #'shapes-report)\n\n(provide 'shapes)\n"
+    },
+    {
+      "name": "elixir",
+      "aliases": [
+        "ex",
+        "exs",
+        "iex"
+      ],
+      "extensions": [
+        ".ex",
+        ".exs"
+      ],
+      "package": "github.com/xo/transit/grammars/elixir",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "defmodule Shapes do\n  @moduledoc \"Measure the shapes.\"\n\n  # A shape with an area.\n  defstruct radius: 1.0\n\n  def area(%Shapes{radius: r}), do: :math.pi() * r * r\n\n  def total(shapes) do\n    shapes\n    |\u003e Enum.map(\u0026area/1)\n    |\u003e Enum.sum()\n  end\nend\n\nshapes = [%Shapes{radius: 1.5}, %Shapes{radius: 2}]\nIO.puts(\"total: #{Float.round(Shapes.total(shapes), 2)}, count: #{length(shapes)}\")\n"
+    },
+    {
+      "name": "elm",
+      "aliases": [],
+      "extensions": [
+        ".elm"
+      ],
+      "package": "github.com/xo/transit/grammars/elm",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "module Main exposing (main)\n\nimport Html exposing (Html, button, div, text)\nimport Html.Events exposing (onClick)\n\n-- The state of the counter.\ntype alias Model =\n    { count : Int }\n\ntype Msg\n    = Increment\n    | Decrement\n\nupdate : Msg -\u003e Model -\u003e Model\nupdate msg model =\n    case msg of\n        Increment -\u003e\n            { model | count = model.count + 1 }\n\n        Decrement -\u003e\n            { model | count = model.count - 1 }\n\nview : Model -\u003e Html Msg\nview model =\n    div [] [ button [ onClick Increment ] [ text (String.fromInt model.count) ] ]\n"
+    },
+    {
       "name": "erb",
       "aliases": [
         "embedded_template",
@@ -137,57 +441,322 @@
       "sample": "\u003cul\u003e\n\u003c%# A list of the users %\u003e\n\u003c% users.each do |user| %\u003e\n  \u003cli class=\"user\"\u003e\u003c%= user.name %\u003e\u003c/li\u003e\n\u003c% end %\u003e\n\u003c/ul\u003e\n\u003c%- if admin -%\u003e\n  \u003ca href=\"/admin\"\u003eAdmin\u003c/a\u003e\n\u003c%- end -%\u003e\n"
     },
     {
+      "name": "erlang",
+      "aliases": [
+        "erl"
+      ],
+      "extensions": [
+        ".erl",
+        ".hrl"
+      ],
+      "package": "github.com/xo/transit/grammars/erlang",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "-module(shapes).\n-export([area/1, main/0]).\n\n%% A shape with an area.\n-record(circle, {radius = 1.0 :: float()}).\n\n-spec area(#circle{}) -\u003e float().\narea(#circle{radius = R}) -\u003e\n    math:pi() * R * R.\n\nmain() -\u003e\n    Shapes = [#circle{radius = 1.5}, #circle{radius = 2.0}],\n    Total = lists:sum([area(S) || S \u003c- Shapes]),\n    io:format(\"total: ~.2f, count: ~p~n\", [Total, length(Shapes)]).\n"
+    },
+    {
+      "name": "fish",
+      "aliases": [],
+      "extensions": [
+        ".fish"
+      ],
+      "package": "github.com/xo/transit/grammars/fish",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "# Show the size of each file of a folder.\nfunction sizes --argument dir\n    if test -z \"$dir\"\n        set dir .\n    end\n    for f in $dir/*\n        if test -f $f\n            set -l bytes (stat -c %s $f)\n            printf '%8d %s\\n' $bytes (basename $f)\n        else if test -d $f\n            echo \"$f/ is a folder\"\n        end\n    end | sort -n\nend\n\nset -gx PATH $HOME/bin $PATH\nsizes ~/src; and echo done; or echo \"failed: $status\"\n"
+    },
+    {
+      "name": "fortran",
+      "aliases": [
+        "f90",
+        "fortran-free-form"
+      ],
+      "extensions": [
+        ".f",
+        ".f77",
+        ".for",
+        ".fpp",
+        ".f90",
+        ".f03",
+        ".f08",
+        ".f95"
+      ],
+      "package": "github.com/xo/transit/grammars/fortran",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "module shapes\n  implicit none\n  ! A shape with an area.\n  type :: circle\n    real :: radius = 0.0\n  end type circle\ncontains\n  pure function area(c) result(a)\n    type(circle), intent(in) :: c\n    real :: a\n    a = 3.14159 * c%radius**2\n  end function area\nend module shapes\n\nprogram main\n  use shapes\n  type(circle) :: s(2)\n  integer :: i\n  real :: total = 0.0\n  s = [circle(1.5), circle(2.0)]\n  do i = 1, size(s)\n    total = total + area(s(i))\n  end do\n  print '(A, F0.2, A, I0)', 'total: ', total, ', count: ', size(s)\nend program main\n"
+    },
+    {
+      "name": "fsharp",
+      "aliases": [
+        "f#",
+        "fs",
+        "fsx",
+        "fsi"
+      ],
+      "extensions": [
+        ".fs",
+        ".fsi",
+        ".fsx"
+      ],
+      "package": "github.com/xo/transit/grammars/fsharp",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "module Shapes\n\nopen System\n\n// A shape with an area.\ntype Shape =\n    | Circle of radius: float\n    | Square of side: float\n\nlet area shape =\n    match shape with\n    | Circle r -\u003e Math.PI * r * r\n    | Square s -\u003e s * s\n\n[\u003cEntryPoint\u003e]\nlet main argv =\n    let shapes = [ Circle 1.5; Square 2.0 ]\n    let total = shapes |\u003e List.sumBy area\n    printfn $\"total: %.2f{total}, count: {List.length shapes}\"\n    0\n"
+    },
+    {
+      "name": "gherkin",
+      "aliases": [
+        "cucumber",
+        "feature",
+        "story"
+      ],
+      "extensions": [
+        ".feature",
+        ".story"
+      ],
+      "package": "github.com/xo/transit/grammars/gherkin",
+      "source": "https://github.com/xo/transit",
+      "group": "Markup and templates",
+      "sample": "# language: en\n@checkout\nFeature: Checkout\n  A customer pays for the items in the cart.\n\n  Background:\n    Given the store has \"apples\" in stock\n\n  Scenario Outline: Pay for \u003ccount\u003e items\n    Given I have \u003ccount\u003e items in the cart\n    When I pay with a \"credit card\"\n    Then the total is \u003ctotal\u003e\n    And I get a receipt:\n      \"\"\"json\n      { \"status\": \"paid\" }\n      \"\"\"\n\n    Examples:\n      | count | total |\n      | 1     | 2.50  |\n      | 3     | 7.50  |\n"
+    },
+    {
+      "name": "gitconfig",
+      "aliases": [
+        "git-config",
+        "gitmodules"
+      ],
+      "extensions": [
+        ".gitconfig",
+        ".gitmodules"
+      ],
+      "package": "github.com/xo/transit/grammars/gitconfig",
+      "source": "https://github.com/xo/transit",
+      "group": "Data and configuration",
+      "sample": "# The configuration of a repository.\n[core]\n\teditor = vim\n\tautocrlf = false\n[remote \"origin\"]\n\turl = git@github.com:example/shapes.git\n\tfetch = +refs/heads/*:refs/remotes/origin/*\n[branch \"main\"]\n\tremote = origin\n\tmerge = refs/heads/main\n[pack]\n\twindowMemory = 256m\n"
+    },
+    {
+      "name": "gitignore",
+      "aliases": [
+        "ignore",
+        "dockerignore",
+        "npmignore"
+      ],
+      "extensions": [
+        ".gitignore",
+        ".dockerignore",
+        ".npmignore"
+      ],
+      "package": "github.com/xo/transit/grammars/gitignore",
+      "source": "https://github.com/xo/transit",
+      "group": "Data and configuration",
+      "sample": "# Build output.\n/build/\n*.o\n*.so\n**/node_modules/\n!keep.o\n.env*\n[Tt]emp/\n\\#notes\n"
+    },
+    {
+      "name": "gleam",
+      "aliases": [],
+      "extensions": [
+        ".gleam"
+      ],
+      "package": "github.com/xo/transit/grammars/gleam",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "import gleam/float\nimport gleam/int\nimport gleam/io\nimport gleam/list\n\n/// A shape with an area.\npub type Circle {\n  Circle(radius: Float)\n}\n\npub fn area(circle: Circle) -\u003e Float {\n  3.14159 *. circle.radius *. circle.radius\n}\n\npub fn main() {\n  let shapes = [Circle(radius: 1.5), Circle(radius: 2.0)]\n  let total = shapes |\u003e list.map(area) |\u003e float.sum\n  io.println(\n    \"total: \" \u003c\u003e float.to_string(total)\n    \u003c\u003e \", count: \" \u003c\u003e int.to_string(list.length(shapes)),\n  )\n}\n"
+    },
+    {
+      "name": "glsl",
+      "aliases": [
+        "vert",
+        "frag",
+        "geom",
+        "tesc",
+        "tese",
+        "vsh",
+        "fsh"
+      ],
+      "extensions": [
+        ".glsl",
+        ".fp",
+        ".frag",
+        ".frg",
+        ".fsh",
+        ".fshader",
+        ".geo",
+        ".geom",
+        ".glslf",
+        ".glslv",
+        ".gs",
+        ".gshader",
+        ".rchit",
+        ".rmiss",
+        ".shader",
+        ".tesc",
+        ".tese",
+        ".vert",
+        ".vrx",
+        ".vs",
+        ".vsh",
+        ".vshader"
+      ],
+      "package": "github.com/xo/transit/grammars/glsl",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "#version 450 core\n\nlayout(location = 0) in vec3 aNormal;\nlayout(location = 1) in vec2 aUV;\nlayout(location = 0) out vec4 FragColor;\n\nuniform sampler2D albedo;\nuniform vec3 lightDir;\n\n// A light with a color and a strength.\nstruct Light {\n    vec3 color;\n    float intensity;\n};\n\nvec3 shade(vec3 n, Light light) {\n    float d = max(dot(normalize(n), -lightDir), 0.0);\n    return light.color * light.intensity * d;\n}\n\nvoid main() {\n    vec4 base = texture(albedo, aUV);\n    Light sun = Light(vec3(1.0, 0.95, 0.8), 1.5);\n    FragColor = vec4(base.rgb * shade(aNormal, sun), base.a);\n}\n"
+    },
+    {
       "name": "go",
       "aliases": [
-        "golang"
+        "golang",
+        "golite"
       ],
       "extensions": [
         ".go"
       ],
-      "package": "github.com/xo/transit/grammars/go",
-      "source": "https://github.com/tree-sitter/tree-sitter-go",
+      "package": "github.com/xo/transit/grammars/golite",
+      "source": "https://github.com/xo/transit",
       "group": "Programming languages",
       "sample": "// Package shapes measures shapes.\npackage shapes\n\nimport (\n\t\"fmt\"\n\t\"math\"\n)\n\n// Circle is a circle with a radius.\ntype Circle struct {\n\tRadius float64 `json:\"radius\"`\n}\n\n// Area returns the area of c.\nfunc (c Circle) Area() float64 {\n\treturn math.Pi * c.Radius * c.Radius\n}\n\nfunc Describe(shapes ...interface{ Area() float64 }) string {\n\tvar total float64\n\tfor i, s := range shapes {\n\t\ttotal += s.Area()\n\t\t_ = i\n\t}\n\treturn fmt.Sprintf(\"total: %.2f, ok=%t\", total, true)\n}\n"
     },
     {
       "name": "graphql",
       "aliases": [
-        "gql"
+        "gql",
+        "graphqllite"
       ],
       "extensions": [
         ".graphql",
         ".graphqls",
         ".gql"
       ],
-      "package": "github.com/xo/transit/grammars/graphql",
-      "source": "https://github.com/bkegley/tree-sitter-graphql",
+      "package": "github.com/xo/transit/grammars/graphqllite",
+      "source": "https://github.com/xo/transit",
       "group": "Other query languages",
       "sample": "# The latest posts of a user.\nquery UserPosts($id: ID!, $first: Int = 10) {\n  user(id: $id) {\n    name\n    posts(first: $first) {\n      edges {\n        node {\n          id\n          title\n          publishedAt\n        }\n      }\n    }\n  }\n}\n"
+    },
+    {
+      "name": "groovy",
+      "aliases": [
+        "gradle",
+        "gvy",
+        "jenkinsfile"
+      ],
+      "extensions": [
+        ".groovy",
+        ".gradle",
+        ".gvy",
+        "Jenkinsfile"
+      ],
+      "package": "github.com/xo/transit/grammars/groovy",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "package shapes\n\n// A shape with an area.\nclass Circle {\n    double radius = 1.0\n\n    double area() {\n        Math.PI * radius * radius\n    }\n}\n\ndef shapes = [new Circle(radius: 1.5), new Circle(radius: 2)]\ndef total = shapes.sum { it.area() }\nprintln \"total: ${String.format('%.2f', total)}, count: ${shapes.size()}\"\n"
+    },
+    {
+      "name": "handlebars",
+      "aliases": [
+        "hbs",
+        "htmlbars"
+      ],
+      "extensions": [
+        ".handlebars",
+        ".hbs"
+      ],
+      "package": "github.com/xo/transit/grammars/handlebars",
+      "source": "https://github.com/xo/transit",
+      "group": "Markup and templates",
+      "sample": "{{!-- A list of the people of a team. --}}\n\u003cdiv class=\"team\"\u003e\n  \u003ch1\u003e{{title}}\u003c/h1\u003e\n  {{#if people}}\n    \u003cul\u003e\n    {{#each people as |person index|}}\n      \u003cli class=\"{{#if person.active}}active{{/if}}\"\u003e\n        {{index}}: {{person.firstName}} {{person.lastName}}\n        {{{person.bio}}}\n        {{link \"Profile\" href=(concat \"/people/\" person.id)}}\n      \u003c/li\u003e\n    {{/each}}\n    \u003c/ul\u003e\n  {{else}}\n    {{\u003e empty-list reason=\"No people.\"}}\n  {{/if}}\n\u003c/div\u003e\n"
+    },
+    {
+      "name": "haskell",
+      "aliases": [
+        "hs"
+      ],
+      "extensions": [
+        ".hs"
+      ],
+      "package": "github.com/xo/transit/grammars/haskell",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "module Main where\n\nimport qualified Data.Map as M\n\n-- | A shape with an area.\ndata Shape = Circle Double | Square Double\n  deriving (Show, Eq)\n\narea :: Shape -\u003e Double\narea (Circle r) = pi * r * r\narea (Square s) = s * s\n\nmain :: IO ()\nmain = do\n  let shapes = [Circle 1.5, Square 2]\n      names = M.fromList (zip [1 :: Int ..] shapes)\n  putStrLn (\"total: \" ++ show (sum (map area shapes)))\n  print (M.size names)\n"
+    },
+    {
+      "name": "hcl",
+      "aliases": [
+        "terraform",
+        "tf",
+        "tfvars",
+        "nomad"
+      ],
+      "extensions": [
+        ".hcl",
+        ".tf",
+        ".tfvars",
+        ".nomad"
+      ],
+      "package": "github.com/xo/transit/grammars/hcl",
+      "source": "https://github.com/xo/transit",
+      "group": "Data and configuration",
+      "sample": "# A bucket for the shapes.\nvariable \"region\" {\n  type    = string\n  default = \"us-east-1\"\n}\n\nresource \"aws_s3_bucket\" \"shapes\" {\n  bucket = \"shapes-${var.region}\"\n  tags = {\n    Name  = \"shapes\"\n    Count = length(var.names)\n  }\n}\n\noutput \"arns\" {\n  value = [for b in aws_s3_bucket.shapes[*] : b.arn if b.bucket != \"\"]\n}\n"
     },
     {
       "name": "html",
       "aliases": [
         "htm",
-        "xhtml"
+        "xhtml",
+        "htmllite"
       ],
       "extensions": [
         ".html",
         ".htm",
         ".xhtml"
       ],
-      "package": "github.com/xo/transit/grammars/html",
-      "source": "https://github.com/tree-sitter/tree-sitter-html",
+      "package": "github.com/xo/transit/grammars/htmllite",
+      "source": "https://github.com/xo/transit",
       "group": "Markup and templates",
       "sample": "\u003c!DOCTYPE html\u003e\n\u003chtml lang=\"en\"\u003e\n\u003chead\u003e\n  \u003cmeta charset=\"utf-8\"\u003e\n  \u003ctitle\u003eShapes \u0026amp; colors\u003c/title\u003e\n  \u003cstyle\u003ebody { color: #333; }\u003c/style\u003e\n\u003c/head\u003e\n\u003cbody\u003e\n  \u003c!-- the main list --\u003e\n  \u003cul id=\"shapes\" class=\"list\"\u003e\n    \u003cli data-sides=\"3\"\u003eTriangle\u003c/li\u003e\n    \u003cli data-sides=\"4\" hidden\u003eSquare\u003c/li\u003e\n  \u003c/ul\u003e\n  \u003cscript\u003edocument.title = \"ready\";\u003c/script\u003e\n\u003c/body\u003e\n\u003c/html\u003e\n"
     },
     {
+      "name": "http",
+      "aliases": [
+        "https",
+        "rest"
+      ],
+      "extensions": [
+        ".http",
+        ".rest"
+      ],
+      "package": "github.com/xo/transit/grammars/http",
+      "source": "https://github.com/xo/transit",
+      "group": "Data and configuration",
+      "sample": "### Measure a shape.\nPOST https://shapes.example.com/api/measure?unit=cm HTTP/1.1\nContent-Type: application/json\nAuthorization: Bearer {{token}}\n\n{\"name\": \"circle\", \"radius\": 1.5}\n\n###\nHTTP/1.1 200 OK\nContent-Type: application/json\n\n{\"name\": \"circle\", \"area\": 7.07}\n"
+    },
+    {
+      "name": "ini",
+      "aliases": [
+        "cfg",
+        "conf",
+        "dosini"
+      ],
+      "extensions": [
+        ".ini",
+        ".cfg",
+        ".conf"
+      ],
+      "package": "github.com/xo/transit/grammars/ini",
+      "source": "https://github.com/xo/transit",
+      "group": "Data and configuration",
+      "sample": "; The settings of shapes.\n[server]\nhost = localhost\nport = 8080\ndebug = false\n\n[shapes]\nnames = \"circle, square\"\npath: /var/lib/shapes\n"
+    },
+    {
       "name": "java",
-      "aliases": [],
+      "aliases": [
+        "javalite"
+      ],
       "extensions": [
         ".java"
       ],
-      "package": "github.com/xo/transit/grammars/java",
-      "source": "https://github.com/tree-sitter/tree-sitter-java",
+      "package": "github.com/xo/transit/grammars/javalite",
+      "source": "https://github.com/xo/transit",
       "group": "Programming languages",
       "sample": "package geo;\n\nimport java.util.List;\n\n/** A shape with an area. */\npublic abstract class Shape implements Comparable\u003cShape\u003e {\n    private static final int SIDES = 0;\n    protected final String name;\n\n    protected Shape(String name) {\n        this.name = name;\n    }\n\n    public abstract double area();\n\n    @Override\n    public int compareTo(Shape other) {\n        return Double.compare(area(), other.area());\n    }\n\n    public static double total(List\u003c? extends Shape\u003e shapes) {\n        return shapes.stream().mapToDouble(Shape::area).sum();\n    }\n}\n"
     },
@@ -198,7 +767,8 @@
         "jsx",
         "node",
         "mjs",
-        "cjs"
+        "cjs",
+        "javascriptlite"
       ],
       "extensions": [
         ".js",
@@ -206,33 +776,189 @@
         ".cjs",
         ".jsx"
       ],
-      "package": "github.com/xo/transit/grammars/javascript",
-      "source": "https://github.com/tree-sitter/tree-sitter-javascript",
+      "package": "github.com/xo/transit/grammars/javascriptlite",
+      "source": "https://github.com/xo/transit",
       "group": "Programming languages",
       "sample": "import { readFile } from \"node:fs/promises\";\n\n// Shapes by name.\nconst SHAPES = new Map([[\"square\", 4], [\"triangle\", 3]]);\n\nexport class Shape {\n  #name;\n  constructor(name) {\n    this.#name = name;\n  }\n  get sides() {\n    return SHAPES.get(this.#name) ?? 0;\n  }\n}\n\nexport async function load(path, { strict = false } = {}) {\n  const text = await readFile(path, \"utf8\");\n  const names = text.split(/\\s+/).filter(Boolean);\n  if (strict \u0026\u0026 names.length === 0) throw new Error(`empty: ${path}`);\n  return names.map((n) =\u003e new Shape(n));\n}\n"
     },
     {
-      "name": "jsdoc",
-      "aliases": [],
-      "extensions": [],
-      "package": "github.com/xo/transit/grammars/jsdoc",
-      "source": "https://github.com/tree-sitter/tree-sitter-jsdoc",
+      "name": "jinja",
+      "aliases": [
+        "django",
+        "html+django",
+        "html+jinja",
+        "htmldjango",
+        "jinja2",
+        "j2"
+      ],
+      "extensions": [
+        ".jinja",
+        ".j2",
+        ".jinja2"
+      ],
+      "package": "github.com/xo/transit/grammars/jinja",
+      "source": "https://github.com/xo/transit",
       "group": "Markup and templates",
-      "sample": "/**\n * Loads the shapes of a file, as {@link Shape} values.\n *\n * @param {string} path The path of the file.\n * @param {Object} [options] The options.\n * @param {boolean} options.strict Fail on an empty file.\n * @returns {Promise\u003cShape[]\u003e} The shapes.\n * @throws {Error} When the file is empty.\n */\n"
+      "sample": "{% extends \"base.html\" %}\n\n{# A list of the users that are active. #}\n{% block content %}\n  \u003ch1\u003e{{ title|upper }}\u003c/h1\u003e\n  \u003cul\u003e\n  {%- for user in users if user.active %}\n    \u003cli class=\"{{ loop.cycle('odd', 'even') }}\"\u003e\n      {{ user.name|default(\"anonymous\")|e }} ({{ user.posts|length }})\n    \u003c/li\u003e\n  {%- else %}\n    \u003cli\u003eNo users.\u003c/li\u003e\n  {%- endfor %}\n  \u003c/ul\u003e\n  {% if page is defined and page \u003e 1 %}\n    \u003ca href=\"?page={{ page - 1 }}\"\u003eBack\u003c/a\u003e\n  {% endif %}\n{% endblock %}\n"
     },
     {
       "name": "json",
-      "aliases": [],
+      "aliases": [
+        "jsonc",
+        "jsonl",
+        "json5",
+        "jsonlite"
+      ],
       "extensions": [
         ".json",
+        ".jsonc",
+        ".jsonl",
+        ".json5",
         ".prettierrc",
         ".babelrc",
         ".eslintrc"
       ],
-      "package": "github.com/xo/transit/grammars/json",
-      "source": "https://github.com/tree-sitter/tree-sitter-json",
-      "group": "Markup and templates",
+      "package": "github.com/xo/transit/grammars/jsonlite",
+      "source": "https://github.com/xo/transit",
+      "group": "Data and configuration",
       "sample": "{\n  \"name\": \"shapes\",\n  \"version\": \"1.2.0\",\n  \"private\": true,\n  \"sides\": [3, 4, 5.5, -1e3],\n  \"owner\": null,\n  \"scripts\": {\n    \"test\": \"go test ./...\",\n    \"escape\": \"a \\\"quoted\\\" word\\n\"\n  }\n}\n"
+    },
+    {
+      "name": "jsonnet",
+      "aliases": [
+        "libsonnet"
+      ],
+      "extensions": [
+        ".jsonnet",
+        ".libsonnet"
+      ],
+      "package": "github.com/xo/transit/grammars/jsonnet",
+      "source": "https://github.com/xo/transit",
+      "group": "Data and configuration",
+      "sample": "// A deployment of a web service.\nlocal replicas = 3;\nlocal labels(name) = { app: name, tier: 'web' };\n\n{\n  apiVersion: 'apps/v1',\n  kind: 'Deployment',\n  metadata: {\n    name: 'web',\n    labels: labels('web'),\n  },\n  spec: {\n    replicas: replicas,\n    template+: {\n      containers: [\n        { name: c, image: 'nginx:%s' % std.extVar('tag') }\n        for c in ['web', 'proxy']\n      ],\n    },\n  },\n  hidden:: if replicas \u003e 1 then 'many' else 'one',\n}\n"
+    },
+    {
+      "name": "julia",
+      "aliases": [
+        "jl"
+      ],
+      "extensions": [
+        ".jl"
+      ],
+      "package": "github.com/xo/transit/grammars/julia",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "# A shape with an area.\nabstract type Shape end\n\nstruct Circle \u003c: Shape\n    radius::Float64\nend\n\narea(c::Circle) = π * c.radius^2\n\nfunction main()\n    shapes = [Circle(1.5), Circle(2.0)]\n    total = sum(area, shapes)\n    println(\"total: $(round(total, digits=2)), count: $(length(shapes))\")\nend\n\nmain()\n"
+    },
+    {
+      "name": "kotlin",
+      "aliases": [
+        "kt",
+        "kts"
+      ],
+      "extensions": [
+        ".kt",
+        ".kts"
+      ],
+      "package": "github.com/xo/transit/grammars/kotlin",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "package shapes\n\nimport kotlin.math.PI\n\n// A shape with an area.\nsealed interface Shape {\n    fun area(): Double\n}\n\ndata class Circle(val radius: Double = 1.0) : Shape {\n    override fun area(): Double = PI * radius * radius\n}\n\nfun main() {\n    val shapes = listOf(Circle(1.5), Circle(2.0))\n    val total = shapes.sumOf { it.area() }\n    println(\"total: ${\"%.2f\".format(total)}, count: ${shapes.size}\")\n}\n"
+    },
+    {
+      "name": "less",
+      "aliases": [
+        "less-css"
+      ],
+      "extensions": [
+        ".less"
+      ],
+      "package": "github.com/xo/transit/grammars/less",
+      "source": "https://github.com/xo/transit",
+      "group": "Markup and templates",
+      "sample": "// The colors of the shapes.\n@primary: #3366cc;\n@radius: 4px;\n\n.rounded(@r: @radius) {\n  border-radius: @r;\n}\n\n.shape {\n  color: darken(@primary, 10%);\n  .rounded(8px);\n\n  \u0026:hover {\n    color: @primary;\n  }\n}\n"
+    },
+    {
+      "name": "liquid",
+      "aliases": [],
+      "extensions": [
+        ".liquid"
+      ],
+      "package": "github.com/xo/transit/grammars/liquid",
+      "source": "https://github.com/xo/transit",
+      "group": "Markup and templates",
+      "sample": "{% comment %}A list of the products of a collection.{% endcomment %}\n{% assign sale = collection.products | where: \"available\", true %}\n\u003ch1\u003e{{ collection.title | upcase }}\u003c/h1\u003e\n\u003cul\u003e\n{%- for product in sale limit: 4 %}\n  \u003cli class=\"{% cycle 'odd', 'even' %}\"\u003e\n    \u003ca href=\"{{ product.url }}\"\u003e{{ product.title | escape }}\u003c/a\u003e\n    {% if product.price \u003e 1000 and product.tags contains \"sale\" %}\n      \u003cspan\u003e{{ product.price | money }}\u003c/span\u003e\n    {% else %}\n      {{ product.price | default: 0 | money }}\n    {% endif %}\n  \u003c/li\u003e\n{%- else %}\n  \u003cli\u003eNo products.\u003c/li\u003e\n{%- endfor %}\n\u003c/ul\u003e\n{% render \"footer\", year: \"now\" | date: \"%Y\" %}\n"
+    },
+    {
+      "name": "lua",
+      "aliases": [],
+      "extensions": [
+        ".lua"
+      ],
+      "package": "github.com/xo/transit/grammars/lua",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "-- A shape with an area.\nlocal Circle = {}\nCircle.__index = Circle\n\nfunction Circle.new(radius)\n  return setmetatable({ radius = radius or 1 }, Circle)\nend\n\nfunction Circle:area()\n  return math.pi * self.radius ^ 2\nend\n\nlocal shapes = { Circle.new(1.5), Circle.new(2) }\nlocal total = 0\nfor _, s in ipairs(shapes) do\n  total = total + s:area()\nend\nprint(string.format(\"total: %.2f, count: %d\", total, #shapes))\n"
+    },
+    {
+      "name": "makefile",
+      "aliases": [
+        "make",
+        "mk",
+        "mak"
+      ],
+      "extensions": [
+        ".mk",
+        ".mak",
+        "Makefile",
+        "makefile",
+        "GNUmakefile"
+      ],
+      "package": "github.com/xo/transit/grammars/makefile",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "# Build the shapes.\nGO ?= go\nVERSION := $(shell git describe --tags)\nSRC = $(wildcard *.go)\n\n.PHONY: all test clean\n\nall: shapes\n\nshapes: $(SRC)\n\t$(GO) build -ldflags=\"-X main.version=$(VERSION)\" -o $@ .\n\ntest:\n\t@$(GO) test ./...\n\nclean:\n\t$(GO) clean\n"
+    },
+    {
+      "name": "markdown",
+      "aliases": [
+        "md"
+      ],
+      "extensions": [
+        ".md",
+        ".markdown"
+      ],
+      "package": "github.com/xo/transit/grammars/markdown",
+      "source": "https://github.com/xo/transit",
+      "group": "Markup and templates",
+      "sample": "# Shapes\n\nA *small* library that computes the **area** of a shape. See the\n[documentation](https://example.com/shapes) or `go doc shapes`.\n\n## Install\n\n```sh\ngo install example.com/shapes@latest\n```\n\n- Circles and squares\n- [x] Areas\n- [ ] Perimeters\n\n\u003e Each shape has an `Area` method.\n"
+    },
+    {
+      "name": "matlab",
+      "aliases": [
+        "octave"
+      ],
+      "extensions": [
+        ".matlab"
+      ],
+      "package": "github.com/xo/transit/grammars/matlab",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "% A shape with an area.\nclassdef Circle\n  properties\n    Radius = 0\n  end\n  methods\n    function obj = Circle(r)\n      obj.Radius = r;\n    end\n    function a = area(obj)\n      a = pi * obj.Radius .^ 2;\n    end\n  end\nend\n\nshapes = {Circle(1.5), Circle(2)};\nareas = cellfun(@(s) s.area(), shapes);\ntotal = sum(areas');\nfprintf(\"total: %.2f, count: %d\\n\", total, numel(shapes));\n"
+    },
+    {
+      "name": "mermaid",
+      "aliases": [
+        "mmd"
+      ],
+      "extensions": [
+        ".mmd",
+        ".mermaid"
+      ],
+      "package": "github.com/xo/transit/grammars/mermaid",
+      "source": "https://github.com/xo/transit",
+      "group": "Markup and templates",
+      "sample": "%% The kinds of shapes.\nflowchart LR\n    shape[Shape] --\u003e circle((Circle))\n    shape --\u003e polygon{Polygon}\n    polygon --\u003e|four sides| square[Square]\n    polygon --\u003e|three sides| triangle[Triangle]\n    classDef round fill:#eee,stroke:#333\n    class circle round\n"
     },
     {
       "name": "mysql",
@@ -246,6 +972,95 @@
       "source": "https://github.com/xo/transit",
       "group": "SQL",
       "sample": "/*!40101 SET NAMES utf8mb4 */;\nUSE `shop`;\n\n-- The orders of each customer, with a running total.\nCREATE TABLE IF NOT EXISTS `orders` (\n  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,\n  `customer_id` INT UNSIGNED NOT NULL,\n  `total` DECIMAL(10, 2) DEFAULT 0.00,\n  `placed` DATETIME DEFAULT CURRENT_TIMESTAMP,\n  PRIMARY KEY (`id`),\n  KEY `idx_customer` (`customer_id`),\n  CONSTRAINT `fk_customer` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;\n\nSET @since = '2026-01-01', @@session.sql_mode = 'TRADITIONAL';\n\nWITH recent AS (\n  SELECT o.customer_id, o.total, o.placed\n    FROM orders AS o\n   WHERE o.placed \u003e= @since AND o.total \u003e 0x10\n)\nSELECT c.name, r.total,\n       sum(r.total) OVER (PARTITION BY c.id ORDER BY r.placed) AS running,\n       CASE WHEN r.total \u003e 100 THEN 'big' ELSE N'small' END AS size\n  FROM recent r\n  JOIN customers c ON c.id = r.customer_id\n GROUP BY c.name, r.total WITH ROLLUP\n ORDER BY running DESC\n LIMIT 10, 20;\n\nINSERT INTO orders (customer_id, total) VALUES (1, 9.99), (2, 1.5e2)\n  ON DUPLICATE KEY UPDATE total = total + VALUES(total); # merge\n\nCREATE PROCEDURE close_month (IN cutoff DATE)\nBEGIN\n  DECLARE done INT DEFAULT FALSE;\n  DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE;\n  IF cutoff IS NULL THEN\n    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'no cutoff';\n  END IF;\n  DELETE FROM orders WHERE placed \u003c cutoff LIMIT 1000;\nEND;\n\nGRANT SELECT, INSERT ON shop.* TO 'app'@'%';\n"
+    },
+    {
+      "name": "nginx",
+      "aliases": [
+        "nginxconf"
+      ],
+      "extensions": [
+        "nginx.conf"
+      ],
+      "package": "github.com/xo/transit/grammars/nginx",
+      "source": "https://github.com/xo/transit",
+      "group": "Data and configuration",
+      "sample": "# The proxy of shapes.\nserver {\n    listen 80;\n    server_name shapes.example.com;\n    client_max_body_size 10m;\n\n    location / {\n        proxy_pass http://127.0.0.1:8080;\n        proxy_set_header Host $host;\n        proxy_read_timeout 30s;\n    }\n\n    location ~* \\.(png|svg)$ {\n        expires 7d;\n    }\n}\n"
+    },
+    {
+      "name": "nim",
+      "aliases": [
+        "nims",
+        "nimble"
+      ],
+      "extensions": [
+        ".nim",
+        ".nimble",
+        ".nimrod",
+        ".nims",
+        "nim.cfg"
+      ],
+      "package": "github.com/xo/transit/grammars/nim",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "import std/[math, sequtils, strformat]\n\ntype\n  ## A shape with an area.\n  Circle = object\n    radius: float\n\nproc area(c: Circle): float {.inline.} =\n  PI * c.radius * c.radius\n\nproc main() =\n  let shapes = @[Circle(radius: 1.5), Circle(radius: 2)]\n  var total = 0.0\n  for s in shapes:\n    total += s.area\n  echo \u0026\"total: {total:.2f}, count: {shapes.len}\"\n\nmain()\n"
+    },
+    {
+      "name": "nix",
+      "aliases": [
+        "nixos"
+      ],
+      "extensions": [
+        ".nix"
+      ],
+      "package": "github.com/xo/transit/grammars/nix",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "# Build the shapes.\n{ pkgs ? import \u003cnixpkgs\u003e { } }:\n\nlet\n  version = \"1.0.0\";\nin\npkgs.buildGoModule {\n  pname = \"shapes\";\n  inherit version;\n  src = ./.;\n  vendorHash = null;\n  ldflags = [ \"-s\" \"-w\" \"-X main.version=${version}\" ];\n  meta = with pkgs.lib; {\n    description = \"Measure the shapes\";\n    license = licenses.mit;\n  };\n}\n"
+    },
+    {
+      "name": "nushell",
+      "aliases": [
+        "nu-script",
+        "nushell-script",
+        "nu"
+      ],
+      "extensions": [
+        ".nu"
+      ],
+      "package": "github.com/xo/transit/grammars/nushell",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "# List the largest files of a folder.\ndef largest [dir: path = \".\", --count (-c): int = 5] {\n    ls $dir\n    | where type == file\n    | sort-by size --reverse\n    | first $count\n    | each {|f| {name: ($f.name | path basename), size: $f.size} }\n}\n\nlet total = (ls | get size | math sum)\nprint $\"Total: ($total)\"\n\nfor row in (largest ~/src -c 3) {\n    if $row.size \u003e 1mb {\n        print $\"($row.name) is large\"\n    } else {\n        print $row.name\n    }\n}\n"
+    },
+    {
+      "name": "objc",
+      "aliases": [
+        "objective-c",
+        "objectivec",
+        "obj-c"
+      ],
+      "extensions": [
+        ".m"
+      ],
+      "package": "github.com/xo/transit/grammars/objc",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "#import \u003cFoundation/Foundation.h\u003e\n\n// A shape with an area.\n@interface Circle : NSObject\n@property (nonatomic) double radius;\n- (double)area;\n@end\n\n@implementation Circle\n- (double)area {\n    return M_PI * self.radius * self.radius;\n}\n@end\n\nint main(int argc, const char *argv[]) {\n    @autoreleasepool {\n        Circle *c = [[Circle alloc] init];\n        c.radius = 1.5;\n        NSLog(@\"area: %.2f\", [c area]);\n    }\n    return 0;\n}\n"
+    },
+    {
+      "name": "ocaml",
+      "aliases": [
+        "ml",
+        "mli"
+      ],
+      "extensions": [
+        ".ml",
+        ".mli"
+      ],
+      "package": "github.com/xo/transit/grammars/ocaml",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "(* A shape with an area. *)\ntype shape =\n  | Circle of float\n  | Square of float\n\nlet area = function\n  | Circle r -\u003e Float.pi *. r *. r\n  | Square s -\u003e s *. s\n\nlet () =\n  let shapes = [ Circle 1.5; Square 2.0 ] in\n  let total = List.fold_left (fun acc s -\u003e acc +. area s) 0.0 shapes in\n  Printf.printf \"total: %.2f, count: %d\\n\" total (List.length shapes)\n"
     },
     {
       "name": "oracle",
@@ -265,27 +1080,55 @@
       "sample": "-- Raise the salary of each employee of a department.\nCREATE OR REPLACE PROCEDURE raise_salaries (\n  p_dept_id IN NUMBER,\n  p_percent IN NUMBER DEFAULT 5\n) AS\nBEGIN\n  UPDATE employees\n     SET salary = salary * (1 + p_percent / 100)\n   WHERE department_id = p_dept_id;\n  DBMS_OUTPUT.PUT_LINE(SQL%ROWCOUNT || ' rows updated');\nEND;\n/\n"
     },
     {
+      "name": "pascal",
+      "aliases": [
+        "delphi",
+        "objectpascal"
+      ],
+      "extensions": [
+        ".pas",
+        ".dfm",
+        ".dpr",
+        ".lpr",
+        ".pascal",
+        ".pp"
+      ],
+      "package": "github.com/xo/transit/grammars/pascal",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "program Shapes;\n\nuses SysUtils;\n\ntype\n  { A shape with an area. }\n  TCircle = class\n    Radius: Double;\n    function Area: Double;\n  end;\n\nfunction TCircle.Area: Double;\nbegin\n  Result := Pi * Sqr(Radius);\nend;\n\nvar\n  C: TCircle;\n  Total: Double = 0;\nbegin\n  C := TCircle.Create;\n  C.Radius := 1.5;\n  Total := Total + C.Area;\n  WriteLn(Format('total: %.2f, count: %d', [Total, 1]));\nend.\n"
+    },
+    {
+      "name": "perl",
+      "aliases": [
+        "pl",
+        "pm",
+        "cperl"
+      ],
+      "extensions": [
+        ".pl",
+        ".pm"
+      ],
+      "package": "github.com/xo/transit/grammars/perl",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "#!/usr/bin/perl\nuse strict;\nuse warnings;\n\n# Measure the shapes in a file.\nmy %area = (circle =\u003e 0, square =\u003e 0);\nmy $pi = 3.14159;\n\nwhile (my $line = \u003cSTDIN\u003e) {\n    chomp $line;\n    next if $line =~ /^\\s*#/;\n    my ($kind, $size) = split /,/, $line;\n    $area{$kind} += $kind eq 'circle' ? $pi * $size ** 2 : $size ** 2;\n}\n\nprintf \"%s: %.2f\\n\", $_, $area{$_} for sort keys %area;\n"
+    },
+    {
       "name": "php",
-      "aliases": [],
+      "aliases": [
+        "phplite",
+        "php_only",
+        "phponly"
+      ],
       "extensions": [
         ".php",
         ".phtml"
       ],
-      "package": "github.com/xo/transit/grammars/php/php",
-      "source": "https://github.com/tree-sitter/tree-sitter-php",
+      "package": "github.com/xo/transit/grammars/phplite",
+      "source": "https://github.com/xo/transit",
       "group": "Programming languages",
       "sample": "\u003c!DOCTYPE html\u003e\n\u003ch1\u003e\u003c?= htmlspecialchars($title) ?\u003e\u003c/h1\u003e\n\u003c?php\ndeclare(strict_types=1);\n\nnamespace App\\Geo;\n\n/** A shape with an area. */\nfinal class Circle implements Shape\n{\n    public const PI = 3.14159;\n\n    public function __construct(private float $radius) {}\n\n    public function area(): float\n    {\n        return self::PI * $this-\u003eradius ** 2;\n    }\n}\n\n$shapes = [new Circle(1.5), new Circle(2)];\necho \"total: \" . array_sum(array_map(fn($s) =\u003e $s-\u003earea(), $shapes)), \"\\n\";\n"
-    },
-    {
-      "name": "php_only",
-      "aliases": [
-        "phponly"
-      ],
-      "extensions": [],
-      "package": "github.com/xo/transit/grammars/php/phponly",
-      "source": "https://github.com/tree-sitter/tree-sitter-php",
-      "group": "Programming languages",
-      "sample": "declare(strict_types=1);\n\nnamespace App\\Geo;\n\n/** A shape with an area. */\nfinal class Circle implements Shape\n{\n    public const PI = 3.14159;\n\n    public function __construct(private float $radius) {}\n\n    public function area(): float\n    {\n        return self::PI * $this-\u003eradius ** 2;\n    }\n}\n\n$shapes = [new Circle(1.5), new Circle(2)];\necho \"total: \" . array_sum(array_map(fn($s) =\u003e $s-\u003earea(), $shapes)), \"\\n\";\n"
     },
     {
       "name": "plpgsql",
@@ -312,25 +1155,145 @@
       "sample": "-- The orders of the last 30 days, with a running total.\nCREATE TABLE IF NOT EXISTS orders (\n  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  customer_id bigint NOT NULL REFERENCES customers (id),\n  total numeric(10, 2) DEFAULT 0,\n  tags text[] DEFAULT '{}',\n  placed timestamptz DEFAULT now()\n);\n\nWITH recent AS (\n  SELECT o.customer_id, o.total, o.placed\n    FROM orders AS o\n   WHERE o.placed \u003e now() - interval '30 days'\n)\nSELECT c.name, r.total::numeric(10, 2) AS total,\n       sum(r.total) OVER (PARTITION BY c.id ORDER BY r.placed) AS running\n  FROM recent r\n  JOIN customers c ON c.id = r.customer_id\n WHERE c.region = $1 AND NOT c.closed\n ORDER BY running DESC\n LIMIT 10;\n\n/* Keep the time of the last change. */\nCREATE FUNCTION touch() RETURNS trigger AS $$\nBEGIN\n  IF NEW.total \u003c 0 THEN\n    RAISE EXCEPTION 'negative total: %', NEW.total;\n  END IF;\n  NEW.placed := now();\n  RETURN NEW;\nEND;\n$$ LANGUAGE plpgsql;\n\nCREATE TRIGGER orders_touch BEFORE UPDATE ON orders\n  FOR EACH ROW EXECUTE FUNCTION touch();\n"
     },
     {
+      "name": "powershell",
+      "aliases": [
+        "ps1",
+        "pwsh",
+        "posh"
+      ],
+      "extensions": [
+        ".ps1",
+        ".psm1",
+        ".psd1"
+      ],
+      "package": "github.com/xo/transit/grammars/powershell",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "# Measure the shapes in a folder.\nparam(\n    [string]$Path = \".\\shapes\",\n    [int]$Limit = 10\n)\n\nfunction Get-Area([double]$Radius) {\n    return [Math]::PI * $Radius * $Radius\n}\n\n$files = Get-ChildItem -Path $Path -Filter *.txt | Select-Object -First $Limit\nforeach ($file in $files) {\n    $area = Get-Area -Radius $file.Length\n    Write-Output \"$($file.Name): $area\"\n}\nif ($files.Count -eq 0) { Write-Warning 'no shapes' }\n"
+    },
+    {
+      "name": "prisma",
+      "aliases": [],
+      "extensions": [
+        ".prisma"
+      ],
+      "package": "github.com/xo/transit/grammars/prisma",
+      "source": "https://github.com/xo/transit",
+      "group": "Data and configuration",
+      "sample": "datasource db {\n  provider = \"postgresql\"\n  url      = env(\"DATABASE_URL\")\n}\n\n/// A user of the blog.\nmodel User {\n  id        Int      @id @default(autoincrement())\n  email     String   @unique\n  role      Role     @default(USER)\n  posts     Post[]\n  createdAt DateTime @default(now())\n}\n\nmodel Post {\n  id       Int    @id @default(autoincrement())\n  title    String @db.VarChar(255)\n  author   User   @relation(fields: [authorId], references: [id])\n  authorId Int\n}\n\nenum Role {\n  USER\n  ADMIN\n}\n"
+    },
+    {
+      "name": "prolog",
+      "aliases": [],
+      "extensions": [
+        ".plt",
+        ".pro",
+        ".prolog",
+        ".yap"
+      ],
+      "package": "github.com/xo/transit/grammars/prolog",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": ":- module(shapes, [total_area/2]).\n:- use_module(library(lists)).\n\n% A shape with an area.\narea(circle(R), A) :- A is pi * R * R.\narea(square(S), A) :- A is S * S.\n\nshapes([circle(1.5), circle(2), square(3)]).\n\ntotal_area([], 0).\ntotal_area([S|Rest], Total) :-\n    area(S, A),\n    total_area(Rest, Sum),\n    Total is A + Sum.\n\nmain :-\n    shapes(Shapes),\n    total_area(Shapes, Total),\n    length(Shapes, Count),\n    format(\"total: ~2f, count: ~d~n\", [Total, Count]),\n    forall(member(S, Shapes), (print(S), nl)).\n"
+    },
+    {
+      "name": "protobuf",
+      "aliases": [
+        "proto"
+      ],
+      "extensions": [
+        ".proto"
+      ],
+      "package": "github.com/xo/transit/grammars/protobuf",
+      "source": "https://github.com/xo/transit",
+      "group": "Data and configuration",
+      "sample": "syntax = \"proto3\";\n\npackage shapes.v1;\n\nimport \"google/protobuf/timestamp.proto\";\n\n// A shape with an area.\nmessage Shape {\n  string name = 1;\n  double area = 2;\n  repeated string tags = 3;\n  map\u003cstring, int32\u003e counts = 4;\n  google.protobuf.Timestamp created = 5;\n}\n\nservice Shapes {\n  rpc Measure(Shape) returns (Shape);\n}\n"
+    },
+    {
       "name": "python",
       "aliases": [
         "py",
-        "python3"
+        "py3",
+        "python3",
+        "pythonlite"
       ],
       "extensions": [
         ".py",
         ".pyi",
         ".pyw"
       ],
-      "package": "github.com/xo/transit/grammars/python",
-      "source": "https://github.com/tree-sitter/tree-sitter-python",
+      "package": "github.com/xo/transit/grammars/pythonlite",
+      "source": "https://github.com/xo/transit",
       "group": "Programming languages",
       "sample": "\"\"\"Measure shapes.\"\"\"\nfrom dataclasses import dataclass\nimport math\n\n\n@dataclass(frozen=True)\nclass Circle:\n    radius: float = 1.0\n\n    def area(self) -\u003e float:\n        return math.pi * self.radius ** 2\n\n\ndef total(*shapes: Circle, strict: bool = False) -\u003e float:\n    # Sum the areas.\n    if strict and not shapes:\n        raise ValueError(f\"no shapes: {len(shapes)}\")\n    return sum(s.area() for s in shapes)\n\n\nmatch total(Circle(2), Circle(0.5)):\n    case float(x) if x \u003e 10:\n        print(\"big\", x, None, True)\n"
     },
     {
+      "name": "r",
+      "aliases": [
+        "rscript",
+        "splus"
+      ],
+      "extensions": [
+        ".r"
+      ],
+      "package": "github.com/xo/transit/grammars/r",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "# Measure the shapes.\nshapes \u003c- data.frame(\n  name = c(\"circle\", \"square\"),\n  size = c(1.5, 2),\n  stringsAsFactors = FALSE\n)\n\narea \u003c- function(name, size) {\n  if (name == \"circle\") pi * size^2 else size^2\n}\n\nshapes$area \u003c- mapply(area, shapes$name, shapes$size)\ntotal \u003c- sum(shapes$area)\ncat(sprintf(\"total: %.2f, count: %d\\n\", total, nrow(shapes)))\n"
+    },
+    {
+      "name": "raku",
+      "aliases": [
+        "perl6",
+        "perl-6",
+        "rakumod"
+      ],
+      "extensions": [
+        ".6pl",
+        ".6pm",
+        ".nqp",
+        ".p6",
+        ".p6l",
+        ".p6m",
+        ".pl6",
+        ".pm6",
+        ".raku",
+        ".rakumod"
+      ],
+      "package": "github.com/xo/transit/grammars/raku",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "use v6.d;\n\n#| A shape with an area.\nclass Circle {\n    has Num $.radius is required;\n\n    method area(--\u003e Num) {\n        pi * $!radius ** 2;\n    }\n}\n\nsub MAIN(Int :$precision = 2) {\n    my @shapes = Circle.new(radius =\u003e 1.5e0), Circle.new(radius =\u003e 2e0);\n    my $total = [+] @shapes.map(*.area);\n    say \"total: { $total.round(0.01) }, count: { @shapes.elems }\";\n    for @shapes -\u003e $s {\n        next unless $s.radius \u003e 1;\n        put $s.radius ~~ /^\\d+/ ?? 'whole' !! 'part';\n    }\n}\n"
+    },
+    {
+      "name": "regex",
+      "aliases": [
+        "regexp"
+      ],
+      "extensions": [],
+      "package": "github.com/xo/transit/grammars/regex",
+      "source": "https://github.com/xo/transit",
+      "group": "Other query languages",
+      "sample": "^(?\u003cname\u003e[a-z][a-z0-9_-]{2,31})@(?:[a-z0-9-]+\\.)+[a-z]{2,}$\n(?i)\\b(circle|square|triangle)\\s*=\\s*(\\d+(?:\\.\\d+)?)\\b\n^\\s*(?#a comment)#\\s*(?!include)\\w+.*$\n"
+    },
+    {
+      "name": "rst",
+      "aliases": [
+        "restructuredtext"
+      ],
+      "extensions": [
+        ".rst"
+      ],
+      "package": "github.com/xo/transit/grammars/rst",
+      "source": "https://github.com/xo/transit",
+      "group": "Markup and templates",
+      "sample": "==========\nUser guide\n==========\n\n.. contents:: Table of contents\n   :depth: 2\n\nInstall\n-------\n\nRun the command below to install the *package*::\n\n    pip install transit\n\n.. code-block:: python\n\n   import transit\n   print(transit.version())\n\n.. note::\n   See :doc:`usage` and the `home page \u003chttps://example.com\u003e`_.\n\n1. First step.\n2. Second step with ``code``.\n"
+    },
+    {
       "name": "ruby",
       "aliases": [
-        "rb"
+        "rb",
+        "rubylite"
       ],
       "extensions": [
         ".rb",
@@ -342,23 +1305,137 @@
         "Guardfile",
         "Vagrantfile"
       ],
-      "package": "github.com/xo/transit/grammars/ruby",
-      "source": "https://github.com/tree-sitter/tree-sitter-ruby",
+      "package": "github.com/xo/transit/grammars/rubylite",
+      "source": "https://github.com/xo/transit",
       "group": "Programming languages",
       "sample": "# Measure shapes.\nrequire \"json\"\n\nmodule Geo\n  class Circle\n    attr_reader :radius\n    PI = 3.14159\n\n    def initialize(radius = 1.0)\n      @radius = radius\n    end\n\n    def area\n      PI * @radius**2\n    end\n  end\n\n  def self.total(*shapes, strict: false)\n    raise ArgumentError, \"no shapes\" if strict \u0026\u0026 shapes.empty?\n    shapes.sum(\u0026:area)\n  end\nend\n\nputs \"total: #{Geo.total(Geo::Circle.new(2))}\", nil, true\n"
     },
     {
       "name": "rust",
       "aliases": [
-        "rs"
+        "rs",
+        "rustlite"
       ],
       "extensions": [
         ".rs"
       ],
-      "package": "github.com/xo/transit/grammars/rust",
-      "source": "https://github.com/tree-sitter/tree-sitter-rust",
+      "package": "github.com/xo/transit/grammars/rustlite",
+      "source": "https://github.com/xo/transit",
       "group": "Programming languages",
       "sample": "use std::fmt;\n\n/// A circle with a radius.\n#[derive(Debug, Clone, Copy)]\npub struct Circle {\n    radius: f64,\n}\n\nimpl Circle {\n    pub const fn new(radius: f64) -\u003e Self {\n        Self { radius }\n    }\n}\n\nimpl fmt::Display for Circle {\n    fn fmt(\u0026self, f: \u0026mut fmt::Formatter\u003c'_\u003e) -\u003e fmt::Result {\n        write!(f, \"circle({})\", self.radius)\n    }\n}\n\npub fn total\u003c'a\u003e(shapes: impl Iterator\u003cItem = \u0026'a Circle\u003e) -\u003e f64 {\n    // Sum the areas.\n    shapes.map(|c| std::f64::consts::PI * c.radius.powi(2)).sum()\n}\n"
+    },
+    {
+      "name": "sass",
+      "aliases": [],
+      "extensions": [
+        ".sass"
+      ],
+      "package": "github.com/xo/transit/grammars/sass",
+      "source": "https://github.com/xo/transit",
+      "group": "Markup and templates",
+      "sample": "@use \"sass:math\"\n\n// The colors and the sizes of the theme.\n$primary: #3366cc !default\n$base: 16px\n\n=button($color: $primary)\n  padding: math.div($base, 2) $base\n  border: 1px solid darken($color, 10%)\n  color: white\n\nnav ul, .menu \u003e li\n  margin: 0\n  list-style: none\n  \u0026:hover\n    color: $primary\n\n.btn\n  +button\n  @extend %rounded\n  \u0026.large\n    font-size: $base * 1.5\n\n@media screen and (max-width: 600px)\n  .btn\n    width: 100%\n"
+    },
+    {
+      "name": "scala",
+      "aliases": [
+        "sc",
+        "sbt"
+      ],
+      "extensions": [
+        ".scala",
+        ".sc",
+        ".sbt"
+      ],
+      "package": "github.com/xo/transit/grammars/scala",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "package shapes\n\n// A shape with an area.\nsealed trait Shape:\n  def area: Double\n\nfinal case class Circle(radius: Double) extends Shape:\n  def area: Double = math.Pi * radius * radius\n\nobject Main:\n  def main(args: Array[String]): Unit =\n    val shapes = List(Circle(1.5), Circle(2))\n    val total = shapes.map(_.area).sum\n    println(f\"total: $total%.2f, count: ${shapes.size}\")\n"
+    },
+    {
+      "name": "scheme",
+      "aliases": [
+        "racket",
+        "scm",
+        "rkt",
+        "guile"
+      ],
+      "extensions": [
+        ".scm",
+        ".sch",
+        ".sld",
+        ".sls",
+        ".sps",
+        ".ss",
+        ".rkt",
+        ".rktd",
+        ".rktl",
+        ".scrbl"
+      ],
+      "package": "github.com/xo/transit/grammars/scheme",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "#lang racket/base\n\n;; A shape with an area.\n(struct circle (radius) #:transparent)\n\n(define (area c)\n  (* 3.14159 (circle-radius c) (circle-radius c)))\n\n(define shapes (list (circle 1.5) (circle 2)))\n\n(define (total-area lst)\n  (let loop ([lst lst] [sum 0])\n    (if (null? lst)\n        sum\n        (loop (cdr lst) (+ sum (area (car lst)))))))\n\n(printf \"total: ~a, count: ~a\\n\"\n        (total-area shapes)\n        (length shapes))\n(for-each (lambda (s) (displayln (circle-radius s))) shapes)\n"
+    },
+    {
+      "name": "scss",
+      "aliases": [],
+      "extensions": [
+        ".scss"
+      ],
+      "package": "github.com/xo/transit/grammars/scss",
+      "source": "https://github.com/xo/transit",
+      "group": "Markup and templates",
+      "sample": "// The colors of the shapes.\n@use \"sass:math\";\n\n$primary: #3366cc;\n$radius: 4px;\n\n@mixin rounded($r: $radius) {\n  border-radius: $r;\n}\n\n.shape {\n  color: darken($primary, 10%);\n  width: math.div(100%, 3);\n  @include rounded(8px);\n\n  \u0026:hover {\n    color: $primary;\n  }\n}\n"
+    },
+    {
+      "name": "shell",
+      "aliases": [
+        "sh",
+        "bash",
+        "zsh"
+      ],
+      "extensions": [
+        ".sh",
+        ".bash",
+        ".zsh",
+        ".bashrc",
+        ".bash_profile",
+        ".profile",
+        ".zshrc",
+        "PKGBUILD"
+      ],
+      "package": "github.com/xo/transit/grammars/shell",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "#!/usr/bin/env bash\n# Count the lines of each file.\nset -euo pipefail\n\ncount() {\n  local file=\"$1\"\n  wc -l \u003c \"$file\"\n}\n\nfor f in \"${@:-.}\"/*.go; do\n  if [[ -f $f ]]; then\n    printf '%s: %d\\n' \"$f\" \"$(count \"$f\")\"\n  fi\ndone\nexport TOTAL=42\n"
+    },
+    {
+      "name": "shellsession",
+      "aliases": [
+        "console",
+        "shell-session",
+        "sh-session"
+      ],
+      "extensions": [
+        ".sh-session"
+      ],
+      "package": "github.com/xo/transit/grammars/shellsession",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "$ go test ./...\nok  \texample.com/shapes\t0.012s\n$ shapes --kind circle --radius 2\n12.566370614359172\n$ echo \"total: $(shapes --all | wc -l)\"\ntotal: 3\n"
+    },
+    {
+      "name": "solidity",
+      "aliases": [
+        "sol"
+      ],
+      "extensions": [
+        ".sol"
+      ],
+      "package": "github.com/xo/transit/grammars/solidity",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.24;\n\n/// @notice A register of shapes.\ncontract Shapes {\n    struct Shape {\n        string name;\n        uint256 area;\n    }\n\n    mapping(address =\u003e Shape[]) public shapes;\n    event Added(address indexed owner, string name);\n\n    function add(string calldata name, uint256 area) external {\n        require(area \u003e 0, \"no area\");\n        shapes[msg.sender].push(Shape(name, area));\n        emit Added(msg.sender, name);\n    }\n}\n"
     },
     {
       "name": "sparql",
@@ -414,6 +1491,29 @@
       "sample": "-- Orders of a customer, with a running total.\nCREATE OR ALTER PROCEDURE dbo.CustomerOrders\n    @CustomerId INT\nAS\nBEGIN\n    SET NOCOUNT ON;\n    SELECT TOP (10) o.OrderId, o.Total,\n           SUM(o.Total) OVER (ORDER BY o.OrderDate) AS RunningTotal\n      FROM dbo.Orders AS o\n     WHERE o.CustomerId = @CustomerId\n     ORDER BY o.OrderDate DESC;\nEND;\nGO\n"
     },
     {
+      "name": "starlark",
+      "aliases": [
+        "bazel",
+        "bzl"
+      ],
+      "extensions": [
+        ".bzl",
+        ".star",
+        "BUCK",
+        "BUILD",
+        "BUILD.bazel",
+        "MODULE.bazel",
+        "Tiltfile",
+        "WORKSPACE",
+        "WORKSPACE.bazel",
+        "WORKSPACE.bzlmod"
+      ],
+      "package": "github.com/xo/transit/grammars/starlark",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "load(\"@rules_cc//cc:defs.bzl\", \"cc_binary\", \"cc_library\")\n\n# A library of shared code.\ncc_library(\n    name = \"greet\",\n    srcs = [\"greet.cc\"],\n    hdrs = glob([\"*.h\"]),\n    visibility = [\"//visibility:public\"],\n)\n\ndef greeting_binary(name, deps = [], **kwargs):\n    \"\"\"Makes a binary that prints a greeting.\"\"\"\n    if not deps:\n        fail(\"deps must not be empty\")\n    cc_binary(\n        name = name,\n        srcs = [\"main.cc\"],\n        deps = deps + [\":greet\"],\n        **kwargs\n    )\n\ngreeting_binary(name = \"hello\", deps = [\":greet\"])\n"
+    },
+    {
       "name": "surrealql",
       "aliases": [
         "surrealdb",
@@ -424,9 +1524,94 @@
         ".surrealql"
       ],
       "package": "github.com/xo/transit/grammars/surrealdb",
-      "source": "https://github.com/surrealdb/surrealql-tree-sitter",
+      "source": "https://github.com/xo/transit",
       "group": "Other query languages",
       "sample": "-- People and the posts that they wrote.\nCREATE person:tobie SET name = 'Tobie', tags = ['rust', 'go'];\nRELATE person:tobie-\u003ewrote-\u003epost:one SET at = time::now();\n\nSELECT name, -\u003ewrote-\u003epost.* AS posts\nFROM person\nWHERE 'rust' IN tags\nORDER BY name;\n"
+    },
+    {
+      "name": "svelte",
+      "aliases": [],
+      "extensions": [
+        ".svelte"
+      ],
+      "package": "github.com/xo/transit/grammars/svelte",
+      "source": "https://github.com/xo/transit",
+      "group": "Markup and templates",
+      "sample": "\u003cscript\u003e\n  // A shape with an area.\n  let radius = 1.5;\n  $: area = Math.PI * radius * radius;\n\u003c/script\u003e\n\n\u003clabel\u003e\n  Radius\n  \u003cinput type=\"number\" bind:value={radius} /\u003e\n\u003c/label\u003e\n\n{#if area \u003e 10}\n  \u003cp class=\"big\"\u003earea: {area.toFixed(2)}\u003c/p\u003e\n{:else}\n  \u003cp\u003earea: {area.toFixed(2)}\u003c/p\u003e\n{/if}\n\n\u003cstyle\u003e\n  .big { color: red; }\n\u003c/style\u003e\n"
+    },
+    {
+      "name": "swift",
+      "aliases": [],
+      "extensions": [
+        ".swift"
+      ],
+      "package": "github.com/xo/transit/grammars/swift",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "import Foundation\n\n// A shape with an area.\nprotocol Shape {\n    var area: Double { get }\n}\n\nstruct Circle: Shape {\n    let radius: Double\n    var area: Double { .pi * radius * radius }\n}\n\nlet shapes: [Shape] = [Circle(radius: 1.5), Circle(radius: 2)]\nlet total = shapes.reduce(0) { $0 + $1.area }\nprint(\"total: \\(String(format: \"%.2f\", total)), count: \\(shapes.count)\")\n"
+    },
+    {
+      "name": "tcl",
+      "aliases": [
+        "sdc",
+        "xdc"
+      ],
+      "extensions": [
+        ".tcl",
+        ".adp",
+        ".sdc",
+        ".tm",
+        ".xdc",
+        "owh",
+        "starfield"
+      ],
+      "package": "github.com/xo/transit/grammars/tcl",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "# Count the lines of each file that the command line names.\nproc count_lines {path {skip_blank 1}} {\n    set fh [open $path r]\n    set n 0\n    while {[gets $fh line] \u003e= 0} {\n        if {$skip_blank \u0026\u0026 [string trim $line] eq \"\"} {\n            continue\n        }\n        incr n\n    }\n    close $fh\n    return $n\n}\n\nforeach path $argv {\n    if {[catch {count_lines $path} n]} {\n        puts stderr \"error: $path: $n\"\n    } else {\n        puts [format \"%6d %s\" $n $path]\n    }\n}\n"
+    },
+    {
+      "name": "tex",
+      "aliases": [
+        "latex"
+      ],
+      "extensions": [
+        ".tex",
+        ".sty",
+        ".cls",
+        ".ltx"
+      ],
+      "package": "github.com/xo/transit/grammars/tex",
+      "source": "https://github.com/xo/transit",
+      "group": "Markup and templates",
+      "sample": "\\documentclass{article}\n\\usepackage{amsmath}\n\n% The area of a shape.\n\\newcommand{\\area}[1]{A_{#1}}\n\n\\begin{document}\n\\section{Circles}\nA circle of radius $r$ has the area\n\\[\n  \\area{c} = \\pi r^2 .\n\\]\nFor $r = 1.5$, the area is about \\textbf{7.07}.\n\\end{document}\n"
+    },
+    {
+      "name": "thrift",
+      "aliases": [],
+      "extensions": [
+        ".thrift"
+      ],
+      "package": "github.com/xo/transit/grammars/thrift",
+      "source": "https://github.com/xo/transit",
+      "group": "Data and configuration",
+      "sample": "include \"shared.thrift\"\n\nnamespace go tutorial\n\n/** The operations of the calculator. */\nenum Operation {\n  ADD = 1,\n  SUBTRACT = 2,\n}\n\nstruct Work {\n  1: i32 num1 = 0,\n  2: required i32 num2,\n  3: Operation op,\n  4: optional string comment,\n}\n\nservice Calculator extends shared.SharedService {\n  void ping(),\n  i32 calculate(1: i32 logid, 2: Work w) throws (1: InvalidOperation ouch),\n  oneway void zip(),\n}\n"
+    },
+    {
+      "name": "toml",
+      "aliases": [],
+      "extensions": [
+        ".toml",
+        "Cargo.lock",
+        "Gopkg.lock",
+        "Pipfile",
+        "poetry.lock",
+        "uv.lock"
+      ],
+      "package": "github.com/xo/transit/grammars/toml",
+      "source": "https://github.com/xo/transit",
+      "group": "Data and configuration",
+      "sample": "# The configuration of shapes.\ntitle = \"Shapes\"\nversion = 2\ncreated = 2026-12-18T09:30:00Z\n\n[server]\nlisten = \":8080\"\ntimeout = 2.5\ndebug = false\n\n[[shape]]\nkind = \"circle\"\nradius = 1e3\ntags = [\"round\", 'smooth']\n\n[shape.style]\nfill = { color = \"#3b82f6\", opacity = 0.5 }\n"
     },
     {
       "name": "trino",
@@ -443,30 +1628,33 @@
       "sample": "-- Sales by region, from two catalogs.\nSELECT r.name AS region,\n       sum(s.amount) AS sales,\n       approx_distinct(s.customer_id) AS customers\nFROM hive.sales.orders AS s\nJOIN postgresql.public.regions AS r ON r.id = s.region_id\nWHERE s.order_date \u003e= DATE '2026-01-01'\nGROUP BY r.name\nORDER BY sales DESC\nLIMIT 10;\n"
     },
     {
-      "name": "tsx",
+      "name": "twig",
       "aliases": [],
       "extensions": [
-        ".tsx"
+        ".twig"
       ],
-      "package": "github.com/xo/transit/grammars/typescript/tsx",
-      "source": "https://github.com/tree-sitter/tree-sitter-typescript",
-      "group": "Programming languages",
-      "sample": "import { useState } from \"react\";\n\n// A list of shapes.\ntype Props = { names: string[]; title?: string };\n\nexport function Shapes({ names, title = \"Shapes\" }: Props) {\n  const [count, setCount] = useState\u003cnumber\u003e(0);\n  return (\n    \u003csection className=\"shapes\"\u003e\n      \u003ch1\u003e{title}\u003c/h1\u003e\n      \u003cul\u003e\n        {names.map((n) =\u003e (\n          \u003cli key={n} onClick={() =\u003e setCount(count + 1)}\u003e\n            {n}\n          \u003c/li\u003e\n        ))}\n      \u003c/ul\u003e\n    \u003c/section\u003e\n  );\n}\n"
+      "package": "github.com/xo/transit/grammars/twig",
+      "source": "https://github.com/xo/transit",
+      "group": "Markup and templates",
+      "sample": "{% extends \"base.html.twig\" %}\n\n{# A list of the products that are on sale. #}\n{% block content %}\n  \u003ch1\u003e{{ title|upper }}\u003c/h1\u003e\n  {% set sale = products|filter(p =\u003e p.discount \u003e 0) %}\n  \u003cul\u003e\n  {%- for product in sale %}\n    \u003cli class=\"{{ loop.index is odd ? 'odd' : 'even' }}\"\u003e\n      {{ product.name ~ \" #{product.code}\" }}: {{ product.price|number_format(2) }}\n    \u003c/li\u003e\n  {%- else %}\n    \u003cli\u003eNo products.\u003c/li\u003e\n  {%- endfor %}\n  \u003c/ul\u003e\n  {{ include(\"footer.html.twig\", {year: \"now\"|date(\"Y\")}) }}\n{% endblock %}\n"
     },
     {
       "name": "typescript",
       "aliases": [
         "ts",
         "mts",
-        "cts"
+        "cts",
+        "tsx",
+        "typescriptlite"
       ],
       "extensions": [
         ".ts",
         ".mts",
-        ".cts"
+        ".cts",
+        ".tsx"
       ],
-      "package": "github.com/xo/transit/grammars/typescript/typescript",
-      "source": "https://github.com/tree-sitter/tree-sitter-typescript",
+      "package": "github.com/xo/transit/grammars/typescriptlite",
+      "source": "https://github.com/xo/transit",
       "group": "Programming languages",
       "sample": "import type { Readable } from \"node:stream\";\n\n// A shape with an area.\nexport interface Shape {\n  readonly name: string;\n  area(): number;\n}\n\nenum Kind { Circle = \"circle\", Square = \"square\" }\n\nexport class Circle implements Shape {\n  readonly name = Kind.Circle;\n  constructor(private radius: number = 1) {}\n  area(): number {\n    return Math.PI * this.radius ** 2;\n  }\n}\n\nexport function total\u003cT extends Shape\u003e(shapes: T[], strict?: boolean): number {\n  if (strict \u0026\u0026 shapes.length === 0) throw new Error(`empty: ${shapes}`);\n  return shapes.reduce((sum, s) =\u003e sum + s.area(), 0);\n}\n"
     },
@@ -480,6 +1668,151 @@
       "sample": "-- Connect, set variables and run a report.\n\\c postgres://user@localhost/shop\n\\set limit 10\n\\set table orders\n\\timing on\n\n/* the top customers */\nselect c.name, sum(o.total)::numeric(10,2) as spent\n  from :\"table\" o\n  join customers c on c.id = o.customer_id\n where o.created_at \u003e now() - interval '30 days'\n   and c.region = :'region'\n group by c.name\n order by spent desc\n limit :limit \\gx\n\ncreate function touch() returns trigger as $$\nbegin new.updated_at := now(); return new; end;\n$$ language plpgsql;\n\n\\if :{?region}\n  \\echo -n 'region:' :region\n\\else\n  \\warn \"no region set\"\n\\endif\n\\dt+ public.ord* \\\\ select 1;\n\\o | gzip \u003e `date +%F`.out\n\\pset border 2\n"
     },
     {
+      "name": "vba",
+      "aliases": [],
+      "extensions": [
+        ".bas",
+        ".frm",
+        ".vba"
+      ],
+      "package": "github.com/xo/transit/grammars/vba",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "Attribute VB_Name = \"Shapes\"\nOption Explicit\n\n' A shape with an area.\nPrivate Type Circle\n    Radius As Double\nEnd Type\n\nPublic Function Area(ByRef c As Circle) As Double\n    Area = 3.14159 * c.Radius ^ 2\nEnd Function\n\nPublic Sub Report()\n    Dim shapes(1) As Circle, total As Double, i As Long\n    shapes(0).Radius = 1.5\n    shapes(1).Radius = 2\n    For i = LBound(shapes) To UBound(shapes)\n        total = total + Area(shapes(i))\n    Next i\n    Debug.Print \"total: \" \u0026 Format(total, \"0.00\"); \", count: \"; i\n    MsgBox \"Done\", vbInformation\nEnd Sub\n"
+    },
+    {
+      "name": "vbnet",
+      "aliases": [
+        "vb.net",
+        "vb"
+      ],
+      "extensions": [
+        ".vb",
+        ".vbhtml"
+      ],
+      "package": "github.com/xo/transit/grammars/vbnet",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "Imports System.Collections.Generic\n\n' A shape with an area.\nPublic Class Circle\n    Public Property Radius As Double\n\n    Public Sub New(radius As Double)\n        Me.Radius = radius\n    End Sub\n\n    Public Function Area() As Double\n        Return Math.PI * Radius ^ 2\n    End Function\nEnd Class\n\nModule Program\n    Sub Main()\n        Dim shapes As New List(Of Circle) From {New Circle(1.5), New Circle(2)}\n        Dim total = 0.0\n        For Each s In shapes\n            total += s.Area()\n        Next\n        Console.WriteLine($\"total: {total:F2}, count: {shapes.Count}\")\n    End Sub\nEnd Module\n"
+    },
+    {
+      "name": "verilog",
+      "aliases": [
+        "systemverilog",
+        "sv",
+        "svh",
+        "vh"
+      ],
+      "extensions": [
+        ".v",
+        ".veo",
+        ".sv",
+        ".svh",
+        ".vh"
+      ],
+      "package": "github.com/xo/transit/grammars/verilog",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "// A counter with a synchronous reset.\nmodule counter #(parameter int WIDTH = 8) (\n  input  logic             clk,\n  input  logic             rst,\n  output logic [WIDTH-1:0] q\n);\n  always_ff @(posedge clk) begin\n    if (rst)\n      q \u003c= '0;\n    else\n      q \u003c= q + 1'b1;\n  end\nendmodule\n\nmodule tb;\n  logic clk = 0, rst = 1;\n  logic [7:0] q;\n  counter #(.WIDTH(8)) dut (.clk(clk), .rst(rst), .q(q));\n  always #5 clk = ~clk;\n  initial begin\n    #12 rst = 0;\n    #100 $display(\"q = %0d\", q);\n    $finish;\n  end\nendmodule\n"
+    },
+    {
+      "name": "vhdl",
+      "aliases": [
+        "vhd"
+      ],
+      "extensions": [
+        ".vhd",
+        ".vhdl",
+        ".vhf",
+        ".vhi",
+        ".vho",
+        ".vhs",
+        ".vht",
+        ".vhw"
+      ],
+      "package": "github.com/xo/transit/grammars/vhdl",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "library ieee;\nuse ieee.std_logic_1164.all;\nuse ieee.numeric_std.all;\n\n-- A counter that counts at each rising edge of the clock.\nentity counter is\n  generic (WIDTH : natural := 8);\n  port (\n    clk : in  std_logic;\n    q   : out unsigned(WIDTH - 1 downto 0)\n  );\nend entity counter;\n\narchitecture rtl of counter is\n  signal count : unsigned(WIDTH - 1 downto 0) := (others =\u003e '0');\nbegin\n  tick: process (clk)\n  begin\n    if rising_edge(clk) then\n      count \u003c= count + 1;\n    end if;\n  end process tick;\n  q \u003c= count;\nend architecture rtl;\n"
+    },
+    {
+      "name": "vimscript",
+      "aliases": [
+        "vim",
+        "viml",
+        "nvim"
+      ],
+      "extensions": [
+        ".vim",
+        ".vmb",
+        ".exrc",
+        ".gvimrc",
+        ".nvimrc",
+        ".vimrc",
+        "_vimrc",
+        "gvimrc",
+        "nvimrc",
+        "vimrc"
+      ],
+      "package": "github.com/xo/transit/grammars/vimscript",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "\" Trim the spaces at the end of each line before a write.\nif exists('g:loaded_trim') | finish | endif\nlet g:loaded_trim = 1\n\nfunction! s:Trim(start, end) abort\n  let l:view = winsaveview()\n  execute a:start . ',' . a:end . 's/\\s\\+$//e'\n  call winrestview(l:view)\n  return v:true\nendfunction\n\naugroup trim\n  autocmd!\n  autocmd BufWritePre *.go,*.py call s:Trim(1, line('$'))\naugroup END\n\nset number tabstop=4 shiftwidth=4\nnnoremap \u003csilent\u003e \u003cleader\u003et :call \u003cSID\u003eTrim(1, line('$'))\u003cCR\u003e\ncommand! -range=% Trim call s:Trim(\u003cline1\u003e, \u003cline2\u003e)\n"
+    },
+    {
+      "name": "vue",
+      "aliases": [],
+      "extensions": [
+        ".vue"
+      ],
+      "package": "github.com/xo/transit/grammars/vue",
+      "source": "https://github.com/xo/transit",
+      "group": "Markup and templates",
+      "sample": "\u003ctemplate\u003e\n  \u003cdiv class=\"shape\"\u003e\n    \u003cinput v-model.number=\"radius\" type=\"number\" /\u003e\n    \u003cp v-if=\"area \u003e 10\" class=\"big\"\u003earea: {{ area.toFixed(2) }}\u003c/p\u003e\n    \u003cp v-else\u003earea: {{ area.toFixed(2) }}\u003c/p\u003e\n  \u003c/div\u003e\n\u003c/template\u003e\n\n\u003cscript setup\u003e\nimport { ref, computed } from 'vue'\n\n// A shape with an area.\nconst radius = ref(1.5)\nconst area = computed(() =\u003e Math.PI * radius.value ** 2)\n\u003c/script\u003e\n\n\u003cstyle scoped\u003e\n.big { color: red; }\n\u003c/style\u003e\n"
+    },
+    {
+      "name": "xml",
+      "aliases": [
+        "svg",
+        "xsd",
+        "xsl",
+        "xslt",
+        "plist",
+        "rss"
+      ],
+      "extensions": [
+        ".xml",
+        ".svg",
+        ".xsd",
+        ".xsl",
+        ".xslt",
+        ".plist",
+        ".rss",
+        ".wsdl",
+        ".csproj"
+      ],
+      "package": "github.com/xo/transit/grammars/xml",
+      "source": "https://github.com/xo/transit",
+      "group": "Markup and templates",
+      "sample": "\u003c?xml version=\"1.0\" encoding=\"UTF-8\"?\u003e\n\u003c!-- The shapes of a drawing. --\u003e\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"60\"\u003e\n  \u003ctitle\u003eShapes \u0026amp; areas\u003c/title\u003e\n  \u003ccircle cx=\"30\" cy=\"30\" r=\"20\" fill=\"#3b82f6\"/\u003e\n  \u003crect x=\"70\" y=\"10\" width=\"40\" height=\"40\"/\u003e\n  \u003cdesc\u003e\u003c![CDATA[A circle \u0026 a square]]\u003e\u003c/desc\u003e\n\u003c/svg\u003e\n"
+    },
+    {
+      "name": "yaml",
+      "aliases": [
+        "yml"
+      ],
+      "extensions": [
+        ".yaml",
+        ".yml",
+        ".clang-format",
+        ".clang-tidy"
+      ],
+      "package": "github.com/xo/transit/grammars/yaml",
+      "source": "https://github.com/xo/transit",
+      "group": "Data and configuration",
+      "sample": "# The workflow that tests shapes.\nname: test\non:\n  push:\n    branches: [main]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    steps:\n      - uses: actions/checkout@v4\n      - name: Test\n        env:\n          GOFLAGS: -mod=readonly\n          CGO: false\n        run: |\n          go vet ./...\n          go test -race ./...\n"
+    },
+    {
       "name": "yql",
       "aliases": [
         "ydb"
@@ -488,9 +1821,23 @@
         ".yql"
       ],
       "package": "github.com/xo/transit/grammars/ydb",
-      "source": "https://github.com/udovin/tree-sitter-yql",
+      "source": "https://github.com/xo/transit",
       "group": "Other query languages",
       "sample": "-- Series and their episodes.\n$min_rating = 7.5;\n\nSELECT s.title AS series, COUNT(*) AS episodes\nFROM series AS s\nJOIN episodes AS e ON e.series_id = s.series_id\nWHERE s.rating \u003e= $min_rating\nGROUP BY s.title\nORDER BY episodes DESC\nLIMIT 10;\n"
+    },
+    {
+      "name": "zig",
+      "aliases": [
+        "zon"
+      ],
+      "extensions": [
+        ".zig",
+        ".zon"
+      ],
+      "package": "github.com/xo/transit/grammars/zig",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "const std = @import(\"std\");\n\n// A shape with an area.\nconst Circle = struct {\n    radius: f64,\n\n    fn area(self: Circle) f64 {\n        return std.math.pi * self.radius * self.radius;\n    }\n};\n\npub fn main() !void {\n    const shapes = [_]Circle{ .{ .radius = 1.5 }, .{ .radius = 2 } };\n    var total: f64 = 0;\n    for (shapes) |s| total += s.area();\n    std.debug.print(\"total: {d:.2}, count: {d}\\n\", .{ total, shapes.len });\n}\n"
     }
   ]
 }

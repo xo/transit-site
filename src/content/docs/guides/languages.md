@@ -1,14 +1,25 @@
 ---
 title: Languages
-description: The 35 languages of transit, each a Go package, with its grammar, its file extensions and an image of its code sample, highlighted by transit.
+description: The 117 languages of transit, each a Go package, with its grammar, its file extensions and an image of its code sample, highlighted by transit.
 sidebar:
   order: 1
 ---
 
 Each language of transit is a Go package with its parser, its highlight query
-and, for some, its injection query. Most grammars come from their upstream
-repositories. xo writes the SQL grammars of the dialects in the repository of
-transit.
+and, for some, its injection query. xo writes most of the grammars in the
+repository of transit. The tables link to the source of the others.
+
+Most of the grammars are small. A small grammar reads the tokens of a language,
+such as the keywords, the names, the strings and the comments, and it finds
+function calls and groups in brackets. That is enough to highlight code, also
+code that is not complete.
+
+Some languages also have a larger grammar, which comes from another repository and
+gives the full structure of the code. For these languages, the name of the small
+package ends in `lite`, and the larger package has the name without `lite`. For
+example, `grammars/golite` is small, and `grammars/go` is larger. The larger
+grammar of a shell script is `grammars/bash`. The command `transit` uses the
+small grammars.
 
 ::languages
 

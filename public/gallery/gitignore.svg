@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="392" height="231" viewBox="0 0 392 231">
+<rect width="100%" height="100%" fill="#808080"/>
+<style>text{font-family:"DejaVu Sans Mono",Menlo,Consolas,monospace;font-size:13px;white-space:pre}</style>
+<g><rect x="16.0" y="16.0" width="172.2" height="199.0" rx="4" fill="#282c34"/>
+<text x="28.0" y="41.0" fill="#abb2bf" opacity="0.6" xml:space="preserve">gitignore · onedark</text>
+<text y="63.0" xml:space="preserve"><tspan x="28.0" fill="#5c6370" font-style="italic"># Build output.</tspan></text>
+<text y="80.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">/</tspan><tspan x="35.8" fill="#abb2bf">build</tspan><tspan x="74.8" fill="#abb2bf">/</tspan></text>
+<text y="97.0" xml:space="preserve"><tspan x="28.0" fill="#61afef">*</tspan><tspan x="35.8" fill="#abb2bf">.o</tspan></text>
+<text y="114.0" xml:space="preserve"><tspan x="28.0" fill="#61afef">*</tspan><tspan x="35.8" fill="#abb2bf">.so</tspan></text>
+<text y="131.0" xml:space="preserve"><tspan x="28.0" fill="#61afef">**</tspan><tspan x="43.6" fill="#abb2bf">/</tspan><tspan x="51.4" fill="#abb2bf">node_modules</tspan><tspan x="145.0" fill="#abb2bf">/</tspan></text>
+<text y="148.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">!</tspan><tspan x="35.8" fill="#abb2bf">keep.o</tspan></text>
+<text y="165.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">.env</tspan><tspan x="59.2" fill="#61afef">*</tspan></text>
+<text y="182.0" xml:space="preserve"><tspan x="28.0" fill="#d19a66">[Tt]</tspan><tspan x="59.2" fill="#abb2bf">emp</tspan><tspan x="82.6" fill="#abb2bf">/</tspan></text>
+<text y="199.0" xml:space="preserve"><tspan x="28.0" fill="#d19a66">\#</tspan><tspan x="43.6" fill="#abb2bf">notes</tspan></text>
+</g>
+<g><rect x="204.2" y="16.0" width="172.2" height="199.0" rx="4" fill="#f7f7f7"/>
+<text x="216.2" y="41.0" fill="#000000" opacity="0.6" xml:space="preserve">gitignore · github</text>
+<text y="63.0" xml:space="preserve"><tspan x="216.2" fill="#57606a"># Build output.</tspan></text>
+<text y="80.0" xml:space="preserve"><tspan x="216.2" fill="#1f2328">/</tspan><tspan x="224.0" fill="#000000">build</tspan><tspan x="263.0" fill="#1f2328">/</tspan></text>
+<text y="97.0" xml:space="preserve"><tspan x="216.2" fill="#0a3069">*</tspan><tspan x="224.0" fill="#000000">.o</tspan></text>
+<text y="114.0" xml:space="preserve"><tspan x="216.2" fill="#0a3069">*</tspan><tspan x="224.0" fill="#000000">.so</tspan></text>
+<text y="131.0" xml:space="preserve"><tspan x="216.2" fill="#0a3069">**</tspan><tspan x="231.8" fill="#1f2328">/</tspan><tspan x="239.6" fill="#000000">node_modules</tspan><tspan x="333.2" fill="#1f2328">/</tspan></text>
+<text y="148.0" xml:space="preserve"><tspan x="216.2" fill="#0550ae">!</tspan><tspan x="224.0" fill="#000000">keep.o</tspan></text>
+<text y="165.0" xml:space="preserve"><tspan x="216.2" fill="#000000">.env</tspan><tspan x="247.4" fill="#0a3069">*</tspan></text>
+<text y="182.0" xml:space="preserve"><tspan x="216.2" fill="#0a3069">[Tt]</tspan><tspan x="247.4" fill="#000000">emp</tspan><tspan x="270.8" fill="#1f2328">/</tspan></text>
+<text y="199.0" xml:space="preserve"><tspan x="216.2" fill="#0a3069">\#</tspan><tspan x="231.8" fill="#000000">notes</tspan></text>
+</g>
+</svg>

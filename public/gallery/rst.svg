@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1079" height="486" viewBox="0 0 1079 486">
+<rect width="100%" height="100%" fill="#808080"/>
+<style>text{font-family:"DejaVu Sans Mono",Menlo,Consolas,monospace;font-size:13px;white-space:pre}</style>
+<g><rect x="16.0" y="16.0" width="515.4" height="454.0" rx="4" fill="#282c34"/>
+<text x="28.0" y="41.0" fill="#abb2bf" opacity="0.6" xml:space="preserve">rst · onedark</text>
+<text y="63.0" xml:space="preserve"><tspan x="28.0" fill="#61afef">==========</tspan></text>
+<text y="80.0" xml:space="preserve"><tspan x="28.0" fill="#98c379">User guide</tspan></text>
+<text y="97.0" xml:space="preserve"><tspan x="28.0" fill="#61afef">==========</tspan></text>
+<text y="114.0" xml:space="preserve"></text>
+<text y="131.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">.. </tspan><tspan x="51.4" fill="#61afef">contents::</tspan><tspan x="129.4" fill="#abb2bf"> </tspan><tspan x="137.2" fill="#98c379">Table of contents</tspan></text>
+<text y="148.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">   </tspan><tspan x="51.4" fill="#abb2bf">:depth:</tspan><tspan x="106.0" fill="#abb2bf"> 2</tspan></text>
+<text y="165.0" xml:space="preserve"></text>
+<text y="182.0" xml:space="preserve"><tspan x="28.0" fill="#98c379">Install</tspan></text>
+<text y="199.0" xml:space="preserve"><tspan x="28.0" fill="#61afef">-------</tspan></text>
+<text y="216.0" xml:space="preserve"></text>
+<text y="233.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">Run the command below to install the </tspan><tspan x="316.6" fill="#abb2bf" font-style="italic">*package*</tspan><tspan x="386.8" fill="#61afef">::</tspan></text>
+<text y="250.0" xml:space="preserve"></text>
+<text y="267.0" xml:space="preserve"><tspan x="28.0" fill="#61afef">    pip install transit</tspan></text>
+<text y="284.0" xml:space="preserve"></text>
+<text y="301.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">.. </tspan><tspan x="51.4" fill="#61afef">code-block::</tspan><tspan x="145.0" fill="#abb2bf"> </tspan><tspan x="152.8" fill="#61afef">python</tspan></text>
+<text y="318.0" xml:space="preserve"></text>
+<text y="335.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">   </tspan><tspan x="51.4" fill="#c678dd">import</tspan><tspan x="98.2" fill="#abb2bf"> </tspan><tspan x="106.0" fill="#abb2bf">transit</tspan></text>
+<text y="352.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">   </tspan><tspan x="51.4" fill="#61afef">print</tspan><tspan x="90.4" fill="#abb2bf">(</tspan><tspan x="98.2" fill="#abb2bf">transit</tspan><tspan x="152.8" fill="#abb2bf">.</tspan><tspan x="160.6" fill="#61afef">version</tspan><tspan x="215.2" fill="#abb2bf">())</tspan></text>
+<text y="369.0" xml:space="preserve"></text>
+<text y="386.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">.. </tspan><tspan x="51.4" fill="#61afef">note::</tspan></text>
+<text y="403.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">   See </tspan><tspan x="82.6" fill="#61afef">:doc:</tspan><tspan x="121.6" fill="#61afef">`usage`</tspan><tspan x="176.2" fill="#abb2bf"> and the </tspan><tspan x="246.4" fill="#abb2bf" text-decoration="underline">`home page &lt;https://example.com&gt;`_</tspan><tspan x="511.6" fill="#abb2bf">.</tspan></text>
+<text y="420.0" xml:space="preserve"></text>
+<text y="437.0" xml:space="preserve"><tspan x="28.0" fill="#61afef">1. </tspan><tspan x="51.4" fill="#abb2bf">First step.</tspan></text>
+<text y="454.0" xml:space="preserve"><tspan x="28.0" fill="#61afef">2. </tspan><tspan x="51.4" fill="#abb2bf">Second step with </tspan><tspan x="184.0" fill="#61afef">``code``</tspan><tspan x="246.4" fill="#abb2bf">.</tspan></text>
+</g>
+<g><rect x="547.4" y="16.0" width="515.4" height="454.0" rx="4" fill="#f7f7f7"/>
+<text x="559.4" y="41.0" fill="#000000" opacity="0.6" xml:space="preserve">rst · github</text>
+<text y="63.0" xml:space="preserve"><tspan x="559.4" fill="#0a3069">==========</tspan></text>
+<text y="80.0" xml:space="preserve"><tspan x="559.4" fill="#000000">User guide</tspan></text>
+<text y="97.0" xml:space="preserve"><tspan x="559.4" fill="#0a3069">==========</tspan></text>
+<text y="114.0" xml:space="preserve"></text>
+<text y="131.0" xml:space="preserve"><tspan x="559.4" fill="#000000">.. </tspan><tspan x="582.8" fill="#6639ba">contents::</tspan><tspan x="660.8" fill="#000000"> </tspan><tspan x="668.6" fill="#0a3069">Table of contents</tspan></text>
+<text y="148.0" xml:space="preserve"><tspan x="559.4" fill="#000000">   </tspan><tspan x="582.8" fill="#000000">:depth:</tspan><tspan x="637.4" fill="#000000"> 2</tspan></text>
+<text y="165.0" xml:space="preserve"></text>
+<text y="182.0" xml:space="preserve"><tspan x="559.4" fill="#000000">Install</tspan></text>
+<text y="199.0" xml:space="preserve"><tspan x="559.4" fill="#0a3069">-------</tspan></text>
+<text y="216.0" xml:space="preserve"></text>
+<text y="233.0" xml:space="preserve"><tspan x="559.4" fill="#000000">Run the command below to install the </tspan><tspan x="848.0" fill="#1f2328">*package*</tspan><tspan x="918.2" fill="#0a3069">::</tspan></text>
+<text y="250.0" xml:space="preserve"></text>
+<text y="267.0" xml:space="preserve"><tspan x="559.4" fill="#0a3069">    pip install transit</tspan></text>
+<text y="284.0" xml:space="preserve"></text>
+<text y="301.0" xml:space="preserve"><tspan x="559.4" fill="#000000">.. </tspan><tspan x="582.8" fill="#6639ba">code-block::</tspan><tspan x="676.4" fill="#000000"> </tspan><tspan x="684.2" fill="#990000" font-weight="bold">python</tspan></text>
+<text y="318.0" xml:space="preserve"></text>
+<text y="335.0" xml:space="preserve"><tspan x="559.4" fill="#000000">   </tspan><tspan x="582.8" fill="#cf222e">import</tspan><tspan x="629.6" fill="#000000"> </tspan><tspan x="637.4" fill="#24292e">transit</tspan></text>
+<text y="352.0" xml:space="preserve"><tspan x="559.4" fill="#000000">   </tspan><tspan x="582.8" fill="#6639ba">print</tspan><tspan x="621.8" fill="#1f2328">(</tspan><tspan x="629.6" fill="#953800">transit</tspan><tspan x="684.2" fill="#1f2328">.</tspan><tspan x="692.0" fill="#6639ba">version</tspan><tspan x="746.6" fill="#1f2328">())</tspan></text>
+<text y="369.0" xml:space="preserve"></text>
+<text y="386.0" xml:space="preserve"><tspan x="559.4" fill="#000000">.. </tspan><tspan x="582.8" fill="#6639ba">note::</tspan></text>
+<text y="403.0" xml:space="preserve"><tspan x="559.4" fill="#000000">   See </tspan><tspan x="614.0" fill="#6639ba">:doc:</tspan><tspan x="653.0" fill="#0a3069">`usage`</tspan><tspan x="707.6" fill="#000000"> and the </tspan><tspan x="777.8" fill="#0550ae">`home page &lt;https://example.com&gt;`_</tspan><tspan x="1043.0" fill="#000000">.</tspan></text>
+<text y="420.0" xml:space="preserve"></text>
+<text y="437.0" xml:space="preserve"><tspan x="559.4" fill="#0a3069">1. </tspan><tspan x="582.8" fill="#000000">First step.</tspan></text>
+<text y="454.0" xml:space="preserve"><tspan x="559.4" fill="#0a3069">2. </tspan><tspan x="582.8" fill="#000000">Second step with </tspan><tspan x="715.4" fill="#0a3069">``code``</tspan><tspan x="777.8" fill="#000000">.</tspan></text>
+</g>
+</svg>

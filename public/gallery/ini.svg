@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="486" height="231" viewBox="0 0 486 231">
+<rect width="100%" height="100%" fill="#808080"/>
+<style>text{font-family:"DejaVu Sans Mono",Menlo,Consolas,monospace;font-size:13px;white-space:pre}</style>
+<g><rect x="16.0" y="16.0" width="219.0" height="199.0" rx="4" fill="#282c34"/>
+<text x="28.0" y="41.0" fill="#abb2bf" opacity="0.6" xml:space="preserve">ini · onedark</text>
+<text y="63.0" xml:space="preserve"><tspan x="28.0" fill="#5c6370" font-style="italic">; The settings of shapes.</tspan></text>
+<text y="80.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">[</tspan><tspan x="35.8" fill="#e5c07b">server</tspan><tspan x="82.6" fill="#abb2bf">]</tspan></text>
+<text y="97.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">host</tspan><tspan x="59.2" fill="#abb2bf"> </tspan><tspan x="67.0" fill="#c678dd">=</tspan><tspan x="74.8" fill="#abb2bf"> </tspan><tspan x="82.6" fill="#98c379">localhost</tspan></text>
+<text y="114.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">port</tspan><tspan x="59.2" fill="#abb2bf"> </tspan><tspan x="67.0" fill="#c678dd">=</tspan><tspan x="74.8" fill="#abb2bf"> </tspan><tspan x="82.6" fill="#d19a66">8080</tspan></text>
+<text y="131.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">debug</tspan><tspan x="67.0" fill="#abb2bf"> </tspan><tspan x="74.8" fill="#c678dd">=</tspan><tspan x="82.6" fill="#abb2bf"> </tspan><tspan x="90.4" fill="#d19a66">false</tspan></text>
+<text y="148.0" xml:space="preserve"></text>
+<text y="165.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">[</tspan><tspan x="35.8" fill="#e5c07b">shapes</tspan><tspan x="82.6" fill="#abb2bf">]</tspan></text>
+<text y="182.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">names</tspan><tspan x="67.0" fill="#abb2bf"> </tspan><tspan x="74.8" fill="#c678dd">=</tspan><tspan x="82.6" fill="#abb2bf"> </tspan><tspan x="90.4" fill="#98c379">&#34;circle, square&#34;</tspan></text>
+<text y="199.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">path</tspan><tspan x="59.2" fill="#c678dd">:</tspan><tspan x="67.0" fill="#abb2bf"> </tspan><tspan x="74.8" fill="#98c379">/var/lib/shapes</tspan></text>
+</g>
+<g><rect x="251.0" y="16.0" width="219.0" height="199.0" rx="4" fill="#f7f7f7"/>
+<text x="263.0" y="41.0" fill="#000000" opacity="0.6" xml:space="preserve">ini · github</text>
+<text y="63.0" xml:space="preserve"><tspan x="263.0" fill="#57606a">; The settings of shapes.</tspan></text>
+<text y="80.0" xml:space="preserve"><tspan x="263.0" fill="#1f2328">[</tspan><tspan x="270.8" fill="#cf222e">server</tspan><tspan x="317.6" fill="#1f2328">]</tspan></text>
+<text y="97.0" xml:space="preserve"><tspan x="263.0" fill="#000000">host</tspan><tspan x="294.2" fill="#000000"> </tspan><tspan x="302.0" fill="#0550ae">=</tspan><tspan x="309.8" fill="#000000"> </tspan><tspan x="317.6" fill="#0a3069">localhost</tspan></text>
+<text y="114.0" xml:space="preserve"><tspan x="263.0" fill="#000000">port</tspan><tspan x="294.2" fill="#000000"> </tspan><tspan x="302.0" fill="#0550ae">=</tspan><tspan x="309.8" fill="#000000"> </tspan><tspan x="317.6" fill="#0550ae">8080</tspan></text>
+<text y="131.0" xml:space="preserve"><tspan x="263.0" fill="#000000">debug</tspan><tspan x="302.0" fill="#000000"> </tspan><tspan x="309.8" fill="#0550ae">=</tspan><tspan x="317.6" fill="#000000"> </tspan><tspan x="325.4" fill="#cf222e">false</tspan></text>
+<text y="148.0" xml:space="preserve"></text>
+<text y="165.0" xml:space="preserve"><tspan x="263.0" fill="#1f2328">[</tspan><tspan x="270.8" fill="#cf222e">shapes</tspan><tspan x="317.6" fill="#1f2328">]</tspan></text>
+<text y="182.0" xml:space="preserve"><tspan x="263.0" fill="#000000">names</tspan><tspan x="302.0" fill="#000000"> </tspan><tspan x="309.8" fill="#0550ae">=</tspan><tspan x="317.6" fill="#000000"> </tspan><tspan x="325.4" fill="#0a3069">&#34;circle, square&#34;</tspan></text>
+<text y="199.0" xml:space="preserve"><tspan x="263.0" fill="#000000">path</tspan><tspan x="294.2" fill="#0550ae">:</tspan><tspan x="302.0" fill="#000000"> </tspan><tspan x="309.8" fill="#0a3069">/var/lib/shapes</tspan></text>
+</g>
+</svg>

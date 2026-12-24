@@ -8,13 +8,13 @@ sidebar:
 transit is a port of tree-sitter, file by file and function by function, and
 it has the same behavior. A difference from upstream is a decision of the
 maintainers of transit, and each one is written down in
-[the repository](https://github.com/xo/transit/tree/master/docs/decisions).
+[the repository](https://github.com/xo/transit/tree/main/docs/decisions).
 
 ## The version of upstream
 
-transit 0.8.2 matches upstream tree-sitter at commit
-[`7f893020`](https://github.com/tree-sitter/tree-sitter/commit/7f8930203e9ae88da94d33b53cb4946d0fa1181a),
-which is tree-sitter 0.28.0. The file `upstream.txt` of the repository names
+transit 0.13.1 matches upstream tree-sitter at commit
+[`e7d9f6d4`](https://github.com/tree-sitter/tree-sitter/commit/e7d9f6d4d227e0fbb7950bfa47f2922e1c639183),
+whose version is 0.28.0. The file `upstream.txt` of the repository names
 the commit, and transit ports the commits of upstream in order.
 
 ## What transit ports

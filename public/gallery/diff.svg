@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="814" height="333" viewBox="0 0 814 333">
+<rect width="100%" height="100%" fill="#808080"/>
+<style>text{font-family:"DejaVu Sans Mono",Menlo,Consolas,monospace;font-size:13px;white-space:pre}</style>
+<g><rect x="16.0" y="16.0" width="382.8" height="301.0" rx="4" fill="#282c34"/>
+<text x="28.0" y="41.0" fill="#abb2bf" opacity="0.6" xml:space="preserve">diff · onedark</text>
+<text y="63.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">diff </tspan><tspan x="67.0" fill="#abb2bf">--git</tspan><tspan x="106.0" fill="#c678dd"> </tspan><tspan x="113.8" fill="#d19a66">a/shapes.go</tspan><tspan x="199.6" fill="#c678dd"> </tspan><tspan x="207.4" fill="#d19a66">b/shapes.go</tspan></text>
+<text y="80.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">index </tspan><tspan x="74.8" fill="#56b6c2">3b18e51..a1c9d2f</tspan><tspan x="199.6" fill="#c678dd"> </tspan><tspan x="207.4" fill="#d19a66">100644</tspan></text>
+<text y="97.0" xml:space="preserve"><tspan x="28.0" fill="#e06c75">--- a/shapes.go</tspan></text>
+<text y="114.0" xml:space="preserve"><tspan x="28.0" fill="#98c379">+++ b/shapes.go</tspan></text>
+<text y="131.0" xml:space="preserve"><tspan x="28.0" fill="#61afef">@@ </tspan><tspan x="51.4" fill="#d19a66">-12,7</tspan><tspan x="90.4" fill="#61afef"> </tspan><tspan x="98.2" fill="#d19a66">+12,8</tspan><tspan x="137.2" fill="#61afef"> @@</tspan><tspan x="160.6" fill="#61afef"> func Area(s Shape) float64 {</tspan></text>
+<text y="148.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">    switch s := s.(type) {</tspan></text>
+<text y="165.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">    case Circle:</tspan></text>
+<text y="182.0" xml:space="preserve"><tspan x="28.0" fill="#e06c75">-       return 3.14 * s.R * s.R</tspan></text>
+<text y="199.0" xml:space="preserve"><tspan x="28.0" fill="#98c379">+       return math.Pi * s.R * s.R</tspan></text>
+<text y="216.0" xml:space="preserve"><tspan x="28.0" fill="#98c379">+   case Square:</tspan></text>
+<text y="233.0" xml:space="preserve"><tspan x="28.0" fill="#98c379">+       return s.Side * s.Side</tspan></text>
+<text y="250.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">    }</tspan></text>
+<text y="267.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">    return 0</tspan></text>
+<text y="284.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf"> }</tspan></text>
+<text y="301.0" xml:space="preserve"><tspan x="28.0" fill="#5c6370" font-style="italic">\ No newline at end of file</tspan></text>
+</g>
+<g><rect x="414.8" y="16.0" width="382.8" height="301.0" rx="4" fill="#f7f7f7"/>
+<text x="426.8" y="41.0" fill="#000000" opacity="0.6" xml:space="preserve">diff · github</text>
+<text y="63.0" xml:space="preserve"><tspan x="426.8" fill="#cf222e">diff </tspan><tspan x="465.8" fill="#953800">--git</tspan><tspan x="504.8" fill="#cf222e"> </tspan><tspan x="512.6" fill="#0a3069">a/shapes.go</tspan><tspan x="598.4" fill="#cf222e"> </tspan><tspan x="606.2" fill="#0a3069">b/shapes.go</tspan></text>
+<text y="80.0" xml:space="preserve"><tspan x="426.8" fill="#cf222e">index </tspan><tspan x="473.6" fill="#0550ae">3b18e51..a1c9d2f</tspan><tspan x="598.4" fill="#cf222e"> </tspan><tspan x="606.2" fill="#0550ae">100644</tspan></text>
+<text y="97.0" xml:space="preserve"><tspan x="426.8" fill="#82071e">--- a/shapes.go</tspan></text>
+<text y="114.0" xml:space="preserve"><tspan x="426.8" fill="#116329">+++ b/shapes.go</tspan></text>
+<text y="131.0" xml:space="preserve"><tspan x="426.8" fill="#0a3069">@@ </tspan><tspan x="450.2" fill="#0550ae">-12,7</tspan><tspan x="489.2" fill="#0a3069"> </tspan><tspan x="497.0" fill="#0550ae">+12,8</tspan><tspan x="536.0" fill="#0a3069"> @@</tspan><tspan x="559.4" fill="#6639ba"> func Area(s Shape) float64 {</tspan></text>
+<text y="148.0" xml:space="preserve"><tspan x="426.8" fill="#000000">    switch s := s.(type) {</tspan></text>
+<text y="165.0" xml:space="preserve"><tspan x="426.8" fill="#000000">    case Circle:</tspan></text>
+<text y="182.0" xml:space="preserve"><tspan x="426.8" fill="#82071e">-       return 3.14 * s.R * s.R</tspan></text>
+<text y="199.0" xml:space="preserve"><tspan x="426.8" fill="#116329">+       return math.Pi * s.R * s.R</tspan></text>
+<text y="216.0" xml:space="preserve"><tspan x="426.8" fill="#116329">+   case Square:</tspan></text>
+<text y="233.0" xml:space="preserve"><tspan x="426.8" fill="#116329">+       return s.Side * s.Side</tspan></text>
+<text y="250.0" xml:space="preserve"><tspan x="426.8" fill="#000000">    }</tspan></text>
+<text y="267.0" xml:space="preserve"><tspan x="426.8" fill="#000000">    return 0</tspan></text>
+<text y="284.0" xml:space="preserve"><tspan x="426.8" fill="#000000"> }</tspan></text>
+<text y="301.0" xml:space="preserve"><tspan x="426.8" fill="#57606a">\ No newline at end of file</tspan></text>
+</g>
+</svg>

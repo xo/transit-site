@@ -1,14 +1,15 @@
 ---
 title: The command transit
-description: The command transit highlights code in a terminal, as an HTML page or as an SVG image, in 35 languages and 168 styles. It is pure Go.
+description: The command transit highlights code in a terminal, as an HTML page or as an SVG image, in 117 languages and 168 styles. It is pure Go.
 sidebar:
   order: 3
 ---
 
 The command `transit` highlights a text in a terminal, as an HTML page or as an
-SVG image. It uses each grammar of transit and each style of the package
-`styles`. It is pure Go. [Install transit](/start/install/#the-command) says
-how to get it.
+SVG image. It has 117 languages and each style of the package `styles`. If a
+language has a small grammar and a larger one, the command uses the small one, as
+[Languages](/guides/languages/) says. It is pure Go. [Install
+transit](/start/install/#the-command) says how to get it.
 
 ::cast[A style, line numbers, the standard input, and HTML]{name="command"}
 

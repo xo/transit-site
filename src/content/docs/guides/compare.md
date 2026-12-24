@@ -22,7 +22,7 @@ through cgo, and each grammar is C code.
 | Cross-compile with `GOOS` and `GOARCH` alone | yes | no, unless you set up a C cross compiler |
 | The runtime | a port of the C runtime in Go | the C runtime |
 | The grammars | Go packages, which the Go backend of the generator writes | C code from the repository of each grammar |
-| The grammars that you can use | the 35 languages of transit, or a grammar that you generate with `transit generate --backend go` | any grammar with C sources |
+| The grammars that you can use | the 117 languages of transit, or a grammar that you generate with `transit generate --backend go` | any grammar with C sources |
 
 A binding with cgo can load any grammar of the tree-sitter ecosystem from its C
 sources. A grammar for transit must be generated as Go code. transit follows
@@ -41,9 +41,10 @@ its highlight queries match nodes of the tree.
 | Code inside code | injections, as layers with their own grammar | the lexers of some languages call other lexers |
 | After an edit | parses again and reuses the old tree | lexes again |
 | Beyond colors | queries, fields, parse errors, completion with `StatesAt` | tokens only |
-| Languages | 35 | many more |
+| Languages | 117 | many more |
 | Styles | 168, which include the styles of chroma | the styles of chroma |
 
 If you need only colors for many languages, chroma has more of them. If you
 need the structure of the code, such as where a function starts, or code inside
-strings, transit gives a syntax tree.
+strings, transit gives a syntax tree. For that, use a larger grammar where a
+language has two, as [Languages](/guides/languages/) says.

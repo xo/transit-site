@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="704" height="180" viewBox="0 0 704 180">
+<rect width="100%" height="100%" fill="#808080"/>
+<style>text{font-family:"DejaVu Sans Mono",Menlo,Consolas,monospace;font-size:13px;white-space:pre}</style>
+<g><rect x="16.0" y="16.0" width="328.2" height="148.0" rx="4" fill="#282c34"/>
+<text x="28.0" y="41.0" fill="#abb2bf" opacity="0.6" xml:space="preserve">shellsession · onedark</text>
+<text y="63.0" xml:space="preserve"><tspan x="28.0" fill="#61afef">$ </tspan><tspan x="43.6" fill="#61afef">go</tspan><tspan x="59.2" fill="#abb2bf"> test ./...</tspan></text>
+<text y="80.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">ok      example.com/shapes  0.012s</tspan></text>
+<text y="97.0" xml:space="preserve"><tspan x="28.0" fill="#61afef">$ </tspan><tspan x="43.6" fill="#61afef">shapes</tspan><tspan x="90.4" fill="#abb2bf"> </tspan><tspan x="98.2" fill="#abb2bf">--kind</tspan><tspan x="145.0" fill="#abb2bf"> circle </tspan><tspan x="207.4" fill="#abb2bf">--radius</tspan><tspan x="269.8" fill="#abb2bf"> </tspan><tspan x="277.6" fill="#d19a66">2</tspan></text>
+<text y="114.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">12.566370614359172</tspan></text>
+<text y="131.0" xml:space="preserve"><tspan x="28.0" fill="#61afef">$ </tspan><tspan x="43.6" fill="#61afef">echo</tspan><tspan x="74.8" fill="#abb2bf"> </tspan><tspan x="82.6" fill="#98c379">&#34;total: </tspan><tspan x="145.0" fill="#61afef">$(</tspan><tspan x="160.6" fill="#61afef">shapes</tspan><tspan x="207.4" fill="#98c379"> </tspan><tspan x="215.2" fill="#abb2bf">--all</tspan><tspan x="254.2" fill="#98c379"> </tspan><tspan x="262.0" fill="#c678dd">|</tspan><tspan x="269.8" fill="#98c379"> </tspan><tspan x="277.6" fill="#61afef">wc</tspan><tspan x="293.2" fill="#98c379"> </tspan><tspan x="301.0" fill="#abb2bf">-l</tspan><tspan x="316.6" fill="#abb2bf">)</tspan><tspan x="324.4" fill="#98c379">&#34;</tspan></text>
+<text y="148.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">total: 3</tspan></text>
+</g>
+<g><rect x="360.2" y="16.0" width="328.2" height="148.0" rx="4" fill="#f7f7f7"/>
+<text x="372.2" y="41.0" fill="#000000" opacity="0.6" xml:space="preserve">shellsession · github</text>
+<text y="63.0" xml:space="preserve"><tspan x="372.2" fill="#0a3069">$ </tspan><tspan x="387.8" fill="#6639ba">go</tspan><tspan x="403.4" fill="#000000"> test ./...</tspan></text>
+<text y="80.0" xml:space="preserve"><tspan x="372.2" fill="#000000">ok      example.com/shapes  0.012s</tspan></text>
+<text y="97.0" xml:space="preserve"><tspan x="372.2" fill="#0a3069">$ </tspan><tspan x="387.8" fill="#6639ba">shapes</tspan><tspan x="434.6" fill="#000000"> </tspan><tspan x="442.4" fill="#953800">--kind</tspan><tspan x="489.2" fill="#000000"> circle </tspan><tspan x="551.6" fill="#953800">--radius</tspan><tspan x="614.0" fill="#000000"> </tspan><tspan x="621.8" fill="#0550ae">2</tspan></text>
+<text y="114.0" xml:space="preserve"><tspan x="372.2" fill="#000000">12.566370614359172</tspan></text>
+<text y="131.0" xml:space="preserve"><tspan x="372.2" fill="#0a3069">$ </tspan><tspan x="387.8" fill="#6639ba">echo</tspan><tspan x="419.0" fill="#000000"> </tspan><tspan x="426.8" fill="#0a3069">&#34;total: </tspan><tspan x="489.2" fill="#0a3069">$(</tspan><tspan x="504.8" fill="#6639ba">shapes</tspan><tspan x="551.6" fill="#0a3069"> </tspan><tspan x="559.4" fill="#953800">--all</tspan><tspan x="598.4" fill="#0a3069"> </tspan><tspan x="606.2" fill="#0550ae">|</tspan><tspan x="614.0" fill="#0a3069"> </tspan><tspan x="621.8" fill="#6639ba">wc</tspan><tspan x="637.4" fill="#0a3069"> </tspan><tspan x="645.2" fill="#953800">-l</tspan><tspan x="660.8" fill="#1f2328">)</tspan><tspan x="668.6" fill="#0a3069">&#34;</tspan></text>
+<text y="148.0" xml:space="preserve"><tspan x="372.2" fill="#000000">total: 3</tspan></text>
+</g>
+</svg>

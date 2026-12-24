@@ -169,7 +169,13 @@ export function languagesMarkdown(where) {
 
 /** groups returns the languages by group, in the order of the first language of each group. */
 function groups(all) {
-  const order = ["Programming languages", "SQL", "Other query languages", "Markup and templates"];
+  const order = [
+    "Programming languages",
+    "SQL",
+    "Other query languages",
+    "Markup and templates",
+    "Data and configuration",
+  ];
   return order
     .map((name) => ({ name, languages: all.filter((l) => l.group === name) }))
     .filter((g) => g.languages.length > 0);
