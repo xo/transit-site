@@ -35,7 +35,7 @@ steps:
   - type: transit -n -s dracula orders.sql
   - wait: "$ "
   - sleep: 2s
-  - type: transit languages | head -12
+  - type: transit languages | head -9
   - wait: "$ "
   - sleep: 2.5s
 downloads:
