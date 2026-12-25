@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1001" height="486" viewBox="0 0 1001 486">
+<rect width="100%" height="100%" fill="#808080"/>
+<style>text{font-family:"DejaVu Sans Mono",Menlo,Consolas,monospace;font-size:13px;white-space:pre}</style>
+<g><rect x="16.0" y="16.0" width="476.4" height="454.0" rx="4" fill="#282c34"/>
+<text x="28.0" y="41.0" fill="#abb2bf" opacity="0.6" xml:space="preserve">mdx · onedark</text>
+<text y="63.0" xml:space="preserve"><tspan x="28.0" fill="#61afef">---</tspan></text>
+<text y="80.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">title</tspan><tspan x="67.0" fill="#abb2bf">:</tspan><tspan x="74.8" fill="#abb2bf"> </tspan><tspan x="82.6" fill="#98c379">Sales</tspan></text>
+<text y="97.0" xml:space="preserve"><tspan x="28.0" fill="#61afef">---</tspan></text>
+<text y="114.0" xml:space="preserve"></text>
+<text y="131.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">import</tspan><tspan x="74.8" fill="#abb2bf"> </tspan><tspan x="82.6" fill="#abb2bf">{</tspan><tspan x="90.4" fill="#abb2bf"> </tspan><tspan x="98.2" fill="#e5c07b">Chart</tspan><tspan x="137.2" fill="#abb2bf"> </tspan><tspan x="145.0" fill="#abb2bf">}</tspan><tspan x="152.8" fill="#abb2bf"> </tspan><tspan x="160.6" fill="#c678dd">from</tspan><tspan x="191.8" fill="#abb2bf"> </tspan><tspan x="199.6" fill="#98c379">&#39;../components/chart.js&#39;</tspan></text>
+<text y="148.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">export</tspan><tspan x="74.8" fill="#abb2bf"> </tspan><tspan x="82.6" fill="#c678dd">const</tspan><tspan x="121.6" fill="#abb2bf"> </tspan><tspan x="129.4" fill="#abb2bf">year</tspan><tspan x="160.6" fill="#abb2bf"> </tspan><tspan x="168.4" fill="#c678dd">=</tspan><tspan x="176.2" fill="#abb2bf"> </tspan><tspan x="184.0" fill="#d19a66">2024</tspan></text>
+<text y="165.0" xml:space="preserve"></text>
+<text y="182.0" xml:space="preserve"><tspan x="28.0" fill="#61afef"># </tspan><tspan x="43.6" fill="#98c379">Sales of </tspan><tspan x="113.8" fill="#abb2bf">{</tspan><tspan x="121.6" fill="#abb2bf">year</tspan><tspan x="152.8" fill="#abb2bf">}</tspan></text>
+<text y="199.0" xml:space="preserve"></text>
+<text y="216.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">In </tspan><tspan x="51.4" fill="#abb2bf">{</tspan><tspan x="59.2" fill="#abb2bf">year</tspan><tspan x="90.4" fill="#abb2bf">}</tspan><tspan x="98.2" fill="#abb2bf">, the sales were </tspan><tspan x="230.8" fill="#abb2bf" font-style="italic">*high*</tspan><tspan x="277.6" fill="#abb2bf">. </tspan><tspan x="293.2" fill="#5c6370" font-style="italic">{/* Add the numbers. */}</tspan></text>
+<text y="233.0" xml:space="preserve"></text>
+<text y="250.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">&lt;</tspan><tspan x="35.8" fill="#e5c07b">Chart</tspan><tspan x="74.8" fill="#abb2bf"> </tspan><tspan x="82.6" fill="#d19a66">year</tspan><tspan x="113.8" fill="#c678dd">=</tspan><tspan x="121.6" fill="#abb2bf">{</tspan><tspan x="129.4" fill="#abb2bf">year</tspan><tspan x="160.6" fill="#abb2bf">}</tspan><tspan x="168.4" fill="#abb2bf"> </tspan><tspan x="176.2" fill="#d19a66">color</tspan><tspan x="215.2" fill="#c678dd">=</tspan><tspan x="223.0" fill="#98c379">&#34;#fcb32c&#34;</tspan><tspan x="293.2" fill="#abb2bf"> </tspan><tspan x="301.0" fill="#abb2bf">/&gt;</tspan></text>
+<text y="267.0" xml:space="preserve"></text>
+<text y="284.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">&lt;</tspan><tspan x="35.8" fill="#e5c07b">Tabs</tspan><tspan x="67.0" fill="#abb2bf"> </tspan><tspan x="74.8" fill="#d19a66">items</tspan><tspan x="113.8" fill="#c678dd">=</tspan><tspan x="121.6" fill="#abb2bf">{[</tspan><tspan x="137.2" fill="#98c379">&#39;npm&#39;</tspan><tspan x="176.2" fill="#abb2bf">,</tspan><tspan x="184.0" fill="#abb2bf"> </tspan><tspan x="191.8" fill="#98c379">&#39;pnpm&#39;</tspan><tspan x="238.6" fill="#abb2bf">]}</tspan><tspan x="254.2" fill="#abb2bf">&gt;</tspan></text>
+<text y="301.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">  &lt;</tspan><tspan x="51.4" fill="#e5c07b">Tabs.Tab</tspan><tspan x="113.8" fill="#abb2bf">&gt;</tspan></text>
+<text y="318.0" xml:space="preserve"></text>
+<text y="335.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">```</tspan><tspan x="51.4" fill="#61afef">sh</tspan></text>
+<text y="352.0" xml:space="preserve"><tspan x="28.0" fill="#61afef">npm</tspan><tspan x="51.4" fill="#abb2bf"> install chart</tspan></text>
+<text y="369.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">```</tspan></text>
+<text y="386.0" xml:space="preserve"></text>
+<text y="403.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">  &lt;/</tspan><tspan x="59.2" fill="#e5c07b">Tabs.Tab</tspan><tspan x="121.6" fill="#abb2bf">&gt;</tspan></text>
+<text y="420.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">&lt;/</tspan><tspan x="43.6" fill="#e5c07b">Tabs</tspan><tspan x="74.8" fill="#abb2bf">&gt;</tspan></text>
+<text y="437.0" xml:space="preserve"></text>
+<text y="454.0" xml:space="preserve"><tspan x="28.0" fill="#61afef">- </tspan><tspan x="43.6" fill="#abb2bf" text-decoration="underline">[The report]</tspan><tspan x="137.2" fill="#abb2bf">(</tspan><tspan x="145.0" fill="#abb2bf" text-decoration="underline">./report.mdx</tspan><tspan x="238.6" fill="#abb2bf">) of </tspan><tspan x="277.6" fill="#abb2bf">{</tspan><tspan x="285.4" fill="#c678dd">new</tspan><tspan x="308.8" fill="#abb2bf"> </tspan><tspan x="316.6" fill="#e5c07b">Date</tspan><tspan x="347.8" fill="#abb2bf">()</tspan><tspan x="363.4" fill="#abb2bf">.</tspan><tspan x="371.2" fill="#61afef">getFullYear</tspan><tspan x="457.0" fill="#abb2bf">()}</tspan></text>
+</g>
+<g><rect x="508.4" y="16.0" width="476.4" height="454.0" rx="4" fill="#f7f7f7"/>
+<text x="520.4" y="41.0" fill="#000000" opacity="0.6" xml:space="preserve">mdx · github</text>
+<text y="63.0" xml:space="preserve"><tspan x="520.4" fill="#0a3069">---</tspan></text>
+<text y="80.0" xml:space="preserve"><tspan x="520.4" fill="#000000">title</tspan><tspan x="559.4" fill="#1f2328">:</tspan><tspan x="567.2" fill="#000000"> </tspan><tspan x="575.0" fill="#0a3069">Sales</tspan></text>
+<text y="97.0" xml:space="preserve"><tspan x="520.4" fill="#0a3069">---</tspan></text>
+<text y="114.0" xml:space="preserve"></text>
+<text y="131.0" xml:space="preserve"><tspan x="520.4" fill="#cf222e">import</tspan><tspan x="567.2" fill="#000000"> </tspan><tspan x="575.0" fill="#1f2328">{</tspan><tspan x="582.8" fill="#000000"> </tspan><tspan x="590.6" fill="#1f2328">Chart</tspan><tspan x="629.6" fill="#000000"> </tspan><tspan x="637.4" fill="#1f2328">}</tspan><tspan x="645.2" fill="#000000"> </tspan><tspan x="653.0" fill="#cf222e">from</tspan><tspan x="684.2" fill="#000000"> </tspan><tspan x="692.0" fill="#0a3069">&#39;../components/chart.js&#39;</tspan></text>
+<text y="148.0" xml:space="preserve"><tspan x="520.4" fill="#cf222e">export</tspan><tspan x="567.2" fill="#000000"> </tspan><tspan x="575.0" fill="#cf222e">const</tspan><tspan x="614.0" fill="#000000"> </tspan><tspan x="621.8" fill="#953800">year</tspan><tspan x="653.0" fill="#000000"> </tspan><tspan x="660.8" fill="#0550ae">=</tspan><tspan x="668.6" fill="#000000"> </tspan><tspan x="676.4" fill="#0550ae">2024</tspan></text>
+<text y="165.0" xml:space="preserve"></text>
+<text y="182.0" xml:space="preserve"><tspan x="520.4" fill="#0a3069"># </tspan><tspan x="536.0" fill="#000000">Sales of </tspan><tspan x="606.2" fill="#1f2328">{</tspan><tspan x="614.0" fill="#953800">year</tspan><tspan x="645.2" fill="#1f2328">}</tspan></text>
+<text y="199.0" xml:space="preserve"></text>
+<text y="216.0" xml:space="preserve"><tspan x="520.4" fill="#000000">In </tspan><tspan x="543.8" fill="#1f2328">{</tspan><tspan x="551.6" fill="#953800">year</tspan><tspan x="582.8" fill="#1f2328">}</tspan><tspan x="590.6" fill="#000000">, the sales were </tspan><tspan x="723.2" fill="#1f2328">*high*</tspan><tspan x="770.0" fill="#000000">. </tspan><tspan x="785.6" fill="#57606a">{/* Add the numbers. */}</tspan></text>
+<text y="233.0" xml:space="preserve"></text>
+<text y="250.0" xml:space="preserve"><tspan x="520.4" fill="#1f2328">&lt;</tspan><tspan x="528.2" fill="#1f2328">Chart</tspan><tspan x="567.2" fill="#000000"> </tspan><tspan x="575.0" fill="#0550ae">year</tspan><tspan x="606.2" fill="#0550ae">=</tspan><tspan x="614.0" fill="#1f2328">{</tspan><tspan x="621.8" fill="#953800">year</tspan><tspan x="653.0" fill="#1f2328">}</tspan><tspan x="660.8" fill="#000000"> </tspan><tspan x="668.6" fill="#0550ae">color</tspan><tspan x="707.6" fill="#0550ae">=</tspan><tspan x="715.4" fill="#0a3069">&#34;#fcb32c&#34;</tspan><tspan x="785.6" fill="#000000"> </tspan><tspan x="793.4" fill="#1f2328">/&gt;</tspan></text>
+<text y="267.0" xml:space="preserve"></text>
+<text y="284.0" xml:space="preserve"><tspan x="520.4" fill="#1f2328">&lt;</tspan><tspan x="528.2" fill="#1f2328">Tabs</tspan><tspan x="559.4" fill="#000000"> </tspan><tspan x="567.2" fill="#0550ae">items</tspan><tspan x="606.2" fill="#0550ae">=</tspan><tspan x="614.0" fill="#1f2328">{[</tspan><tspan x="629.6" fill="#0a3069">&#39;npm&#39;</tspan><tspan x="668.6" fill="#1f2328">,</tspan><tspan x="676.4" fill="#000000"> </tspan><tspan x="684.2" fill="#0a3069">&#39;pnpm&#39;</tspan><tspan x="731.0" fill="#1f2328">]}</tspan><tspan x="746.6" fill="#1f2328">&gt;</tspan></text>
+<text y="301.0" xml:space="preserve"><tspan x="520.4" fill="#1f2328">  &lt;</tspan><tspan x="543.8" fill="#1f2328">Tabs.Tab</tspan><tspan x="606.2" fill="#1f2328">&gt;</tspan></text>
+<text y="318.0" xml:space="preserve"></text>
+<text y="335.0" xml:space="preserve"><tspan x="520.4" fill="#1f2328">```</tspan><tspan x="543.8" fill="#990000" font-weight="bold">sh</tspan></text>
+<text y="352.0" xml:space="preserve"><tspan x="520.4" fill="#6639ba">npm</tspan><tspan x="543.8" fill="#000000"> install chart</tspan></text>
+<text y="369.0" xml:space="preserve"><tspan x="520.4" fill="#1f2328">```</tspan></text>
+<text y="386.0" xml:space="preserve"></text>
+<text y="403.0" xml:space="preserve"><tspan x="520.4" fill="#1f2328">  &lt;/</tspan><tspan x="551.6" fill="#1f2328">Tabs.Tab</tspan><tspan x="614.0" fill="#1f2328">&gt;</tspan></text>
+<text y="420.0" xml:space="preserve"><tspan x="520.4" fill="#1f2328">&lt;/</tspan><tspan x="536.0" fill="#1f2328">Tabs</tspan><tspan x="567.2" fill="#1f2328">&gt;</tspan></text>
+<text y="437.0" xml:space="preserve"></text>
+<text y="454.0" xml:space="preserve"><tspan x="520.4" fill="#0a3069">- </tspan><tspan x="536.0" fill="#0550ae">[The report]</tspan><tspan x="629.6" fill="#000000">(</tspan><tspan x="637.4" fill="#1f2328">./report.mdx</tspan><tspan x="731.0" fill="#000000">) of </tspan><tspan x="770.0" fill="#1f2328">{</tspan><tspan x="777.8" fill="#0550ae">new</tspan><tspan x="801.2" fill="#000000"> </tspan><tspan x="809.0" fill="#1f2328">Date</tspan><tspan x="840.2" fill="#1f2328">()</tspan><tspan x="855.8" fill="#1f2328">.</tspan><tspan x="863.6" fill="#6639ba">getFullYear</tspan><tspan x="949.4" fill="#1f2328">()}</tspan></text>
+</g>
+</svg>

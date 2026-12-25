@@ -3,32 +3,32 @@
 <style>text{font-family:"DejaVu Sans Mono",Menlo,Consolas,monospace;font-size:13px;white-space:pre}</style>
 <g><rect x="16.0" y="16.0" width="414.0" height="250.0" rx="4" fill="#282c34"/>
 <text x="28.0" y="41.0" fill="#abb2bf" opacity="0.6" xml:space="preserve">sparql · onedark</text>
-<text y="63.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf"># Cities with more than a million people.</tspan></text>
-<text y="80.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">PREFIX wd: &lt;http://www.wikidata.org/entity/&gt;</tspan></text>
-<text y="97.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">PREFIX wdt: &lt;http://www.wikidata.org/prop/direct/&gt;</tspan></text>
+<text y="63.0" xml:space="preserve"><tspan x="28.0" fill="#5c6370" font-style="italic"># Cities with more than a million people.</tspan></text>
+<text y="80.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">PREFIX</tspan><tspan x="74.8" fill="#abb2bf"> </tspan><tspan x="82.6" fill="#abb2bf">wd</tspan><tspan x="98.2" fill="#abb2bf">:</tspan><tspan x="106.0" fill="#abb2bf"> </tspan><tspan x="113.8" fill="#abb2bf" text-decoration="underline">&lt;http://www.wikidata.org/entity/&gt;</tspan></text>
+<text y="97.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">PREFIX</tspan><tspan x="74.8" fill="#abb2bf"> </tspan><tspan x="82.6" fill="#abb2bf">wdt</tspan><tspan x="106.0" fill="#abb2bf">:</tspan><tspan x="113.8" fill="#abb2bf"> </tspan><tspan x="121.6" fill="#abb2bf" text-decoration="underline">&lt;http://www.wikidata.org/prop/direct/&gt;</tspan></text>
 <text y="114.0" xml:space="preserve"></text>
-<text y="131.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">SELECT ?city ?population</tspan></text>
-<text y="148.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">WHERE {</tspan></text>
-<text y="165.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">  ?city wdt:P31 wd:Q515 ;</tspan></text>
-<text y="182.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">        wdt:P1082 ?population .</tspan></text>
-<text y="199.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">  FILTER (?population &gt; 1000000)</tspan></text>
+<text y="131.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">SELECT</tspan><tspan x="74.8" fill="#abb2bf"> </tspan><tspan x="82.6" fill="#abb2bf">?city</tspan><tspan x="121.6" fill="#abb2bf"> </tspan><tspan x="129.4" fill="#abb2bf">?population</tspan></text>
+<text y="148.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">WHERE</tspan><tspan x="67.0" fill="#abb2bf"> </tspan><tspan x="74.8" fill="#abb2bf">{</tspan></text>
+<text y="165.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">  </tspan><tspan x="43.6" fill="#abb2bf">?city</tspan><tspan x="82.6" fill="#abb2bf"> </tspan><tspan x="90.4" fill="#abb2bf">wdt</tspan><tspan x="113.8" fill="#abb2bf">:</tspan><tspan x="121.6" fill="#abb2bf">P31</tspan><tspan x="145.0" fill="#abb2bf"> </tspan><tspan x="152.8" fill="#abb2bf">wd</tspan><tspan x="168.4" fill="#abb2bf">:</tspan><tspan x="176.2" fill="#56b6c2">Q515</tspan><tspan x="207.4" fill="#abb2bf"> </tspan><tspan x="215.2" fill="#abb2bf">;</tspan></text>
+<text y="182.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">        </tspan><tspan x="90.4" fill="#abb2bf">wdt</tspan><tspan x="113.8" fill="#abb2bf">:</tspan><tspan x="121.6" fill="#abb2bf">P1082</tspan><tspan x="160.6" fill="#abb2bf"> </tspan><tspan x="168.4" fill="#abb2bf">?population</tspan><tspan x="254.2" fill="#abb2bf"> </tspan><tspan x="262.0" fill="#abb2bf">.</tspan></text>
+<text y="199.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">  </tspan><tspan x="43.6" fill="#c678dd">FILTER</tspan><tspan x="90.4" fill="#abb2bf"> </tspan><tspan x="98.2" fill="#abb2bf">(</tspan><tspan x="106.0" fill="#abb2bf">?population</tspan><tspan x="191.8" fill="#abb2bf"> </tspan><tspan x="199.6" fill="#c678dd">&gt;</tspan><tspan x="207.4" fill="#abb2bf"> </tspan><tspan x="215.2" fill="#d19a66">1000000</tspan><tspan x="269.8" fill="#abb2bf">)</tspan></text>
 <text y="216.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">}</tspan></text>
-<text y="233.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">ORDER BY DESC(?population)</tspan></text>
-<text y="250.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">LIMIT 10</tspan></text>
+<text y="233.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">ORDER</tspan><tspan x="67.0" fill="#abb2bf"> </tspan><tspan x="74.8" fill="#c678dd">BY</tspan><tspan x="90.4" fill="#abb2bf"> </tspan><tspan x="98.2" fill="#c678dd">DESC</tspan><tspan x="129.4" fill="#abb2bf">(</tspan><tspan x="137.2" fill="#abb2bf">?population</tspan><tspan x="223.0" fill="#abb2bf">)</tspan></text>
+<text y="250.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">LIMIT</tspan><tspan x="67.0" fill="#abb2bf"> </tspan><tspan x="74.8" fill="#d19a66">10</tspan></text>
 </g>
 <g><rect x="446.0" y="16.0" width="414.0" height="250.0" rx="4" fill="#f7f7f7"/>
 <text x="458.0" y="41.0" fill="#000000" opacity="0.6" xml:space="preserve">sparql · github</text>
-<text y="63.0" xml:space="preserve"><tspan x="458.0" fill="#000000"># Cities with more than a million people.</tspan></text>
-<text y="80.0" xml:space="preserve"><tspan x="458.0" fill="#000000">PREFIX wd: &lt;http://www.wikidata.org/entity/&gt;</tspan></text>
-<text y="97.0" xml:space="preserve"><tspan x="458.0" fill="#000000">PREFIX wdt: &lt;http://www.wikidata.org/prop/direct/&gt;</tspan></text>
+<text y="63.0" xml:space="preserve"><tspan x="458.0" fill="#57606a"># Cities with more than a million people.</tspan></text>
+<text y="80.0" xml:space="preserve"><tspan x="458.0" fill="#cf222e">PREFIX</tspan><tspan x="504.8" fill="#000000"> </tspan><tspan x="512.6" fill="#24292e">wd</tspan><tspan x="528.2" fill="#1f2328">:</tspan><tspan x="536.0" fill="#000000"> </tspan><tspan x="543.8" fill="#0a3069">&lt;http://www.wikidata.org/entity/&gt;</tspan></text>
+<text y="97.0" xml:space="preserve"><tspan x="458.0" fill="#cf222e">PREFIX</tspan><tspan x="504.8" fill="#000000"> </tspan><tspan x="512.6" fill="#24292e">wdt</tspan><tspan x="536.0" fill="#1f2328">:</tspan><tspan x="543.8" fill="#000000"> </tspan><tspan x="551.6" fill="#0a3069">&lt;http://www.wikidata.org/prop/direct/&gt;</tspan></text>
 <text y="114.0" xml:space="preserve"></text>
-<text y="131.0" xml:space="preserve"><tspan x="458.0" fill="#000000">SELECT ?city ?population</tspan></text>
-<text y="148.0" xml:space="preserve"><tspan x="458.0" fill="#000000">WHERE {</tspan></text>
-<text y="165.0" xml:space="preserve"><tspan x="458.0" fill="#000000">  ?city wdt:P31 wd:Q515 ;</tspan></text>
-<text y="182.0" xml:space="preserve"><tspan x="458.0" fill="#000000">        wdt:P1082 ?population .</tspan></text>
-<text y="199.0" xml:space="preserve"><tspan x="458.0" fill="#000000">  FILTER (?population &gt; 1000000)</tspan></text>
-<text y="216.0" xml:space="preserve"><tspan x="458.0" fill="#000000">}</tspan></text>
-<text y="233.0" xml:space="preserve"><tspan x="458.0" fill="#000000">ORDER BY DESC(?population)</tspan></text>
-<text y="250.0" xml:space="preserve"><tspan x="458.0" fill="#000000">LIMIT 10</tspan></text>
+<text y="131.0" xml:space="preserve"><tspan x="458.0" fill="#cf222e">SELECT</tspan><tspan x="504.8" fill="#000000"> </tspan><tspan x="512.6" fill="#953800">?city</tspan><tspan x="551.6" fill="#000000"> </tspan><tspan x="559.4" fill="#953800">?population</tspan></text>
+<text y="148.0" xml:space="preserve"><tspan x="458.0" fill="#cf222e">WHERE</tspan><tspan x="497.0" fill="#000000"> </tspan><tspan x="504.8" fill="#1f2328">{</tspan></text>
+<text y="165.0" xml:space="preserve"><tspan x="458.0" fill="#000000">  </tspan><tspan x="473.6" fill="#953800">?city</tspan><tspan x="512.6" fill="#000000"> </tspan><tspan x="520.4" fill="#24292e">wdt</tspan><tspan x="543.8" fill="#1f2328">:</tspan><tspan x="551.6" fill="#000000">P31</tspan><tspan x="575.0" fill="#000000"> </tspan><tspan x="582.8" fill="#24292e">wd</tspan><tspan x="598.4" fill="#1f2328">:</tspan><tspan x="606.2" fill="#0550ae">Q515</tspan><tspan x="637.4" fill="#000000"> </tspan><tspan x="645.2" fill="#1f2328">;</tspan></text>
+<text y="182.0" xml:space="preserve"><tspan x="458.0" fill="#000000">        </tspan><tspan x="520.4" fill="#24292e">wdt</tspan><tspan x="543.8" fill="#1f2328">:</tspan><tspan x="551.6" fill="#000000">P1082</tspan><tspan x="590.6" fill="#000000"> </tspan><tspan x="598.4" fill="#953800">?population</tspan><tspan x="684.2" fill="#000000"> </tspan><tspan x="692.0" fill="#1f2328">.</tspan></text>
+<text y="199.0" xml:space="preserve"><tspan x="458.0" fill="#000000">  </tspan><tspan x="473.6" fill="#cf222e">FILTER</tspan><tspan x="520.4" fill="#000000"> </tspan><tspan x="528.2" fill="#1f2328">(</tspan><tspan x="536.0" fill="#953800">?population</tspan><tspan x="621.8" fill="#000000"> </tspan><tspan x="629.6" fill="#0550ae">&gt;</tspan><tspan x="637.4" fill="#000000"> </tspan><tspan x="645.2" fill="#0550ae">1000000</tspan><tspan x="699.8" fill="#1f2328">)</tspan></text>
+<text y="216.0" xml:space="preserve"><tspan x="458.0" fill="#1f2328">}</tspan></text>
+<text y="233.0" xml:space="preserve"><tspan x="458.0" fill="#cf222e">ORDER</tspan><tspan x="497.0" fill="#000000"> </tspan><tspan x="504.8" fill="#cf222e">BY</tspan><tspan x="520.4" fill="#000000"> </tspan><tspan x="528.2" fill="#cf222e">DESC</tspan><tspan x="559.4" fill="#1f2328">(</tspan><tspan x="567.2" fill="#953800">?population</tspan><tspan x="653.0" fill="#1f2328">)</tspan></text>
+<text y="250.0" xml:space="preserve"><tspan x="458.0" fill="#cf222e">LIMIT</tspan><tspan x="497.0" fill="#000000"> </tspan><tspan x="504.8" fill="#0550ae">10</tspan></text>
 </g>
 </svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1157" height="469" viewBox="0 0 1157 469">
+<rect width="100%" height="100%" fill="#808080"/>
+<style>text{font-family:"DejaVu Sans Mono",Menlo,Consolas,monospace;font-size:13px;white-space:pre}</style>
+<g><rect x="16.0" y="16.0" width="554.4" height="437.0" rx="4" fill="#282c34"/>
+<text x="28.0" y="41.0" fill="#abb2bf" opacity="0.6" xml:space="preserve">org · onedark</text>
+<text y="63.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">#+TITLE:</tspan><tspan x="90.4" fill="#abb2bf"> </tspan><tspan x="98.2" fill="#98c379">Project notes</tspan></text>
+<text y="80.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">#+AUTHOR:</tspan><tspan x="98.2" fill="#abb2bf"> </tspan><tspan x="106.0" fill="#98c379">Ann Lee</tspan></text>
+<text y="97.0" xml:space="preserve"></text>
+<text y="114.0" xml:space="preserve"><tspan x="28.0" fill="#61afef">* </tspan><tspan x="43.6" fill="#c678dd">TODO</tspan><tspan x="74.8" fill="#98c379"> </tspan><tspan x="82.6" fill="#56b6c2">[#A]</tspan><tspan x="113.8" fill="#98c379"> Write the report </tspan><tspan x="254.2" fill="#61afef">:work:</tspan></text>
+<text y="131.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">  </tspan><tspan x="43.6" fill="#c678dd">DEADLINE:</tspan><tspan x="113.8" fill="#abb2bf"> </tspan><tspan x="121.6" fill="#61afef">&lt;2024-05-01 Wed&gt;</tspan></text>
+<text y="148.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">  </tspan><tspan x="43.6" fill="#c678dd">:PROPERTIES:</tspan></text>
+<text y="165.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">  </tspan><tspan x="43.6" fill="#abb2bf">:Effort:</tspan><tspan x="106.0" fill="#abb2bf"> </tspan><tspan x="113.8" fill="#98c379">2h</tspan></text>
+<text y="182.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">  </tspan><tspan x="43.6" fill="#c678dd">:END:</tspan></text>
+<text y="199.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">Read the </tspan><tspan x="98.2" fill="#abb2bf">[[</tspan><tspan x="113.8" fill="#abb2bf" text-decoration="underline">https://orgmode.org/manual/</tspan><tspan x="324.4" fill="#abb2bf">][</tspan><tspan x="340.0" fill="#abb2bf" text-decoration="underline">Org manual</tspan><tspan x="418.0" fill="#abb2bf">]]</tspan><tspan x="433.6" fill="#abb2bf"> and use </tspan><tspan x="503.8" fill="#abb2bf" font-weight="bold">*bold*</tspan><tspan x="550.6" fill="#abb2bf">,</tspan></text>
+<text y="216.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf" font-style="italic">/italic/</tspan><tspan x="90.4" fill="#abb2bf"> and </tspan><tspan x="129.4" fill="#61afef">=verbatim=</tspan><tspan x="207.4" fill="#abb2bf"> text.</tspan></text>
+<text y="233.0" xml:space="preserve"></text>
+<text y="250.0" xml:space="preserve"><tspan x="28.0" fill="#61afef">- [X]</tspan><tspan x="67.0" fill="#abb2bf"> Collect the data</tspan></text>
+<text y="267.0" xml:space="preserve"><tspan x="28.0" fill="#61afef">- [ ]</tspan><tspan x="67.0" fill="#abb2bf"> Draw the figures</tspan></text>
+<text y="284.0" xml:space="preserve"></text>
+<text y="301.0" xml:space="preserve"><tspan x="28.0" fill="#61afef">** </tspan><tspan x="51.4" fill="#98c379">Results</tspan></text>
+<text y="318.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">|</tspan><tspan x="35.8" fill="#abb2bf"> Name  </tspan><tspan x="90.4" fill="#abb2bf">|</tspan><tspan x="98.2" fill="#abb2bf"> Count </tspan><tspan x="152.8" fill="#abb2bf">|</tspan></text>
+<text y="335.0" xml:space="preserve"><tspan x="28.0" fill="#61afef">|-------+-------|</tspan></text>
+<text y="352.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">|</tspan><tspan x="35.8" fill="#abb2bf"> alpha </tspan><tspan x="90.4" fill="#abb2bf">|</tspan><tspan x="98.2" fill="#abb2bf">    12 </tspan><tspan x="152.8" fill="#abb2bf">|</tspan></text>
+<text y="369.0" xml:space="preserve"></text>
+<text y="386.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">#+begin_src</tspan><tspan x="113.8" fill="#abb2bf"> </tspan><tspan x="121.6" fill="#61afef">python</tspan><tspan x="168.4" fill="#abb2bf"> </tspan><tspan x="176.2" fill="#d19a66">:results output</tspan></text>
+<text y="403.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">import</tspan><tspan x="74.8" fill="#abb2bf"> </tspan><tspan x="82.6" fill="#abb2bf">math</tspan></text>
+<text y="420.0" xml:space="preserve"><tspan x="28.0" fill="#61afef">print</tspan><tspan x="67.0" fill="#abb2bf">(</tspan><tspan x="74.8" fill="#abb2bf">math</tspan><tspan x="106.0" fill="#abb2bf">.</tspan><tspan x="113.8" fill="#61afef">sqrt</tspan><tspan x="145.0" fill="#abb2bf">(</tspan><tspan x="152.8" fill="#d19a66">16</tspan><tspan x="168.4" fill="#abb2bf">))</tspan></text>
+<text y="437.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">#+end_src</tspan></text>
+</g>
+<g><rect x="586.4" y="16.0" width="554.4" height="437.0" rx="4" fill="#f7f7f7"/>
+<text x="598.4" y="41.0" fill="#000000" opacity="0.6" xml:space="preserve">org · github</text>
+<text y="63.0" xml:space="preserve"><tspan x="598.4" fill="#57606a">#+TITLE:</tspan><tspan x="660.8" fill="#000000"> </tspan><tspan x="668.6" fill="#000000">Project notes</tspan></text>
+<text y="80.0" xml:space="preserve"><tspan x="598.4" fill="#57606a">#+AUTHOR:</tspan><tspan x="668.6" fill="#000000"> </tspan><tspan x="676.4" fill="#0a3069">Ann Lee</tspan></text>
+<text y="97.0" xml:space="preserve"></text>
+<text y="114.0" xml:space="preserve"><tspan x="598.4" fill="#0a3069">* </tspan><tspan x="614.0" fill="#cf222e">TODO</tspan><tspan x="645.2" fill="#000000"> </tspan><tspan x="653.0" fill="#0550ae">[#A]</tspan><tspan x="684.2" fill="#000000"> Write the report </tspan><tspan x="824.6" fill="#990000" font-weight="bold">:work:</tspan></text>
+<text y="131.0" xml:space="preserve"><tspan x="598.4" fill="#000000">  </tspan><tspan x="614.0" fill="#cf222e">DEADLINE:</tspan><tspan x="684.2" fill="#000000"> </tspan><tspan x="692.0" fill="#0a3069">&lt;2024-05-01 Wed&gt;</tspan></text>
+<text y="148.0" xml:space="preserve"><tspan x="598.4" fill="#000000">  </tspan><tspan x="614.0" fill="#cf222e">:PROPERTIES:</tspan></text>
+<text y="165.0" xml:space="preserve"><tspan x="598.4" fill="#000000">  </tspan><tspan x="614.0" fill="#000000">:Effort:</tspan><tspan x="676.4" fill="#000000"> </tspan><tspan x="684.2" fill="#0a3069">2h</tspan></text>
+<text y="182.0" xml:space="preserve"><tspan x="598.4" fill="#000000">  </tspan><tspan x="614.0" fill="#cf222e">:END:</tspan></text>
+<text y="199.0" xml:space="preserve"><tspan x="598.4" fill="#000000">Read the </tspan><tspan x="668.6" fill="#1f2328">[[</tspan><tspan x="684.2" fill="#1f2328">https://orgmode.org/manual/</tspan><tspan x="894.8" fill="#1f2328">][</tspan><tspan x="910.4" fill="#0550ae">Org manual</tspan><tspan x="988.4" fill="#1f2328">]]</tspan><tspan x="1004.0" fill="#000000"> and use </tspan><tspan x="1074.2" fill="#000000">*bold*</tspan><tspan x="1121.0" fill="#000000">,</tspan></text>
+<text y="216.0" xml:space="preserve"><tspan x="598.4" fill="#1f2328">/italic/</tspan><tspan x="660.8" fill="#000000"> and </tspan><tspan x="699.8" fill="#0a3069">=verbatim=</tspan><tspan x="777.8" fill="#000000"> text.</tspan></text>
+<text y="233.0" xml:space="preserve"></text>
+<text y="250.0" xml:space="preserve"><tspan x="598.4" fill="#0a3069">- [X]</tspan><tspan x="637.4" fill="#000000"> Collect the data</tspan></text>
+<text y="267.0" xml:space="preserve"><tspan x="598.4" fill="#0a3069">- [ ]</tspan><tspan x="637.4" fill="#000000"> Draw the figures</tspan></text>
+<text y="284.0" xml:space="preserve"></text>
+<text y="301.0" xml:space="preserve"><tspan x="598.4" fill="#0a3069">** </tspan><tspan x="621.8" fill="#000000">Results</tspan></text>
+<text y="318.0" xml:space="preserve"><tspan x="598.4" fill="#1f2328">|</tspan><tspan x="606.2" fill="#000000"> Name  </tspan><tspan x="660.8" fill="#1f2328">|</tspan><tspan x="668.6" fill="#000000"> Count </tspan><tspan x="723.2" fill="#1f2328">|</tspan></text>
+<text y="335.0" xml:space="preserve"><tspan x="598.4" fill="#0a3069">|-------+-------|</tspan></text>
+<text y="352.0" xml:space="preserve"><tspan x="598.4" fill="#1f2328">|</tspan><tspan x="606.2" fill="#000000"> alpha </tspan><tspan x="660.8" fill="#1f2328">|</tspan><tspan x="668.6" fill="#000000">    12 </tspan><tspan x="723.2" fill="#1f2328">|</tspan></text>
+<text y="369.0" xml:space="preserve"></text>
+<text y="386.0" xml:space="preserve"><tspan x="598.4" fill="#57606a">#+begin_src</tspan><tspan x="684.2" fill="#000000"> </tspan><tspan x="692.0" fill="#990000" font-weight="bold">python</tspan><tspan x="738.8" fill="#000000"> </tspan><tspan x="746.6" fill="#0550ae">:results output</tspan></text>
+<text y="403.0" xml:space="preserve"><tspan x="598.4" fill="#cf222e">import</tspan><tspan x="645.2" fill="#000000"> </tspan><tspan x="653.0" fill="#24292e">math</tspan></text>
+<text y="420.0" xml:space="preserve"><tspan x="598.4" fill="#6639ba">print</tspan><tspan x="637.4" fill="#1f2328">(</tspan><tspan x="645.2" fill="#953800">math</tspan><tspan x="676.4" fill="#1f2328">.</tspan><tspan x="684.2" fill="#6639ba">sqrt</tspan><tspan x="715.4" fill="#1f2328">(</tspan><tspan x="723.2" fill="#0550ae">16</tspan><tspan x="738.8" fill="#1f2328">))</tspan></text>
+<text y="437.0" xml:space="preserve"><tspan x="598.4" fill="#57606a">#+end_src</tspan></text>
+</g>
+</svg>

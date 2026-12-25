@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="611" height="452" viewBox="0 0 611 452">
+<rect width="100%" height="100%" fill="#808080"/>
+<style>text{font-family:"DejaVu Sans Mono",Menlo,Consolas,monospace;font-size:13px;white-space:pre}</style>
+<g><rect x="16.0" y="16.0" width="281.4" height="420.0" rx="4" fill="#282c34"/>
+<text x="28.0" y="41.0" fill="#abb2bf" opacity="0.6" xml:space="preserve">plantuml · onedark</text>
+<text y="63.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">@startuml</tspan></text>
+<text y="80.0" xml:space="preserve"><tspan x="28.0" fill="#5c6370" font-style="italic">&#39; How a client signs in</tspan></text>
+<text y="97.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">title</tspan><tspan x="67.0" fill="#abb2bf"> </tspan><tspan x="74.8" fill="#98c379">Sign in</tspan></text>
+<text y="114.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">skinparam</tspan><tspan x="98.2" fill="#abb2bf"> </tspan><tspan x="106.0" fill="#abb2bf">backgroundColor</tspan><tspan x="223.0" fill="#abb2bf"> </tspan><tspan x="230.8" fill="#56b6c2">#EEEBDC</tspan></text>
+<text y="131.0" xml:space="preserve"></text>
+<text y="148.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">actor</tspan><tspan x="67.0" fill="#abb2bf"> </tspan><tspan x="74.8" fill="#abb2bf">User</tspan><tspan x="106.0" fill="#abb2bf"> </tspan><tspan x="113.8" fill="#c678dd">as</tspan><tspan x="129.4" fill="#abb2bf"> </tspan><tspan x="137.2" fill="#abb2bf">U</tspan></text>
+<text y="165.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">participant</tspan><tspan x="113.8" fill="#abb2bf"> </tspan><tspan x="121.6" fill="#98c379">&#34;Web app&#34;</tspan><tspan x="191.8" fill="#abb2bf"> </tspan><tspan x="199.6" fill="#c678dd">as</tspan><tspan x="215.2" fill="#abb2bf"> </tspan><tspan x="223.0" fill="#abb2bf">W</tspan></text>
+<text y="182.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">database</tspan><tspan x="90.4" fill="#abb2bf"> </tspan><tspan x="98.2" fill="#abb2bf">Store</tspan><tspan x="137.2" fill="#abb2bf"> </tspan><tspan x="145.0" fill="#c678dd">as</tspan><tspan x="160.6" fill="#abb2bf"> </tspan><tspan x="168.4" fill="#abb2bf">S</tspan><tspan x="176.2" fill="#abb2bf"> </tspan><tspan x="184.0" fill="#d19a66">&lt;&lt;postgres&gt;&gt;</tspan></text>
+<text y="199.0" xml:space="preserve"></text>
+<text y="216.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">U</tspan><tspan x="35.8" fill="#abb2bf"> </tspan><tspan x="43.6" fill="#c678dd">-&gt;</tspan><tspan x="59.2" fill="#abb2bf"> </tspan><tspan x="67.0" fill="#abb2bf">W</tspan><tspan x="74.8" fill="#abb2bf"> </tspan><tspan x="82.6" fill="#98c379">: POST /login</tspan></text>
+<text y="233.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">activate</tspan><tspan x="90.4" fill="#abb2bf"> </tspan><tspan x="98.2" fill="#abb2bf">W</tspan></text>
+<text y="250.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">W</tspan><tspan x="35.8" fill="#abb2bf"> </tspan><tspan x="43.6" fill="#c678dd">-[#blue]&gt;</tspan><tspan x="113.8" fill="#abb2bf"> </tspan><tspan x="121.6" fill="#abb2bf">S</tspan><tspan x="129.4" fill="#abb2bf"> </tspan><tspan x="137.2" fill="#98c379">: find the user</tspan></text>
+<text y="267.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">S</tspan><tspan x="35.8" fill="#abb2bf"> </tspan><tspan x="43.6" fill="#c678dd">--&gt;</tspan><tspan x="67.0" fill="#abb2bf"> </tspan><tspan x="74.8" fill="#abb2bf">W</tspan><tspan x="82.6" fill="#abb2bf"> </tspan><tspan x="90.4" fill="#98c379">: row</tspan></text>
+<text y="284.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">alt</tspan><tspan x="51.4" fill="#abb2bf"> </tspan><tspan x="59.2" fill="#98c379">the password is correct</tspan></text>
+<text y="301.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">  </tspan><tspan x="43.6" fill="#abb2bf">W</tspan><tspan x="51.4" fill="#abb2bf"> </tspan><tspan x="59.2" fill="#c678dd">--&gt;</tspan><tspan x="82.6" fill="#abb2bf"> </tspan><tspan x="90.4" fill="#abb2bf">U</tspan><tspan x="98.2" fill="#abb2bf"> </tspan><tspan x="106.0" fill="#98c379">: 200 OK</tspan></text>
+<text y="318.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">else</tspan><tspan x="59.2" fill="#abb2bf"> </tspan><tspan x="67.0" fill="#98c379">the password is wrong</tspan></text>
+<text y="335.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">  </tspan><tspan x="43.6" fill="#abb2bf">W</tspan><tspan x="51.4" fill="#abb2bf"> </tspan><tspan x="59.2" fill="#c678dd">--&gt;</tspan><tspan x="82.6" fill="#abb2bf"> </tspan><tspan x="90.4" fill="#abb2bf">U</tspan><tspan x="98.2" fill="#abb2bf"> </tspan><tspan x="106.0" fill="#98c379">: 401</tspan></text>
+<text y="352.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">end</tspan></text>
+<text y="369.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">note</tspan><tspan x="59.2" fill="#abb2bf"> </tspan><tspan x="67.0" fill="#c678dd">right</tspan><tspan x="106.0" fill="#abb2bf"> </tspan><tspan x="113.8" fill="#c678dd">of</tspan><tspan x="129.4" fill="#abb2bf"> </tspan><tspan x="137.2" fill="#abb2bf">W</tspan></text>
+<text y="386.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">  </tspan><tspan x="43.6" fill="#98c379">The session lasts one day.</tspan></text>
+<text y="403.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">end note</tspan></text>
+<text y="420.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">@enduml</tspan></text>
+</g>
+<g><rect x="313.4" y="16.0" width="281.4" height="420.0" rx="4" fill="#f7f7f7"/>
+<text x="325.4" y="41.0" fill="#000000" opacity="0.6" xml:space="preserve">plantuml · github</text>
+<text y="63.0" xml:space="preserve"><tspan x="325.4" fill="#57606a">@startuml</tspan></text>
+<text y="80.0" xml:space="preserve"><tspan x="325.4" fill="#57606a">&#39; How a client signs in</tspan></text>
+<text y="97.0" xml:space="preserve"><tspan x="325.4" fill="#cf222e">title</tspan><tspan x="364.4" fill="#000000"> </tspan><tspan x="372.2" fill="#000000">Sign in</tspan></text>
+<text y="114.0" xml:space="preserve"><tspan x="325.4" fill="#cf222e">skinparam</tspan><tspan x="395.6" fill="#000000"> </tspan><tspan x="403.4" fill="#000000">backgroundColor</tspan><tspan x="520.4" fill="#000000"> </tspan><tspan x="528.2" fill="#0550ae">#EEEBDC</tspan></text>
+<text y="131.0" xml:space="preserve"></text>
+<text y="148.0" xml:space="preserve"><tspan x="325.4" fill="#cf222e">actor</tspan><tspan x="364.4" fill="#000000"> </tspan><tspan x="372.2" fill="#953800">User</tspan><tspan x="403.4" fill="#000000"> </tspan><tspan x="411.2" fill="#cf222e">as</tspan><tspan x="426.8" fill="#000000"> </tspan><tspan x="434.6" fill="#953800">U</tspan></text>
+<text y="165.0" xml:space="preserve"><tspan x="325.4" fill="#cf222e">participant</tspan><tspan x="411.2" fill="#000000"> </tspan><tspan x="419.0" fill="#0a3069">&#34;Web app&#34;</tspan><tspan x="489.2" fill="#000000"> </tspan><tspan x="497.0" fill="#cf222e">as</tspan><tspan x="512.6" fill="#000000"> </tspan><tspan x="520.4" fill="#953800">W</tspan></text>
+<text y="182.0" xml:space="preserve"><tspan x="325.4" fill="#cf222e">database</tspan><tspan x="387.8" fill="#000000"> </tspan><tspan x="395.6" fill="#953800">Store</tspan><tspan x="434.6" fill="#000000"> </tspan><tspan x="442.4" fill="#cf222e">as</tspan><tspan x="458.0" fill="#000000"> </tspan><tspan x="465.8" fill="#953800">S</tspan><tspan x="473.6" fill="#000000"> </tspan><tspan x="481.4" fill="#0550ae">&lt;&lt;postgres&gt;&gt;</tspan></text>
+<text y="199.0" xml:space="preserve"></text>
+<text y="216.0" xml:space="preserve"><tspan x="325.4" fill="#953800">U</tspan><tspan x="333.2" fill="#000000"> </tspan><tspan x="341.0" fill="#0550ae">-&gt;</tspan><tspan x="356.6" fill="#000000"> </tspan><tspan x="364.4" fill="#953800">W</tspan><tspan x="372.2" fill="#000000"> </tspan><tspan x="380.0" fill="#0a3069">: POST /login</tspan></text>
+<text y="233.0" xml:space="preserve"><tspan x="325.4" fill="#cf222e">activate</tspan><tspan x="387.8" fill="#000000"> </tspan><tspan x="395.6" fill="#953800">W</tspan></text>
+<text y="250.0" xml:space="preserve"><tspan x="325.4" fill="#953800">W</tspan><tspan x="333.2" fill="#000000"> </tspan><tspan x="341.0" fill="#0550ae">-[#blue]&gt;</tspan><tspan x="411.2" fill="#000000"> </tspan><tspan x="419.0" fill="#953800">S</tspan><tspan x="426.8" fill="#000000"> </tspan><tspan x="434.6" fill="#0a3069">: find the user</tspan></text>
+<text y="267.0" xml:space="preserve"><tspan x="325.4" fill="#953800">S</tspan><tspan x="333.2" fill="#000000"> </tspan><tspan x="341.0" fill="#0550ae">--&gt;</tspan><tspan x="364.4" fill="#000000"> </tspan><tspan x="372.2" fill="#953800">W</tspan><tspan x="380.0" fill="#000000"> </tspan><tspan x="387.8" fill="#0a3069">: row</tspan></text>
+<text y="284.0" xml:space="preserve"><tspan x="325.4" fill="#cf222e">alt</tspan><tspan x="348.8" fill="#000000"> </tspan><tspan x="356.6" fill="#0a3069">the password is correct</tspan></text>
+<text y="301.0" xml:space="preserve"><tspan x="325.4" fill="#000000">  </tspan><tspan x="341.0" fill="#953800">W</tspan><tspan x="348.8" fill="#000000"> </tspan><tspan x="356.6" fill="#0550ae">--&gt;</tspan><tspan x="380.0" fill="#000000"> </tspan><tspan x="387.8" fill="#953800">U</tspan><tspan x="395.6" fill="#000000"> </tspan><tspan x="403.4" fill="#0a3069">: 200 OK</tspan></text>
+<text y="318.0" xml:space="preserve"><tspan x="325.4" fill="#cf222e">else</tspan><tspan x="356.6" fill="#000000"> </tspan><tspan x="364.4" fill="#0a3069">the password is wrong</tspan></text>
+<text y="335.0" xml:space="preserve"><tspan x="325.4" fill="#000000">  </tspan><tspan x="341.0" fill="#953800">W</tspan><tspan x="348.8" fill="#000000"> </tspan><tspan x="356.6" fill="#0550ae">--&gt;</tspan><tspan x="380.0" fill="#000000"> </tspan><tspan x="387.8" fill="#953800">U</tspan><tspan x="395.6" fill="#000000"> </tspan><tspan x="403.4" fill="#0a3069">: 401</tspan></text>
+<text y="352.0" xml:space="preserve"><tspan x="325.4" fill="#cf222e">end</tspan></text>
+<text y="369.0" xml:space="preserve"><tspan x="325.4" fill="#cf222e">note</tspan><tspan x="356.6" fill="#000000"> </tspan><tspan x="364.4" fill="#cf222e">right</tspan><tspan x="403.4" fill="#000000"> </tspan><tspan x="411.2" fill="#cf222e">of</tspan><tspan x="426.8" fill="#000000"> </tspan><tspan x="434.6" fill="#953800">W</tspan></text>
+<text y="386.0" xml:space="preserve"><tspan x="325.4" fill="#000000">  </tspan><tspan x="341.0" fill="#0a3069">The session lasts one day.</tspan></text>
+<text y="403.0" xml:space="preserve"><tspan x="325.4" fill="#cf222e">end note</tspan></text>
+<text y="420.0" xml:space="preserve"><tspan x="325.4" fill="#57606a">@enduml</tspan></text>
+</g>
+</svg>

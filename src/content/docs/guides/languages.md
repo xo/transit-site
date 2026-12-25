@@ -1,6 +1,6 @@
 ---
 title: Languages
-description: The 117 languages of transit, each a Go package, with its grammar, its file extensions and an image of its code sample, highlighted by transit.
+description: The 157 languages of transit, each a Go package, with its grammar, its file extensions and an image of its code sample, highlighted by transit.
 sidebar:
   order: 1
 ---

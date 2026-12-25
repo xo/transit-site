@@ -64,3 +64,8 @@ of transit that no page shows yet. The page `start/command` would show it.
 ## W5. Make the recordings again with transit v0.13.1: Done
 
 The recordings of `public/casts/` show transit v0.13.1 since 2026-12-25.
+
+## W6. Make the recordings again with transit v0.14.0: Done
+
+The recordings of `public/casts/` show transit v0.14.0 since 2026-12-25. The
+list of `transit languages` in `tour` starts with other languages.

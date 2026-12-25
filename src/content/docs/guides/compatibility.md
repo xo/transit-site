@@ -12,7 +12,7 @@ maintainers of transit, and each one is written down in
 
 ## The version of upstream
 
-transit 0.13.1 matches upstream tree-sitter at commit
+transit 0.14.0 matches upstream tree-sitter at commit
 [`e7d9f6d4`](https://github.com/tree-sitter/tree-sitter/commit/e7d9f6d4d227e0fbb7950bfa47f2922e1c639183),
 whose version is 0.28.0. The file `upstream.txt` of the repository names
 the commit, and transit ports the commits of upstream in order.
