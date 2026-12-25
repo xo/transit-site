@@ -60,6 +60,8 @@ an account or a post as the project (D11):
 6. Post the site where Go developers read, such as the Go forum or
    r/golang, if a maintainer wants to.
 
+Steps 2 and 3 are done since 2026-12-25.
+
 ## W4. Record a session with the generator: Done
 
 The recording `generate` shows `transit generate` write a parser in C from a
