@@ -1,0 +1,36 @@
+# The page start/command. The generator: a small grammar.json, the parser in C
+# that transit generate writes from it, and the files of the parser.
+title: Generate a parser with transit
+size: 100x26
+files:
+  grammar.json: |
+    {
+      "name": "settings",
+      "rules": {
+        "file": {"type": "REPEAT", "content": {"type": "SYMBOL", "name": "setting"}},
+        "setting": {"type": "SEQ", "members": [
+          {"type": "FIELD", "name": "key", "content": {"type": "SYMBOL", "name": "name"}},
+          {"type": "STRING", "value": "="},
+          {"type": "FIELD", "name": "value", "content": {"type": "SYMBOL", "name": "number"}}
+        ]},
+        "name": {"type": "PATTERN", "value": "[a-z]+"},
+        "number": {"type": "PATTERN", "value": "[0-9]+"}
+      }
+    }
+steps:
+  - type: transit grammar.json
+  - wait: "$ "
+  - sleep: 2.5s
+  - type: transit generate grammar.json
+  - wait: "$ "
+  - sleep: 1s
+  - type: wc -l src/*.* src/tree_sitter/*
+  - wait: "$ "
+  - sleep: 2s
+  - type: clear
+  - wait: "$ "
+  - type: grep -m 1 -A 21 'ts_parse_table\[' src/parser.c | transit -l c
+  - wait: "$ "
+  - sleep: 2.5s
+downloads:
+  - grammar.json

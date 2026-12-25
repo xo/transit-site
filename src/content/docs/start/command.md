@@ -76,5 +76,11 @@ preview:
 ## The generator
 
 `transit generate` writes a parser from the `grammar.json` of a grammar, as
-`tree-sitter generate` does. `--backend` is `c` or `go`, and `--abi` gives the
-language ABI version, 15 by default.
+`tree-sitter generate` does. `--abi` gives the language ABI version, 15 by
+default.
+
+::cast[A small grammar, and the parser in C that transit writes from it]{name="generate"}
+
+`--backend` is `c` or `go`, and `c` is the default. The backend `go` writes the
+grammar packages of transit. Its code imports an internal package of transit, so
+it builds only in the repository of transit.

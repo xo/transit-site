@@ -16,11 +16,10 @@ Go 1.27.1 or later.
 
 ## Can I use a grammar that transit does not have?
 
-Run `transit generate --backend go` on the `grammar.json` of the grammar. It
-writes the parser as a Go package. If the grammar has an external scanner in
-`scanner.c`, port the scanner to Go: the grammars of transit with a scanner show
-how. To add a grammar to transit itself, open an issue in
-[the repository](https://github.com/xo/transit/issues).
+Not in your own module. `transit generate --backend go` writes the parser of a
+grammar as a Go package, but the package imports an internal package of transit,
+so Go builds it only in the repository of transit. To ask for a grammar, open an
+issue in [the repository](https://github.com/xo/transit/issues).
 
 ## How much does a grammar add to a binary?
 

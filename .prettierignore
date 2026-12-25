@@ -3,6 +3,7 @@ dist/
 node_modules/
 pnpm-lock.yaml
 public/casts/
+public/downloads/
 .agents/
 .claude/
 src/content/docs/

@@ -29,6 +29,11 @@ source, or the package `samples` exported them, `cmd/gen` could drop the
 table. That is a change in `xo/transit`, which a maintainer decides.
 `TestPackages` fails until the table has each language of the command.
 
+On 2026-12-25, an agent wrote `transit languages --json` in `xo/transit`, which
+prints the package and the source (D171 of `xo/transit`). When a release has it
+and `go.mod` pins that release, read it in `cmd/gen`. Then the table holds only
+the group of each language.
+
 ## W2. Set up the hosting of transit.xoxo.sh: Done
 
 GitHub Pages publishes the site from the workflow (D12). The twins have no
@@ -55,11 +60,12 @@ an account or a post as the project (D11):
 6. Post the site where Go developers read, such as the Go forum or
    r/golang, if a maintainer wants to.
 
-## W4. Record a session with the generator
+## W4. Record a session with the generator: Done
 
-`transit generate --backend go` writes a parser in Go from a `grammar.json`.
-A recording of it, on a small grammar of `recordings/`, would show the part
-of transit that no page shows yet. The page `start/command` would show it.
+The recording `generate` shows `transit generate` write a parser in C from a
+small `grammar.json`, and `start/command` shows it. It does not use
+`--backend go`, because the Go code builds only in the repository of transit.
+Question 119 of the plan of `xo/transit` asks whether that changes.
 
 ## W5. Make the recordings again with transit v0.13.1: Done
 
@@ -69,3 +75,7 @@ The recordings of `public/casts/` show transit v0.13.1 since 2026-12-25.
 
 The recordings of `public/casts/` show transit v0.14.0 since 2026-12-25. The
 list of `transit languages` in `tour` starts with other languages.
+
+## W7. Make the recordings again with transit v0.14.1: Done
+
+The recordings of `public/casts/` show transit v0.14.1 since 2026-12-25.

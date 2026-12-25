@@ -22,10 +22,11 @@ through cgo, and each grammar is C code.
 | Cross-compile with `GOOS` and `GOARCH` alone | yes | no, unless you set up a C cross compiler |
 | The runtime | a port of the C runtime in Go | the C runtime |
 | The grammars | Go packages, which the Go backend of the generator writes | C code from the repository of each grammar |
-| The grammars that you can use | the 157 languages of transit, or a grammar that you generate with `transit generate --backend go` | any grammar with C sources |
+| The grammars that you can use | the 157 languages of transit | any grammar with C sources |
 
 A binding with cgo can load any grammar of the tree-sitter ecosystem from its C
-sources. A grammar for transit must be generated as Go code. transit follows
+sources. A program imports the grammars of transit as Go packages, but it
+cannot hold a grammar for transit of its own. transit follows
 upstream tree-sitter commit by commit, and
 [Compatibility](/guides/compatibility/) says which commit.
 

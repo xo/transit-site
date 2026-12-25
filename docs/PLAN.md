@@ -7,7 +7,7 @@ has an HTML form and a Markdown twin (D10).
 ## Status
 
 On 2026-12-11, an agent drafted the site. On 2026-12-25, an agent updated it to
-transit v0.14.0. Every page, tutorial and recording below exists. GitHub Pages
+transit v0.14.1. Every page, tutorial and recording below exists. GitHub Pages
 publishes it from `main` (D12).
 
 ## The pages
