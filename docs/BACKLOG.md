@@ -47,8 +47,8 @@ an account or a post as the project (D11):
    `syntax-highlighting` and `incremental-parsing`.
 3. Link the site from the `README.md` of `xo/transit` and from the comment of
    the root package in `doc.go`, which pkg.go.dev shows.
-4. Link the site from `xoxo.sh`, and from the sites of usql and rline, which
-   use transit.
+4. Link the site from `xoxo.sh`, and from the sites of usql, rline and hail,
+   which use transit.
 5. Submit transit to the lists of Go packages and of tree-sitter tools, such
    as awesome-go and the list of bindings in the tree-sitter documentation.
    Each list is a repository outside `xo`, so only a maintainer posts there.

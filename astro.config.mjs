@@ -1,10 +1,14 @@
 // @ts-check
+import { readFileSync } from "node:fs";
 import { defineConfig } from "astro/config";
 import { satteri } from "@astrojs/markdown-satteri";
 import starlight from "@astrojs/starlight";
 import starlightLinksValidator from "starlight-links-validator";
 import { directives } from "./src/lib/directives.mjs";
 import { highlight } from "./src/lib/highlight.mjs";
+
+// The languages of transit, which cmd/gen writes.
+const { languages } = JSON.parse(readFileSync("src/data/generated/languages.json", "utf8"));
 
 // SITE_URL is the address that the build is published at.
 const site = process.env.SITE_URL ?? "https://transit.xoxo.sh";
@@ -24,8 +28,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: "transit",
-      description:
-        "transit is tree-sitter in pure Go, with no cgo: incremental parsing, queries, injections and syntax highlighting, with 35 languages as Go packages.",
+      description: `transit is tree-sitter in pure Go, with no cgo: incremental parsing, queries, injections and syntax highlighting, with ${languages.length} languages as Go packages.`,
       favicon: "/favicon.svg",
       social: [{ icon: "github", label: "GitHub", href: "https://github.com/xo/transit" }],
       customCss: ["./src/styles/site.css"],
@@ -50,8 +53,11 @@ export default defineConfig({
       // has a grammar for, with src/lib/highlight.mjs (D9). Expressive Code
       // colors the others with the same theme of Shiki, so that every code
       // block looks the same.
-      expressiveCode: { themes: ["one-dark-pro"] },
-      components: { Head: "./src/components/Head.astro" },
+      expressiveCode: { themes: ["one-dark-pro"], styleOverrides: { borderRadius: "0.5rem" } },
+      components: {
+        Head: "./src/components/Head.astro",
+        Hero: "./src/components/Hero.astro",
+      },
       // A link to a page that does not exist stops the build. A link to a file
       // of public/ passes. The twins and llms.txt are endpoints of
       // src/pages/, so they are named here.

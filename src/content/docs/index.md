@@ -3,7 +3,7 @@ title: tree-sitter in pure Go, with no cgo
 description: transit is a pure Go port of tree-sitter. It parses code incrementally, runs queries, finds injections and highlights 157 languages. A program that imports it needs only the Go toolchain.
 hero:
   title: transit
-  tagline: tree-sitter in pure Go. Parse, query and highlight code with no cgo and no C compiler.
+  tagline: tree-sitter in pure Go
   actions:
     - text: Get started
       link: /start/install/
@@ -29,27 +29,34 @@ toolchain and nothing else.
 
 ## What transit gives you
 
-- **The runtime of tree-sitter in Go.** The parser, the tree, the node, the tree
-  cursor and the query engine with its predicates are a port of the C runtime of
-  upstream, file by file. The module imports only the Go standard library.
-- **157 languages as Go packages.** Go, Rust, Python, JavaScript, TypeScript, C,
-  C++, Java, Ruby, PHP, shell, HTML, JSON and more, and many dialects of SQL:
-  PostgreSQL and PL/pgSQL, MySQL, SQLite, Oracle, SQL Server, DuckDB, ClickHouse
-  and Trino. A program builds only the grammars that it imports. See
+- **The runtime of tree-sitter in Go**\
+  The parser, the tree, the tree cursor and the query engine are a port of the C
+  runtime of upstream, file by file. The module imports only the Go standard
+  library.
+- **157 languages as Go packages**\
+  Go, Rust, Python, TypeScript, C, HTML, JSON, many dialects of SQL and more. A
+  program builds only the grammars that it imports. See
   [Languages](/guides/languages/).
-- **Injections.** The code in a string, such as the body of a PostgreSQL
-  function in PL/pgSQL or Python, is parsed as a layer with the grammar of its
-  language. See [Injections](/tutorials/injections/).
-- **Highlighting.** Each grammar holds its highlight query, and the package
-  `styles` holds 168 color styles. See [Highlight code](/tutorials/highlight/)
-  and [Styles](/guides/styles/).
-- **Completion.** `Parser.StatesAt` gives the parse states at a cursor, so a
-  program can list what may come next. See [Complete at a
-  cursor](/tutorials/complete/).
-- **The generator.** `transit generate` writes a parser from the `grammar.json`
-  of a grammar, in C or in Go.
-- **The command `transit`.** It highlights a file in a terminal, as HTML or as
-  SVG. See [The command transit](/start/command/).
+- **Incremental parsing**\
+  After an edit, the parser reuses the parts of the old tree that did not change.
+  See [Edit and parse again](/tutorials/edit/).
+- **Injections**\
+  The code in a string, such as the body of a PostgreSQL function in Python, is
+  parsed with the grammar of its language. See
+  [Injections](/tutorials/injections/).
+- **Highlighting**\
+  Each grammar holds its highlight query, and the package `styles` holds 168 color
+  styles. See [Highlight code](/tutorials/highlight/) and
+  [Styles](/guides/styles/).
+- **Completion**\
+  `Parser.StatesAt` gives the parse states at a cursor, so a program can list what
+  can come next. See [Complete at a cursor](/tutorials/complete/).
+- **The generator**\
+  `transit generate` writes a parser from the `grammar.json` of a grammar, in C or
+  in Go.
+- **The command `transit`**\
+  It highlights a file in a terminal, as HTML or as SVG. See
+  [The command transit](/start/command/).
 
 ## A first program
 
@@ -72,9 +79,14 @@ output. The API reference is on
 
 ## Who uses transit
 
-[usql](https://github.com/xo/usql) uses transit to highlight SQL as you type, and
-[rline](https://github.com/xo/rline), a Go line editor, uses it for syntax
-highlighting. The site that you read colors its code blocks with transit too.
+- **[usql](https://github.com/xo/usql)**\
+  A command-line client for SQL databases. It highlights SQL as you type.
+- **[hail](https://github.com/xo/hail)**\
+  A bash shell in pure Go. It colors the command line as you type.
+- **[rline](https://github.com/xo/rline)**\
+  A Go line editor. It uses transit for syntax highlighting.
+
+This site also colors its code blocks with transit.
 
 ## For agents
 

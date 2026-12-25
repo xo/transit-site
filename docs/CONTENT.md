@@ -15,7 +15,11 @@ of a page is its group in the sidebar, and its file name is its address:
 | `project/`                  | Project              |
 
 The home page uses the template `doc` of Starlight, with the sidebar, as every
-other page does. Its hero holds the title, the tagline and the buttons.
+other page does. Its front matter holds the title, the tagline and
+the buttons of the hero, and `src/components/Hero.astro` adds the number of
+languages and the code beside them (D14). `src/styles/site.css` draws the lists
+under "What transit gives you" and "Who uses transit" as cards. It finds them by
+the address of the heading, so change both together.
 
 To add a group, add three things in one change: the folder, a group in the
 `sidebar` of `astro.config.mjs`, and a row in `groups` of `src/lib/twins.ts`.

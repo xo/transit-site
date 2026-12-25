@@ -10,6 +10,8 @@ group that makes [usql](https://github.com/xo/usql), makes it for usql and for
 [rline](https://github.com/xo/rline), a Go line editor. usql completes SQL from
 the context at the cursor, and rline highlights the syntax as the user types.
 Both are Go programs that build with no C compiler, so they need a parser in Go.
+[hail](https://github.com/xo/hail), a bash shell in pure Go, also uses transit to
+color the command line.
 
 transit gives parsing information only. It does not decide what a node means,
 such as whether an identifier names a table or a column. The program that uses

@@ -21,6 +21,9 @@ import { markdownToMdast } from "satteri";
 const root = pathToFileURL(process.cwd() + "/");
 const outFile = "src/data/generated/highlight.json";
 
+/** The code at the top of the home page, which src/components/Hero.astro shows. */
+export const heroCode = "public/downloads/tour/area.go";
+
 /** normalize returns a text without its last newlines, as a code block holds it. */
 export function normalize(text) {
   return text.replace(/\n+$/, "");
@@ -62,8 +65,8 @@ function codeNodes(node, out) {
 }
 
 /**
- * collect returns every code block of the pages that has a language, and
- * the code of each tutorial, once. It parses the Markdown with the parser of the
+ * collect returns every code block of the pages that has a language, the
+ * code of each tutorial and the code of the hero, once. It parses the Markdown with the parser of the
  * build, so a block has the text that the plugins see.
  */
 export function collect() {
@@ -79,8 +82,8 @@ export function collect() {
       frontmatter: true,
     });
   }
-  // The code of the tutorials, which ::program shows.
-  for (const f of files("tutorials/", "main.go")) {
+  // The code of the tutorials, which ::program shows, and of the hero.
+  for (const f of [...files("tutorials/", "main.go"), heroCode]) {
     const text = readFileSync(fileURLToPath(new URL(f, root)), "utf8");
     blocks.set(key("go", text), { language: "go", text: normalize(text) });
   }

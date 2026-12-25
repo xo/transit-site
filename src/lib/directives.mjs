@@ -154,13 +154,13 @@ export function languagesMarkdown(where) {
       "Each language is a Go package, and a program imports only the packages that it parses.",
   ];
   for (const group of groups(data.languages)) {
-    out.push("", `### ${group.name}`, "");
+    out.push("", `## ${group.name}`, "");
     out.push("| Language | Go package | Grammar | Aliases and extensions |");
     out.push("| --- | --- | --- | --- |");
     for (const l of group.languages) {
       const names = list([...l.aliases, ...l.extensions]);
       out.push(
-        `| [${l.name}](/guides/languages/#${l.name}) | \`${l.package}\` | ${sourceLink(l.source)} | ${names} |`
+        `| [${l.name}](/guides/languages/#${l.name}) | \`${l.package}\` | ${sourceLink(l.source).replace("written by ", "")} | ${names} |`
       );
     }
   }

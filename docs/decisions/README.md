@@ -32,3 +32,4 @@ A reference to one of theirs names the repository, as in "transit's D149".
 | [D11](D011-the-site-is-made-to-be-found.md)                                | The site is made to be found                                 | Proposed                          |
 | [D12](D012-the-site-is-at-https-transit-xoxo-sh.md)                        | The site is at https://transit.xoxo.sh                       | Decided                           |
 | [D13](D013-the-site-has-no-web-editor.md)                                  | The site has no web editor                                   | Decided, amends D2, D3, D4 and D6 |
+| [D14](D014-the-home-page-starts-with-the-share-image.md)                   | The home page starts with the layout of the share image      | Decided                           |

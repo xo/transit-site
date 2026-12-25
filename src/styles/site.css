@@ -6,6 +6,7 @@
 :root {
   --sl-content-width: 50rem;
   --transit-toc-width: 14rem;
+  --transit-radius: 0.5rem;
   --sl-color-accent-low: #0e3236;
   --sl-color-accent: #56b6c2;
   --sl-color-accent-high: #c4eef3;
@@ -36,6 +37,96 @@
   border-color: var(--transit-action-hover);
   background: var(--transit-action-hover);
   color: var(--transit-action-text);
+}
+
+/* The top of the home page, which src/components/Hero.astro writes (D14). The
+   text and the code are side by side when the column of the content has room
+   for both. The width of the column decides, not the width of the window,
+   because the sidebars take a part of the window. */
+.transit-hero {
+  container-type: inline-size;
+  padding-block: 1.5rem 2.5rem;
+}
+
+.transit-hero__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+}
+
+@container (min-width: 44rem) {
+  .transit-hero__columns {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+.transit-hero h1 {
+  color: var(--sl-color-white);
+  font-size: clamp(3rem, 14cqi, 4.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.transit-hero__tagline {
+  margin-top: 0.5rem;
+  color: var(--sl-color-accent);
+  font-size: var(--sl-text-2xl);
+  line-height: var(--sl-line-height-headings);
+}
+
+.transit-hero__text {
+  margin-top: 1.25rem;
+  color: var(--sl-color-gray-2);
+  font-size: var(--sl-text-lg);
+}
+
+.transit-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-top: 1.75rem;
+}
+
+.transit-hero .transit-code {
+  min-width: 0;
+}
+
+.transit-hero .transit-code__pre {
+  font-size: 0.8125rem;
+}
+
+/* The lists of the home page under "What transit gives you" and "Who uses
+   transit", as cards. The page is Markdown (D4), so the list is found by the
+   address of its heading. */
+.sl-heading-wrapper:has(> :is(#what-transit-gives-you, #who-uses-transit)) + ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.sl-heading-wrapper:has(> #who-uses-transit) + ul {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+.sl-heading-wrapper:has(> :is(#what-transit-gives-you, #who-uses-transit)) + ul > li {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: var(--transit-radius);
+  background: var(--sl-color-gray-6);
+  font-size: var(--sl-text-sm);
+}
+
+.sl-heading-wrapper:has(> :is(#what-transit-gives-you, #who-uses-transit)) + ul > li > strong {
+  color: var(--sl-color-white);
+  font-size: var(--sl-text-base);
+}
+
+.sl-markdown-content code:not(:where(.not-content *)) {
+  border-radius: 0.25rem;
 }
 
 /* A recording, and its caption. src/scripts/cast.ts draws the terminal in
@@ -367,6 +458,7 @@
   --transit-code-border: #3c424e;
   position: relative;
   display: block;
+  border-radius: var(--transit-radius);
   box-shadow: 0.1rem 0.1rem 0.2rem #0000005b;
   font-family: var(--__sl-font);
   font-size: 0.9rem;
@@ -378,12 +470,13 @@
   padding: 0.75rem 1rem;
   overflow-x: auto;
   border: 1px solid var(--transit-code-border);
-  border-radius: 0;
+  border-radius: var(--transit-radius);
   background: var(--transit-code-bg);
   color: var(--transit-code-fg);
   font-family: var(--__sl-font-mono);
   font-size: var(--sl-text-code);
   line-height: var(--sl-line-height);
+  tab-size: 4;
 }
 
 /* The bar at the top of a block of a shell, with the three dots of a
@@ -394,6 +487,7 @@
   height: calc(1px + 0.25rem + 1.65 * 0.9rem + 0.25rem + 1px);
   border: 1px solid var(--transit-code-border);
   border-bottom: none;
+  border-radius: var(--transit-radius) var(--transit-radius) 0 0;
   background: var(--transit-code-bg);
 }
 
@@ -423,6 +517,8 @@
 
 .transit-code--framed .transit-code__pre {
   border-top: none;
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
 }
 
 .transit-code__pre:focus-visible {
@@ -584,7 +680,8 @@
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 0.25rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: var(--transit-radius);
 }
 
 .transit-gallery figcaption {
@@ -614,7 +711,26 @@
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 0.25rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: var(--transit-radius);
+}
+
+.transit-styles a:hover img {
+  border-color: var(--sl-color-accent);
+}
+
+.transit-styles code {
+  overflow-wrap: anywhere;
+  font-size: var(--sl-text-sm);
+}
+
+/* Two styles side by side on a phone, where one in a row makes a page of
+   168 screens. A tap opens the image. */
+@media (max-width: 36rem) {
+  .transit-styles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
 }
 
 .transit-styles li:target code {

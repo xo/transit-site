@@ -11,6 +11,7 @@ import sharp from "sharp";
 
 const width = 1200;
 const height = 630;
+const { languages } = JSON.parse(await readFile("src/data/generated/languages.json", "utf8"));
 
 // The first tile of the image of the gallery is the sample in onedark. Its
 // width is about half of the image.
@@ -34,7 +35,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${
 <text x="62" y="260" fill="#56b6c2" style="font-family:DejaVu Sans, sans-serif;font-size:36px">tree-sitter in pure Go</text>
 <text x="62" y="330" fill="#abb2bf" style="font-family:DejaVu Sans, sans-serif;font-size:26px">No cgo. Incremental parsing,</text>
 <text x="62" y="368" fill="#abb2bf" style="font-family:DejaVu Sans, sans-serif;font-size:26px">queries, injections and</text>
-<text x="62" y="406" fill="#abb2bf" style="font-family:DejaVu Sans, sans-serif;font-size:26px">highlighting of 157 languages.</text>
+<text x="62" y="406" fill="#abb2bf" style="font-family:DejaVu Sans, sans-serif;font-size:26px">highlighting of ${languages.length} languages.</text>
 <text x="62" y="560" fill="#7f848e" style="font-family:DejaVu Sans Mono, monospace;font-size:24px">transit.xoxo.sh</text>
 ${tile}
 </svg>`;
