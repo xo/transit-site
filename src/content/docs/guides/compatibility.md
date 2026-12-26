@@ -12,7 +12,7 @@ maintainers of transit, and each one is written down in
 
 ## The version of upstream
 
-transit 0.15.0 matches upstream tree-sitter at commit
+transit 0.15.1 matches upstream tree-sitter at commit
 [`e7d9f6d4`](https://github.com/tree-sitter/tree-sitter/commit/e7d9f6d4d227e0fbb7950bfa47f2922e1c639183),
 whose version is 0.28.0. The file `upstream.txt` of the repository names
 the commit, and transit ports the commits of upstream in order.
@@ -36,6 +36,8 @@ the commit, and transit ports the commits of upstream in order.
    `Node.Equal` compares them as `ts_node_eq` does.
 3. The Go backend stops with an error for a large character set of surrogates
    only, where the C code of upstream reads past its array.
+4. A query stays correct when a pattern that starts with `_` is disabled. In
+   upstream, the query can then lose matches or read outside its table.
 
 transit does not evaluate the predicates of Neovim, and upstream does not
 either.

@@ -22,7 +22,7 @@ through cgo, and each grammar is C code.
 | Cross-compile with `GOOS` and `GOARCH` alone | yes | no, unless you set up a C cross compiler |
 | The runtime | a port of the C runtime in Go | the C runtime |
 | The grammars | Go packages, which the Go backend of the generator writes | C code from the repository of each grammar |
-| The grammars that you can use | the 197 languages of transit | any grammar with C sources |
+| The grammars that you can use | the 198 languages of transit | any grammar with C sources |
 
 A binding with cgo can load any grammar of the tree-sitter ecosystem from its C
 sources. A program imports the grammars of transit as Go packages, but it
@@ -42,7 +42,7 @@ its highlight queries match nodes of the tree.
 | Code inside code | injections, as layers with their own grammar | the lexers of some languages call other lexers |
 | After an edit | parses again and reuses the old tree | lexes again |
 | Beyond colors | queries, fields, parse errors, completion with `StatesAt` | tokens only |
-| Languages | 197 | many more |
+| Languages | 198 | many more |
 | Styles | 168, which include the styles of chroma | the styles of chroma |
 
 If you need only colors for many languages, chroma has more of them. If you

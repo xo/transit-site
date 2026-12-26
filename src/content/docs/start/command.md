@@ -1,12 +1,12 @@
 ---
 title: The command transit
-description: The command transit highlights code in a terminal, as an HTML page or as an SVG image, in 197 languages and 168 styles. It is pure Go.
+description: The command transit highlights code in a terminal, as an HTML page or as an SVG image, in 198 languages and 168 styles. It is pure Go.
 sidebar:
   order: 3
 ---
 
 The command `transit` highlights a text in a terminal, as an HTML page or as an
-SVG image. It has 197 languages and each style of the package `styles`. If a
+SVG image. It has 198 languages and each style of the package `styles`. If a
 language has a small grammar and a larger one, the command uses the small one, as
 [Languages](/guides/languages/) says. It is pure Go. [Install
 transit](/start/install/#the-command) says how to get it.
@@ -32,6 +32,13 @@ then from a `#!` line. A text of a language that the command does not have
 comes out as plain text. `transit languages` lists the languages, with their
 aliases and their file extensions. `transit languages --json` writes the list as
 JSON, with the Go package and the source repository of each language.
+
+A template of a Helm chart has a name such as `deployment.yaml`, which gives
+YAML. Name the language for it:
+
+```sh
+transit --lang helm templates/deployment.yaml
+```
 
 ## Colors
 

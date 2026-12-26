@@ -272,6 +272,7 @@ var groups = map[string]string{
 	"haxe":         programming,
 	"hcl":          data,
 	"heex":         markup,
+	"helm":         markup,
 	"hlsl":         programming,
 	"html":         markup,
 	"http":         data,

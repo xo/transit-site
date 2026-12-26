@@ -86,3 +86,7 @@ The recordings of `public/casts/` show transit v0.14.1 since 2026-12-25.
 
 The recordings of `public/casts/` show transit v0.15.0 since 2026-12-26. The
 list of `transit languages` in `tour` starts with other languages.
+
+## W9. Make the recordings again with transit v0.15.1: Done
+
+The recordings of `public/casts/` show transit v0.15.1 since 2026-12-27.
