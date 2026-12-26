@@ -20,7 +20,7 @@ with no status is open.
 These numbers are separate from the `W` numbers of other `xo` repositories. A
 reference to one of theirs names the repository.
 
-## W1. Export the table of the grammar packages
+## W1. Export the table of the grammar packages: Done
 
 `cmd/gen` holds a table, `packages`, with the Go package, the source
 repository and the group of each language, because the command `transit`
@@ -29,10 +29,10 @@ source, or the package `samples` exported them, `cmd/gen` could drop the
 table. That is a change in `xo/transit`, which a maintainer decides.
 `TestPackages` fails until the table has each language of the command.
 
-On 2026-12-25, an agent wrote `transit languages --json` in `xo/transit`, which
-prints the package and the source (D171 of `xo/transit`). When a release has it
-and `go.mod` pins that release, read it in `cmd/gen`. Then the table holds only
-the group of each language.
+`transit languages --json` prints the package and the source since transit
+v0.15.0 (D171 of `xo/transit`). `cmd/gen` reads it since 2026-12-26, and its
+table `groups` holds only the group of each language. `TestGroups` fails until
+the table has each language of the command.
 
 ## W2. Set up the hosting of transit.xoxo.sh: Done
 
@@ -81,3 +81,8 @@ list of `transit languages` in `tour` starts with other languages.
 ## W7. Make the recordings again with transit v0.14.1: Done
 
 The recordings of `public/casts/` show transit v0.14.1 since 2026-12-25.
+
+## W8. Make the recordings again with transit v0.15.0: Done
+
+The recordings of `public/casts/` show transit v0.15.0 since 2026-12-26. The
+list of `transit languages` in `tour` starts with other languages.

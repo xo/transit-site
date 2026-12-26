@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="798" height="486" viewBox="0 0 798 486">
+<rect width="100%" height="100%" fill="#808080"/>
+<style>text{font-family:"DejaVu Sans Mono",Menlo,Consolas,monospace;font-size:13px;white-space:pre}</style>
+<g><rect x="16.0" y="16.0" width="375.0" height="454.0" rx="4" fill="#282c34"/>
+<text x="28.0" y="41.0" fill="#abb2bf" opacity="0.6" xml:space="preserve">po · onedark</text>
+<text y="63.0" xml:space="preserve"><tspan x="28.0" fill="#5c6370" font-style="italic"># French translations for the package files.</tspan></text>
+<text y="80.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">msgid</tspan><tspan x="67.0" fill="#abb2bf"> </tspan><tspan x="74.8" fill="#98c379">&#34;&#34;</tspan></text>
+<text y="97.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">msgstr</tspan><tspan x="74.8" fill="#abb2bf"> </tspan><tspan x="82.6" fill="#98c379">&#34;&#34;</tspan></text>
+<text y="114.0" xml:space="preserve"><tspan x="28.0" fill="#98c379">&#34;</tspan><tspan x="35.8" fill="#abb2bf">Project-Id-Version: </tspan><tspan x="191.8" fill="#98c379">files 1.4</tspan><tspan x="262.0" fill="#d19a66">\n</tspan><tspan x="277.6" fill="#98c379">&#34;</tspan></text>
+<text y="131.0" xml:space="preserve"><tspan x="28.0" fill="#98c379">&#34;</tspan><tspan x="35.8" fill="#abb2bf">Language: </tspan><tspan x="113.8" fill="#98c379">fr</tspan><tspan x="129.4" fill="#d19a66">\n</tspan><tspan x="145.0" fill="#98c379">&#34;</tspan></text>
+<text y="148.0" xml:space="preserve"><tspan x="28.0" fill="#98c379">&#34;</tspan><tspan x="35.8" fill="#abb2bf">Content-Type: </tspan><tspan x="145.0" fill="#98c379">text/plain; charset=UTF-8</tspan><tspan x="340.0" fill="#d19a66">\n</tspan><tspan x="355.6" fill="#98c379">&#34;</tspan></text>
+<text y="165.0" xml:space="preserve"><tspan x="28.0" fill="#98c379">&#34;</tspan><tspan x="35.8" fill="#abb2bf">Plural-Forms: </tspan><tspan x="145.0" fill="#98c379">nplurals=2; plural=(n &gt; 1);</tspan><tspan x="355.6" fill="#d19a66">\n</tspan><tspan x="371.2" fill="#98c379">&#34;</tspan></text>
+<text y="182.0" xml:space="preserve"></text>
+<text y="199.0" xml:space="preserve"><tspan x="28.0" fill="#5c6370">#. The title of the main window.</tspan></text>
+<text y="216.0" xml:space="preserve"><tspan x="28.0" fill="#5c6370" font-style="italic">#: </tspan><tspan x="51.4" fill="#d19a66">src/window.c:42</tspan></text>
+<text y="233.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">msgctxt</tspan><tspan x="82.6" fill="#abb2bf"> </tspan><tspan x="90.4" fill="#98c379">&#34;title&#34;</tspan></text>
+<text y="250.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">msgid</tspan><tspan x="67.0" fill="#abb2bf"> </tspan><tspan x="74.8" fill="#98c379">&#34;Open a file&#34;</tspan></text>
+<text y="267.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">msgstr</tspan><tspan x="74.8" fill="#abb2bf"> </tspan><tspan x="82.6" fill="#98c379">&#34;Ouvrir un fichier&#34;</tspan></text>
+<text y="284.0" xml:space="preserve"></text>
+<text y="301.0" xml:space="preserve"><tspan x="28.0" fill="#5c6370" font-style="italic">#: </tspan><tspan x="51.4" fill="#d19a66">src/copy.c:108</tspan><tspan x="160.6" fill="#5c6370" font-style="italic"> </tspan><tspan x="168.4" fill="#d19a66">src/move.c:77</tspan></text>
+<text y="318.0" xml:space="preserve"><tspan x="28.0" fill="#5c6370" font-style="italic">#, </tspan><tspan x="51.4" fill="#e5c07b">fuzzy</tspan><tspan x="90.4" fill="#abb2bf">,</tspan><tspan x="98.2" fill="#5c6370" font-style="italic"> </tspan><tspan x="106.0" fill="#d19a66">c-format</tspan></text>
+<text y="335.0" xml:space="preserve"><tspan x="28.0" fill="#5c6370" font-style="italic">#| msgid &#34;%d file was copied&#34;</tspan></text>
+<text y="352.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">msgid</tspan><tspan x="67.0" fill="#abb2bf"> </tspan><tspan x="74.8" fill="#98c379">&#34;</tspan><tspan x="82.6" fill="#61afef">%d</tspan><tspan x="98.2" fill="#98c379"> file copied to </tspan><tspan x="223.0" fill="#61afef">%s</tspan><tspan x="238.6" fill="#d19a66">\n</tspan><tspan x="254.2" fill="#98c379">&#34;</tspan></text>
+<text y="369.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">msgid_plural</tspan><tspan x="121.6" fill="#abb2bf"> </tspan><tspan x="129.4" fill="#98c379">&#34;</tspan><tspan x="137.2" fill="#61afef">%d</tspan><tspan x="152.8" fill="#98c379"> files copied to </tspan><tspan x="285.4" fill="#61afef">%s</tspan><tspan x="301.0" fill="#d19a66">\n</tspan><tspan x="316.6" fill="#98c379">&#34;</tspan></text>
+<text y="386.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">msgstr</tspan><tspan x="74.8" fill="#abb2bf">[</tspan><tspan x="82.6" fill="#d19a66">0</tspan><tspan x="90.4" fill="#abb2bf">]</tspan><tspan x="98.2" fill="#abb2bf"> </tspan><tspan x="106.0" fill="#98c379">&#34;</tspan><tspan x="113.8" fill="#61afef">%d</tspan><tspan x="129.4" fill="#98c379"> fichier copié vers </tspan><tspan x="285.4" fill="#61afef">%s</tspan><tspan x="301.0" fill="#d19a66">\n</tspan><tspan x="316.6" fill="#98c379">&#34;</tspan></text>
+<text y="403.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">msgstr</tspan><tspan x="74.8" fill="#abb2bf">[</tspan><tspan x="82.6" fill="#d19a66">1</tspan><tspan x="90.4" fill="#abb2bf">]</tspan><tspan x="98.2" fill="#abb2bf"> </tspan><tspan x="106.0" fill="#98c379">&#34;</tspan><tspan x="113.8" fill="#61afef">%d</tspan><tspan x="129.4" fill="#98c379"> fichiers copiés vers </tspan><tspan x="301.0" fill="#61afef">%s</tspan><tspan x="316.6" fill="#d19a66">\n</tspan><tspan x="332.2" fill="#98c379">&#34;</tspan></text>
+<text y="420.0" xml:space="preserve"></text>
+<text y="437.0" xml:space="preserve"><tspan x="28.0" fill="#5c6370" font-style="italic">#~ msgid &#34;Close&#34;</tspan></text>
+<text y="454.0" xml:space="preserve"><tspan x="28.0" fill="#5c6370" font-style="italic">#~ msgstr &#34;Fermer&#34;</tspan></text>
+</g>
+<g><rect x="407.0" y="16.0" width="375.0" height="454.0" rx="4" fill="#f7f7f7"/>
+<text x="419.0" y="41.0" fill="#000000" opacity="0.6" xml:space="preserve">po · github</text>
+<text y="63.0" xml:space="preserve"><tspan x="419.0" fill="#57606a"># French translations for the package files.</tspan></text>
+<text y="80.0" xml:space="preserve"><tspan x="419.0" fill="#cf222e">msgid</tspan><tspan x="458.0" fill="#000000"> </tspan><tspan x="465.8" fill="#0a3069">&#34;&#34;</tspan></text>
+<text y="97.0" xml:space="preserve"><tspan x="419.0" fill="#cf222e">msgstr</tspan><tspan x="465.8" fill="#000000"> </tspan><tspan x="473.6" fill="#0a3069">&#34;&#34;</tspan></text>
+<text y="114.0" xml:space="preserve"><tspan x="419.0" fill="#0a3069">&#34;</tspan><tspan x="426.8" fill="#000000">Project-Id-Version: </tspan><tspan x="582.8" fill="#0a3069">files 1.4</tspan><tspan x="653.0" fill="#0a3069">\n</tspan><tspan x="668.6" fill="#0a3069">&#34;</tspan></text>
+<text y="131.0" xml:space="preserve"><tspan x="419.0" fill="#0a3069">&#34;</tspan><tspan x="426.8" fill="#000000">Language: </tspan><tspan x="504.8" fill="#0a3069">fr</tspan><tspan x="520.4" fill="#0a3069">\n</tspan><tspan x="536.0" fill="#0a3069">&#34;</tspan></text>
+<text y="148.0" xml:space="preserve"><tspan x="419.0" fill="#0a3069">&#34;</tspan><tspan x="426.8" fill="#000000">Content-Type: </tspan><tspan x="536.0" fill="#0a3069">text/plain; charset=UTF-8</tspan><tspan x="731.0" fill="#0a3069">\n</tspan><tspan x="746.6" fill="#0a3069">&#34;</tspan></text>
+<text y="165.0" xml:space="preserve"><tspan x="419.0" fill="#0a3069">&#34;</tspan><tspan x="426.8" fill="#000000">Plural-Forms: </tspan><tspan x="536.0" fill="#0a3069">nplurals=2; plural=(n &gt; 1);</tspan><tspan x="746.6" fill="#0a3069">\n</tspan><tspan x="762.2" fill="#0a3069">&#34;</tspan></text>
+<text y="182.0" xml:space="preserve"></text>
+<text y="199.0" xml:space="preserve"><tspan x="419.0" fill="#57606a">#. The title of the main window.</tspan></text>
+<text y="216.0" xml:space="preserve"><tspan x="419.0" fill="#57606a">#: </tspan><tspan x="442.4" fill="#0a3069">src/window.c:42</tspan></text>
+<text y="233.0" xml:space="preserve"><tspan x="419.0" fill="#cf222e">msgctxt</tspan><tspan x="473.6" fill="#000000"> </tspan><tspan x="481.4" fill="#0a3069">&#34;title&#34;</tspan></text>
+<text y="250.0" xml:space="preserve"><tspan x="419.0" fill="#cf222e">msgid</tspan><tspan x="458.0" fill="#000000"> </tspan><tspan x="465.8" fill="#0a3069">&#34;Open a file&#34;</tspan></text>
+<text y="267.0" xml:space="preserve"><tspan x="419.0" fill="#cf222e">msgstr</tspan><tspan x="465.8" fill="#000000"> </tspan><tspan x="473.6" fill="#0a3069">&#34;Ouvrir un fichier&#34;</tspan></text>
+<text y="284.0" xml:space="preserve"></text>
+<text y="301.0" xml:space="preserve"><tspan x="419.0" fill="#57606a">#: </tspan><tspan x="442.4" fill="#0a3069">src/copy.c:108</tspan><tspan x="551.6" fill="#57606a"> </tspan><tspan x="559.4" fill="#0a3069">src/move.c:77</tspan></text>
+<text y="318.0" xml:space="preserve"><tspan x="419.0" fill="#57606a">#, </tspan><tspan x="442.4" fill="#57606a">fuzzy</tspan><tspan x="481.4" fill="#1f2328">,</tspan><tspan x="489.2" fill="#57606a"> </tspan><tspan x="497.0" fill="#0550ae">c-format</tspan></text>
+<text y="335.0" xml:space="preserve"><tspan x="419.0" fill="#57606a">#| msgid &#34;%d file was copied&#34;</tspan></text>
+<text y="352.0" xml:space="preserve"><tspan x="419.0" fill="#cf222e">msgid</tspan><tspan x="458.0" fill="#000000"> </tspan><tspan x="465.8" fill="#0a3069">&#34;</tspan><tspan x="473.6" fill="#0a3069">%d</tspan><tspan x="489.2" fill="#0a3069"> file copied to </tspan><tspan x="614.0" fill="#0a3069">%s</tspan><tspan x="629.6" fill="#0a3069">\n</tspan><tspan x="645.2" fill="#0a3069">&#34;</tspan></text>
+<text y="369.0" xml:space="preserve"><tspan x="419.0" fill="#cf222e">msgid_plural</tspan><tspan x="512.6" fill="#000000"> </tspan><tspan x="520.4" fill="#0a3069">&#34;</tspan><tspan x="528.2" fill="#0a3069">%d</tspan><tspan x="543.8" fill="#0a3069"> files copied to </tspan><tspan x="676.4" fill="#0a3069">%s</tspan><tspan x="692.0" fill="#0a3069">\n</tspan><tspan x="707.6" fill="#0a3069">&#34;</tspan></text>
+<text y="386.0" xml:space="preserve"><tspan x="419.0" fill="#cf222e">msgstr</tspan><tspan x="465.8" fill="#1f2328">[</tspan><tspan x="473.6" fill="#0550ae">0</tspan><tspan x="481.4" fill="#1f2328">]</tspan><tspan x="489.2" fill="#000000"> </tspan><tspan x="497.0" fill="#0a3069">&#34;</tspan><tspan x="504.8" fill="#0a3069">%d</tspan><tspan x="520.4" fill="#0a3069"> fichier copié vers </tspan><tspan x="676.4" fill="#0a3069">%s</tspan><tspan x="692.0" fill="#0a3069">\n</tspan><tspan x="707.6" fill="#0a3069">&#34;</tspan></text>
+<text y="403.0" xml:space="preserve"><tspan x="419.0" fill="#cf222e">msgstr</tspan><tspan x="465.8" fill="#1f2328">[</tspan><tspan x="473.6" fill="#0550ae">1</tspan><tspan x="481.4" fill="#1f2328">]</tspan><tspan x="489.2" fill="#000000"> </tspan><tspan x="497.0" fill="#0a3069">&#34;</tspan><tspan x="504.8" fill="#0a3069">%d</tspan><tspan x="520.4" fill="#0a3069"> fichiers copiés vers </tspan><tspan x="692.0" fill="#0a3069">%s</tspan><tspan x="707.6" fill="#0a3069">\n</tspan><tspan x="723.2" fill="#0a3069">&#34;</tspan></text>
+<text y="420.0" xml:space="preserve"></text>
+<text y="437.0" xml:space="preserve"><tspan x="419.0" fill="#57606a">#~ msgid &#34;Close&#34;</tspan></text>
+<text y="454.0" xml:space="preserve"><tspan x="419.0" fill="#57606a">#~ msgstr &#34;Fermer&#34;</tspan></text>
+</g>
+</svg>

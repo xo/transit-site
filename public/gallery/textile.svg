@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1516" height="503" viewBox="0 0 1516 503">
+<rect width="100%" height="100%" fill="#808080"/>
+<style>text{font-family:"DejaVu Sans Mono",Menlo,Consolas,monospace;font-size:13px;white-space:pre}</style>
+<g><rect x="16.0" y="16.0" width="733.8" height="471.0" rx="4" fill="#282c34"/>
+<text x="28.0" y="41.0" fill="#abb2bf" opacity="0.6" xml:space="preserve">textile · onedark</text>
+<text y="63.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">h1. </tspan><tspan x="59.2" fill="#98c379">Release notes</tspan></text>
+<text y="80.0" xml:space="preserve"></text>
+<text y="97.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">p(intro). </tspan><tspan x="106.0" fill="#abb2bf">Version </tspan><tspan x="168.4" fill="#abb2bf" font-weight="bold">*1.4*</tspan><tspan x="207.4" fill="#abb2bf"> is a </tspan><tspan x="254.2" fill="#abb2bf" font-style="italic">_small_</tspan><tspan x="308.8" fill="#abb2bf"> release. See the </tspan><tspan x="449.2" fill="#abb2bf" text-decoration="underline">&#34;home page&#34;:</tspan><tspan x="542.8" fill="#abb2bf" text-decoration="underline">https://example.com/files</tspan></text>
+<text y="114.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">or the wiki page </tspan><tspan x="160.6" fill="#abb2bf" text-decoration="underline">[[Install|how to install it]]</tspan><tspan x="386.8" fill="#abb2bf">.</tspan></text>
+<text y="131.0" xml:space="preserve"></text>
+<text y="148.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">h2(#changes). </tspan><tspan x="137.2" fill="#98c379">Changes</tspan></text>
+<text y="165.0" xml:space="preserve"></text>
+<text y="182.0" xml:space="preserve"><tspan x="28.0" fill="#61afef">* </tspan><tspan x="43.6" fill="#abb2bf">The command </tspan><tspan x="137.2" fill="#61afef">@files copy@</tspan><tspan x="230.8" fill="#abb2bf"> keeps the dates</tspan></text>
+<text y="199.0" xml:space="preserve"><tspan x="28.0" fill="#61afef">** </tspan><tspan x="51.4" fill="#abb2bf">This works on Linux</tspan><tspan x="199.6" fill="#d19a66">(TM)</tspan><tspan x="230.8" fill="#abb2bf"> and on macOS</tspan></text>
+<text y="216.0" xml:space="preserve"><tspan x="28.0" fill="#61afef">* </tspan><tspan x="43.6" fill="#abb2bf">The option </tspan><tspan x="129.4" fill="#61afef">-old-</tspan><tspan x="168.4" fill="#abb2bf"> is gone, and </tspan><tspan x="277.6" fill="#abb2bf" text-decoration="underline">+new+</tspan><tspan x="316.6" fill="#abb2bf"> replaces it</tspan></text>
+<text y="233.0" xml:space="preserve"></text>
+<text y="250.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">|_. </tspan><tspan x="59.2" fill="#abb2bf">Command </tspan><tspan x="121.6" fill="#abb2bf">|_. </tspan><tspan x="152.8" fill="#abb2bf">Meaning </tspan><tspan x="215.2" fill="#abb2bf">|</tspan></text>
+<text y="267.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">|</tspan><tspan x="35.8" fill="#abb2bf"> copy </tspan><tspan x="82.6" fill="#abb2bf">|</tspan><tspan x="90.4" fill="#abb2bf"> Copies a file </tspan><tspan x="207.4" fill="#abb2bf">|</tspan></text>
+<text y="284.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">|\2. </tspan><tspan x="67.0" fill="#abb2bf">Two more come in 1.5 </tspan><tspan x="230.8" fill="#abb2bf">|</tspan></text>
+<text y="301.0" xml:space="preserve"></text>
+<text y="318.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">bc(</tspan><tspan x="51.4" fill="#61afef">ruby</tspan><tspan x="82.6" fill="#c678dd">). </tspan><tspan x="106.0" fill="#abb2bf">files</tspan><tspan x="145.0" fill="#abb2bf"> </tspan><tspan x="152.8" fill="#c678dd">=</tspan><tspan x="160.6" fill="#abb2bf"> </tspan><tspan x="168.4" fill="#e5c07b">Dir</tspan><tspan x="191.8" fill="#abb2bf">.</tspan><tspan x="199.6" fill="#61afef">glob</tspan><tspan x="230.8" fill="#abb2bf">(</tspan><tspan x="238.6" fill="#98c379">&#34;*.txt&#34;</tspan><tspan x="293.2" fill="#abb2bf">)</tspan></text>
+<text y="335.0" xml:space="preserve"><tspan x="28.0" fill="#abb2bf">files</tspan><tspan x="67.0" fill="#abb2bf">.</tspan><tspan x="74.8" fill="#61afef">each</tspan><tspan x="106.0" fill="#abb2bf"> </tspan><tspan x="113.8" fill="#abb2bf">{</tspan><tspan x="121.6" fill="#abb2bf"> </tspan><tspan x="129.4" fill="#abb2bf">|</tspan><tspan x="137.2" fill="#abb2bf">f</tspan><tspan x="145.0" fill="#abb2bf">|</tspan><tspan x="152.8" fill="#abb2bf"> </tspan><tspan x="160.6" fill="#61afef">puts</tspan><tspan x="191.8" fill="#abb2bf"> </tspan><tspan x="199.6" fill="#abb2bf">f</tspan><tspan x="207.4" fill="#abb2bf"> </tspan><tspan x="215.2" fill="#abb2bf">}</tspan></text>
+<text y="352.0" xml:space="preserve"></text>
+<text y="369.0" xml:space="preserve"><tspan x="28.0" fill="#c678dd">bq. </tspan><tspan x="59.2" fill="#abb2bf">Test the copy before you delete the source.</tspan></text>
+<text y="386.0" xml:space="preserve"></text>
+<text y="403.0" xml:space="preserve"><tspan x="28.0" fill="#e06c75">&lt;pre&gt;&lt;code class=&#34;</tspan><tspan x="168.4" fill="#61afef">sh</tspan><tspan x="184.0" fill="#e06c75">&#34;&gt;</tspan></text>
+<text y="420.0" xml:space="preserve"><tspan x="28.0" fill="#61afef">files</tspan><tspan x="67.0" fill="#abb2bf"> copy </tspan><tspan x="113.8" fill="#abb2bf">--all</tspan><tspan x="152.8" fill="#abb2bf"> /src /dst</tspan></text>
+<text y="437.0" xml:space="preserve"><tspan x="28.0" fill="#e06c75">&lt;/code&gt;&lt;/pre&gt;</tspan></text>
+<text y="454.0" xml:space="preserve"></text>
+<text y="471.0" xml:space="preserve"><tspan x="28.0" fill="#d19a66">!screenshot.png(The main window)!</tspan></text>
+</g>
+<g><rect x="765.8" y="16.0" width="733.8" height="471.0" rx="4" fill="#f7f7f7"/>
+<text x="777.8" y="41.0" fill="#000000" opacity="0.6" xml:space="preserve">textile · github</text>
+<text y="63.0" xml:space="preserve"><tspan x="777.8" fill="#57606a">h1. </tspan><tspan x="809.0" fill="#000000">Release notes</tspan></text>
+<text y="80.0" xml:space="preserve"></text>
+<text y="97.0" xml:space="preserve"><tspan x="777.8" fill="#57606a">p(intro). </tspan><tspan x="855.8" fill="#000000">Version </tspan><tspan x="918.2" fill="#000000">*1.4*</tspan><tspan x="957.2" fill="#000000"> is a </tspan><tspan x="1004.0" fill="#1f2328">_small_</tspan><tspan x="1058.6" fill="#000000"> release. See the </tspan><tspan x="1199.0" fill="#0550ae">&#34;home page&#34;:</tspan><tspan x="1292.6" fill="#1f2328">https://example.com/files</tspan></text>
+<text y="114.0" xml:space="preserve"><tspan x="777.8" fill="#000000">or the wiki page </tspan><tspan x="910.4" fill="#0550ae">[[Install|how to install it]]</tspan><tspan x="1136.6" fill="#000000">.</tspan></text>
+<text y="131.0" xml:space="preserve"></text>
+<text y="148.0" xml:space="preserve"><tspan x="777.8" fill="#57606a">h2(#changes). </tspan><tspan x="887.0" fill="#000000">Changes</tspan></text>
+<text y="165.0" xml:space="preserve"></text>
+<text y="182.0" xml:space="preserve"><tspan x="777.8" fill="#0a3069">* </tspan><tspan x="793.4" fill="#000000">The command </tspan><tspan x="887.0" fill="#0a3069">@files copy@</tspan><tspan x="980.6" fill="#000000"> keeps the dates</tspan></text>
+<text y="199.0" xml:space="preserve"><tspan x="777.8" fill="#0a3069">** </tspan><tspan x="801.2" fill="#000000">This works on Linux</tspan><tspan x="949.4" fill="#0a3069">(TM)</tspan><tspan x="980.6" fill="#000000"> and on macOS</tspan></text>
+<text y="216.0" xml:space="preserve"><tspan x="777.8" fill="#0a3069">* </tspan><tspan x="793.4" fill="#000000">The option </tspan><tspan x="879.2" fill="#82071e">-old-</tspan><tspan x="918.2" fill="#000000"> is gone, and </tspan><tspan x="1027.4" fill="#000000" text-decoration="underline">+new+</tspan><tspan x="1066.4" fill="#000000"> replaces it</tspan></text>
+<text y="233.0" xml:space="preserve"></text>
+<text y="250.0" xml:space="preserve"><tspan x="777.8" fill="#1f2328">|_. </tspan><tspan x="809.0" fill="#000000">Command </tspan><tspan x="871.4" fill="#1f2328">|_. </tspan><tspan x="902.6" fill="#000000">Meaning </tspan><tspan x="965.0" fill="#1f2328">|</tspan></text>
+<text y="267.0" xml:space="preserve"><tspan x="777.8" fill="#1f2328">|</tspan><tspan x="785.6" fill="#000000"> copy </tspan><tspan x="832.4" fill="#1f2328">|</tspan><tspan x="840.2" fill="#000000"> Copies a file </tspan><tspan x="957.2" fill="#1f2328">|</tspan></text>
+<text y="284.0" xml:space="preserve"><tspan x="777.8" fill="#1f2328">|\2. </tspan><tspan x="816.8" fill="#000000">Two more come in 1.5 </tspan><tspan x="980.6" fill="#1f2328">|</tspan></text>
+<text y="301.0" xml:space="preserve"></text>
+<text y="318.0" xml:space="preserve"><tspan x="777.8" fill="#57606a">bc(</tspan><tspan x="801.2" fill="#990000" font-weight="bold">ruby</tspan><tspan x="832.4" fill="#57606a">). </tspan><tspan x="855.8" fill="#953800">files</tspan><tspan x="894.8" fill="#000000"> </tspan><tspan x="902.6" fill="#0550ae">=</tspan><tspan x="910.4" fill="#000000"> </tspan><tspan x="918.2" fill="#1f2328">Dir</tspan><tspan x="941.6" fill="#1f2328">.</tspan><tspan x="949.4" fill="#6639ba">glob</tspan><tspan x="980.6" fill="#1f2328">(</tspan><tspan x="988.4" fill="#0a3069">&#34;*.txt&#34;</tspan><tspan x="1043.0" fill="#1f2328">)</tspan></text>
+<text y="335.0" xml:space="preserve"><tspan x="777.8" fill="#953800">files</tspan><tspan x="816.8" fill="#1f2328">.</tspan><tspan x="824.6" fill="#6639ba">each</tspan><tspan x="855.8" fill="#000000"> </tspan><tspan x="863.6" fill="#1f2328">{</tspan><tspan x="871.4" fill="#000000"> </tspan><tspan x="879.2" fill="#1f2328">|</tspan><tspan x="887.0" fill="#953800">f</tspan><tspan x="894.8" fill="#1f2328">|</tspan><tspan x="902.6" fill="#000000"> </tspan><tspan x="910.4" fill="#6639ba">puts</tspan><tspan x="941.6" fill="#000000"> </tspan><tspan x="949.4" fill="#953800">f</tspan><tspan x="957.2" fill="#000000"> </tspan><tspan x="965.0" fill="#1f2328">}</tspan></text>
+<text y="352.0" xml:space="preserve"></text>
+<text y="369.0" xml:space="preserve"><tspan x="777.8" fill="#57606a">bq. </tspan><tspan x="809.0" fill="#000000">Test the copy before you delete the source.</tspan></text>
+<text y="386.0" xml:space="preserve"></text>
+<text y="403.0" xml:space="preserve"><tspan x="777.8" fill="#0550ae">&lt;pre&gt;&lt;code class=&#34;</tspan><tspan x="918.2" fill="#990000" font-weight="bold">sh</tspan><tspan x="933.8" fill="#0550ae">&#34;&gt;</tspan></text>
+<text y="420.0" xml:space="preserve"><tspan x="777.8" fill="#6639ba">files</tspan><tspan x="816.8" fill="#000000"> copy </tspan><tspan x="863.6" fill="#953800">--all</tspan><tspan x="902.6" fill="#000000"> /src /dst</tspan></text>
+<text y="437.0" xml:space="preserve"><tspan x="777.8" fill="#0550ae">&lt;/code&gt;&lt;/pre&gt;</tspan></text>
+<text y="454.0" xml:space="preserve"></text>
+<text y="471.0" xml:space="preserve"><tspan x="777.8" fill="#0a3069">!screenshot.png(The main window)!</tspan></text>
+</g>
+</svg>

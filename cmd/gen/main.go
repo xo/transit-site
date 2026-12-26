@@ -17,14 +17,15 @@
 package main
 
 import (
-	"bufio"
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/xo/transit/samples"
@@ -131,10 +132,10 @@ func transit(ctx context.Context, args ...string) ([]byte, error) {
 	return out, nil
 }
 
-// languages returns the languages that transit languages prints, in its
-// order, with the package and the source of each one from packages.
+// languages returns the languages that transit languages --json prints, in its
+// order, with the group and the code sample of each one.
 func languages(ctx context.Context) ([]Language, error) {
-	out, err := transit(ctx, "languages")
+	out, err := transit(ctx, "languages", "--json")
 	if err != nil {
 		return nil, err
 	}
@@ -143,63 +144,46 @@ func languages(ctx context.Context) ([]Language, error) {
 		return nil, err
 	}
 	for i, l := range table {
-		p, ok := packages[l.Name]
+		group, ok := groups[l.Name]
 		if !ok {
-			return nil, fmt.Errorf("the command has the language %s, and cmd/gen has no package for it: add it to packages", l.Name)
+			return nil, fmt.Errorf("the command has the language %s, and cmd/gen has no group for it: add it to groups", l.Name)
 		}
 		sample, ok := samples.Get(l.Name)
 		if !ok {
 			return nil, fmt.Errorf("the package samples has no sample of %s", l.Name)
 		}
-		table[i].Package, table[i].Source, table[i].Group = p.path, p.source, p.group
-		table[i].Sample = string(sample)
+		table[i].Group, table[i].Sample = group, string(sample)
 	}
 	return table, nil
 }
 
-// parseLanguages reads the table that transit languages prints: a header,
-// then a line for each language, with columns at the offsets of the header.
+// parseLanguages reads the JSON array that transit languages --json prints.
+// Each language must have a name, a package and a source. The page shows the
+// file names of a language, such as Makefile, after its file extensions.
 func parseLanguages(out []byte) ([]Language, error) {
-	sc := bufio.NewScanner(bytes.NewReader(out))
-	if !sc.Scan() {
-		return nil, fmt.Errorf("transit languages printed nothing")
+	var printed []struct {
+		Language
+		Filenames []string `json:"filenames"`
 	}
-	header := sc.Text()
-	aliases, extensions := strings.Index(header, "ALIASES"), strings.Index(header, "EXTENSIONS")
-	if !strings.HasPrefix(header, "NAME") || aliases < 0 || extensions < aliases {
-		return nil, fmt.Errorf("transit languages printed the header %q, want NAME ALIASES EXTENSIONS", header)
-	}
-	column := func(line string, from, to int) []string {
-		if from >= len(line) {
-			return []string{}
-		}
-		if to < 0 || to > len(line) {
-			to = len(line)
-		}
-		return strings.Fields(line[from:to])
-	}
-	var table []Language
-	for sc.Scan() {
-		line := sc.Text()
-		if strings.TrimSpace(line) == "" {
-			continue
-		}
-		table = append(table, Language{
-			Name:       strings.Join(column(line, 0, aliases), ""),
-			Aliases:    column(line, aliases, extensions),
-			Extensions: column(line, extensions, -1),
-		})
-	}
-	if err := sc.Err(); err != nil {
+	if err := json.Unmarshal(out, &printed); err != nil {
 		return nil, fmt.Errorf("reading the languages: %w", err)
 	}
+	if len(printed) == 0 {
+		return nil, errors.New("transit languages --json printed no language")
+	}
+	table := make([]Language, 0, len(printed))
+	for i, l := range printed {
+		if l.Name == "" || l.Package == "" || l.Source == "" {
+			return nil, fmt.Errorf("language %d (%q) has no name, package or source", i, l.Name)
+		}
+		for _, name := range l.Filenames {
+			if !slices.Contains(l.Extensions, name) {
+				l.Extensions = append(l.Extensions, name)
+			}
+		}
+		table = append(table, l.Language)
+	}
 	return table, nil
-}
-
-// pkg is the Go package of a language, the source of its grammar, and the
-// group of the language on the page of the languages.
-type pkg struct {
-	path, source, group string
 }
 
 // The groups of the languages.
@@ -211,170 +195,207 @@ const (
 	data        = "Data and configuration"
 )
 
-// xo is the source of a grammar that xo writes in the repository of transit.
-const xo = "https://github.com/xo/transit"
-
-// packages maps a language of the command to its package. The command does
-// not export its table, so it is here, and TestPackages fails when the
-// command has a language that this table does not have (W1).
-var packages = map[string]pkg{
-	"abap":         {"github.com/xo/transit/grammars/abap", xo, programming},
-	"ada":          {"github.com/xo/transit/grammars/ada", xo, programming},
-	"apex":         {"github.com/xo/transit/grammars/apex", xo, programming},
-	"asciidoc":     {"github.com/xo/transit/grammars/asciidoc", xo, markup},
-	"asm":          {"github.com/xo/transit/grammars/asm", xo, programming},
-	"astro":        {"github.com/xo/transit/grammars/astro", xo, markup},
-	"awk":          {"github.com/xo/transit/grammars/awk", xo, programming},
-	"batchfile":    {"github.com/xo/transit/grammars/batchfile", xo, programming},
-	"bibtex":       {"github.com/xo/transit/grammars/bibtex", xo, data},
-	"bicep":        {"github.com/xo/transit/grammars/bicep", xo, data},
-	"blade":        {"github.com/xo/transit/grammars/blade", xo, markup},
-	"c":            {"github.com/xo/transit/grammars/clite", xo, programming},
-	"clickhouse":   {"github.com/xo/transit/grammars/clickhouse", xo, sqlGroup},
-	"clojure":      {"github.com/xo/transit/grammars/clojure", xo, programming},
-	"cmake":        {"github.com/xo/transit/grammars/cmake", xo, programming},
-	"cobol":        {"github.com/xo/transit/grammars/cobol", xo, programming},
-	"coffeescript": {"github.com/xo/transit/grammars/coffeescript", xo, programming},
-	"commonlisp":   {"github.com/xo/transit/grammars/commonlisp", xo, programming},
-	"cpp":          {"github.com/xo/transit/grammars/cpplite", xo, programming},
-	"cql":          {"github.com/xo/transit/grammars/cql", xo, sqlGroup},
-	"crystal":      {"github.com/xo/transit/grammars/crystal", xo, programming},
-	"csharp":       {"github.com/xo/transit/grammars/csharp", xo, programming},
-	"css":          {"github.com/xo/transit/grammars/css", xo, markup},
-	"csv":          {"github.com/xo/transit/grammars/csv", xo, data},
-	"cuda":         {"github.com/xo/transit/grammars/cuda", xo, programming},
-	"cue":          {"github.com/xo/transit/grammars/cue", xo, data},
-	"cypher":       {"github.com/xo/transit/grammars/neo4j", xo, query},
-	"d":            {"github.com/xo/transit/grammars/d", xo, programming},
-	"dart":         {"github.com/xo/transit/grammars/dart", xo, programming},
-	"diff":         {"github.com/xo/transit/grammars/diff", xo, data},
-	"dockerfile":   {"github.com/xo/transit/grammars/dockerfile", xo, programming},
-	"dot":          {"github.com/xo/transit/grammars/dot", xo, markup},
-	"dotenv":       {"github.com/xo/transit/grammars/dotenv", xo, data},
-	"duckdb":       {"github.com/xo/transit/grammars/duckdb", xo, sqlGroup},
-	"ejs":          {"github.com/xo/transit/grammars/embeddedtemplate", "https://github.com/tree-sitter/tree-sitter-embedded-template", markup},
-	"elisp":        {"github.com/xo/transit/grammars/elisp", xo, programming},
-	"elixir":       {"github.com/xo/transit/grammars/elixir", xo, programming},
-	"elm":          {"github.com/xo/transit/grammars/elm", xo, programming},
-	"erb":          {"github.com/xo/transit/grammars/embeddedtemplate", "https://github.com/tree-sitter/tree-sitter-embedded-template", markup},
-	"erlang":       {"github.com/xo/transit/grammars/erlang", xo, programming},
-	"fish":         {"github.com/xo/transit/grammars/fish", xo, programming},
-	"fortran":      {"github.com/xo/transit/grammars/fortran", xo, programming},
-	"fsharp":       {"github.com/xo/transit/grammars/fsharp", xo, programming},
-	"gdscript":     {"github.com/xo/transit/grammars/gdscript", xo, programming},
-	"gherkin":      {"github.com/xo/transit/grammars/gherkin", xo, markup},
-	"gitconfig":    {"github.com/xo/transit/grammars/gitconfig", xo, data},
-	"gitignore":    {"github.com/xo/transit/grammars/gitignore", xo, data},
-	"gleam":        {"github.com/xo/transit/grammars/gleam", xo, programming},
-	"glsl":         {"github.com/xo/transit/grammars/glsl", xo, programming},
-	"go":           {"github.com/xo/transit/grammars/golite", xo, programming},
-	"graphql":      {"github.com/xo/transit/grammars/graphqllite", xo, query},
-	"groovy":       {"github.com/xo/transit/grammars/groovy", xo, programming},
-	"haml":         {"github.com/xo/transit/grammars/haml", xo, markup},
-	"handlebars":   {"github.com/xo/transit/grammars/handlebars", xo, markup},
-	"haskell":      {"github.com/xo/transit/grammars/haskell", xo, programming},
-	"haxe":         {"github.com/xo/transit/grammars/haxe", xo, programming},
-	"hcl":          {"github.com/xo/transit/grammars/hcl", xo, data},
-	"hlsl":         {"github.com/xo/transit/grammars/hlsl", xo, programming},
-	"html":         {"github.com/xo/transit/grammars/htmllite", xo, markup},
-	"http":         {"github.com/xo/transit/grammars/http", xo, data},
-	"ini":          {"github.com/xo/transit/grammars/ini", xo, data},
-	"java":         {"github.com/xo/transit/grammars/javalite", xo, programming},
-	"javascript":   {"github.com/xo/transit/grammars/javascriptlite", xo, programming},
-	"jinja":        {"github.com/xo/transit/grammars/jinja", xo, markup},
-	"json":         {"github.com/xo/transit/grammars/jsonlite", xo, data},
-	"jsonnet":      {"github.com/xo/transit/grammars/jsonnet", xo, data},
-	"julia":        {"github.com/xo/transit/grammars/julia", xo, programming},
-	"just":         {"github.com/xo/transit/grammars/just", xo, programming},
-	"kdl":          {"github.com/xo/transit/grammars/kdl", xo, data},
-	"kotlin":       {"github.com/xo/transit/grammars/kotlin", xo, programming},
-	"less":         {"github.com/xo/transit/grammars/less", xo, markup},
-	"liquid":       {"github.com/xo/transit/grammars/liquid", xo, markup},
-	"lua":          {"github.com/xo/transit/grammars/lua", xo, programming},
-	"makefile":     {"github.com/xo/transit/grammars/makefile", xo, programming},
-	"markdown":     {"github.com/xo/transit/grammars/markdown", xo, markup},
-	"matlab":       {"github.com/xo/transit/grammars/matlab", xo, programming},
-	"mdx":          {"github.com/xo/transit/grammars/mdx", xo, markup},
-	"mermaid":      {"github.com/xo/transit/grammars/mermaid", xo, markup},
-	"meson":        {"github.com/xo/transit/grammars/meson", xo, programming},
-	"metal":        {"github.com/xo/transit/grammars/metal", xo, programming},
-	"mustache":     {"github.com/xo/transit/grammars/mustache", xo, markup},
-	"mysql":        {"github.com/xo/transit/grammars/mysql", xo, sqlGroup},
-	"nextflow":     {"github.com/xo/transit/grammars/nextflow", xo, programming},
-	"nginx":        {"github.com/xo/transit/grammars/nginx", xo, data},
-	"nim":          {"github.com/xo/transit/grammars/nim", xo, programming},
-	"ninja":        {"github.com/xo/transit/grammars/ninja", xo, programming},
-	"nix":          {"github.com/xo/transit/grammars/nix", xo, programming},
-	"nushell":      {"github.com/xo/transit/grammars/nushell", xo, programming},
-	"objc":         {"github.com/xo/transit/grammars/objc", xo, programming},
-	"ocaml":        {"github.com/xo/transit/grammars/ocaml", xo, programming},
-	"odin":         {"github.com/xo/transit/grammars/odin", xo, programming},
-	"oracle":       {"github.com/xo/transit/grammars/oracle", xo, sqlGroup},
-	"org":          {"github.com/xo/transit/grammars/org", xo, markup},
-	"pascal":       {"github.com/xo/transit/grammars/pascal", xo, programming},
-	"perl":         {"github.com/xo/transit/grammars/perl", xo, programming},
-	"php":          {"github.com/xo/transit/grammars/phplite", xo, programming},
-	"plantuml":     {"github.com/xo/transit/grammars/plantuml", xo, markup},
-	"plpgsql":      {"github.com/xo/transit/grammars/postgres/plpgsql", xo, sqlGroup},
-	"postgres":     {"github.com/xo/transit/grammars/postgres/postgres", xo, sqlGroup},
-	"powershell":   {"github.com/xo/transit/grammars/powershell", xo, programming},
-	"prisma":       {"github.com/xo/transit/grammars/prisma", xo, data},
-	"prolog":       {"github.com/xo/transit/grammars/prolog", xo, programming},
-	"properties":   {"github.com/xo/transit/grammars/properties", xo, data},
-	"protobuf":     {"github.com/xo/transit/grammars/protobuf", xo, data},
-	"pug":          {"github.com/xo/transit/grammars/pug", xo, markup},
-	"puppet":       {"github.com/xo/transit/grammars/puppet", xo, programming},
-	"purescript":   {"github.com/xo/transit/grammars/purescript", xo, programming},
-	"python":       {"github.com/xo/transit/grammars/pythonlite", xo, programming},
-	"r":            {"github.com/xo/transit/grammars/r", xo, programming},
-	"raku":         {"github.com/xo/transit/grammars/raku", xo, programming},
-	"razor":        {"github.com/xo/transit/grammars/razor", xo, markup},
-	"regex":        {"github.com/xo/transit/grammars/regex", xo, query},
-	"rego":         {"github.com/xo/transit/grammars/rego", xo, programming},
-	"rescript":     {"github.com/xo/transit/grammars/rescript", xo, programming},
-	"rst":          {"github.com/xo/transit/grammars/rst", xo, markup},
-	"ruby":         {"github.com/xo/transit/grammars/rubylite", xo, programming},
-	"rust":         {"github.com/xo/transit/grammars/rustlite", xo, programming},
-	"sass":         {"github.com/xo/transit/grammars/sass", xo, markup},
-	"scala":        {"github.com/xo/transit/grammars/scala", xo, programming},
-	"scheme":       {"github.com/xo/transit/grammars/scheme", xo, programming},
-	"scss":         {"github.com/xo/transit/grammars/scss", xo, markup},
-	"shell":        {"github.com/xo/transit/grammars/shell", xo, programming},
-	"shellsession": {"github.com/xo/transit/grammars/shellsession", xo, programming},
-	"slim":         {"github.com/xo/transit/grammars/slim", xo, markup},
-	"smarty":       {"github.com/xo/transit/grammars/smarty", xo, markup},
-	"solidity":     {"github.com/xo/transit/grammars/solidity", xo, programming},
-	"sparql":       {"github.com/xo/transit/grammars/sparql", "https://github.com/GordianDziwis/tree-sitter-sparql", query},
-	"sql":          {"github.com/xo/transit/grammars/sql", xo, sqlGroup},
-	"sqlite3":      {"github.com/xo/transit/grammars/sqlite3", xo, sqlGroup},
-	"sqlserver":    {"github.com/xo/transit/grammars/sqlserver", xo, sqlGroup},
-	"starlark":     {"github.com/xo/transit/grammars/starlark", xo, programming},
-	"stylus":       {"github.com/xo/transit/grammars/stylus", xo, markup},
-	"surrealql":    {"github.com/xo/transit/grammars/surrealdb", xo, query},
-	"svelte":       {"github.com/xo/transit/grammars/svelte", xo, markup},
-	"swift":        {"github.com/xo/transit/grammars/swift", xo, programming},
-	"tcl":          {"github.com/xo/transit/grammars/tcl", xo, programming},
-	"tex":          {"github.com/xo/transit/grammars/tex", xo, markup},
-	"thrift":       {"github.com/xo/transit/grammars/thrift", xo, data},
-	"toml":         {"github.com/xo/transit/grammars/toml", xo, data},
-	"trino":        {"github.com/xo/transit/grammars/trino", xo, sqlGroup},
-	"twig":         {"github.com/xo/transit/grammars/twig", xo, markup},
-	"typescript":   {"github.com/xo/transit/grammars/typescriptlite", xo, programming},
-	"typst":        {"github.com/xo/transit/grammars/typst", xo, markup},
-	"usql":         {"github.com/xo/transit/grammars/usql", xo, sqlGroup},
-	"v":            {"github.com/xo/transit/grammars/v", xo, programming},
-	"vba":          {"github.com/xo/transit/grammars/vba", xo, programming},
-	"vbnet":        {"github.com/xo/transit/grammars/vbnet", xo, programming},
-	"verilog":      {"github.com/xo/transit/grammars/verilog", xo, programming},
-	"vhdl":         {"github.com/xo/transit/grammars/vhdl", xo, programming},
-	"vimscript":    {"github.com/xo/transit/grammars/vimscript", xo, programming},
-	"vue":          {"github.com/xo/transit/grammars/vue", xo, markup},
-	"webassembly":  {"github.com/xo/transit/grammars/webassembly", xo, programming},
-	"wgsl":         {"github.com/xo/transit/grammars/wgsl", xo, programming},
-	"xml":          {"github.com/xo/transit/grammars/xml", xo, markup},
-	"yaml":         {"github.com/xo/transit/grammars/yaml", xo, data},
-	"yql":          {"github.com/xo/transit/grammars/ydb", xo, query},
-	"zig":          {"github.com/xo/transit/grammars/zig", xo, programming},
+// groups maps a language of the command to its group. The command prints the
+// package and the source of a language, but it has no groups. TestGroups fails
+// when the command has a language that this table does not have.
+var groups = map[string]string{
+	"abap":         programming,
+	"actionscript": programming,
+	"ada":          programming,
+	"agda":         programming,
+	"antlr":        data,
+	"apacheconf":   data,
+	"apex":         programming,
+	"applescript":  programming,
+	"asciidoc":     markup,
+	"asm":          programming,
+	"astro":        markup,
+	"autohotkey":   programming,
+	"awk":          programming,
+	"batchfile":    programming,
+	"bibtex":       data,
+	"bicep":        data,
+	"blade":        markup,
+	"c":            programming,
+	"capnp":        data,
+	"clickhouse":   sqlGroup,
+	"clojure":      programming,
+	"cmake":        programming,
+	"cobol":        programming,
+	"coffeescript": programming,
+	"commonlisp":   programming,
+	"cpp":          programming,
+	"cql":          sqlGroup,
+	"crystal":      programming,
+	"csharp":       programming,
+	"css":          markup,
+	"csv":          data,
+	"cuda":         programming,
+	"cue":          data,
+	"cypher":       query,
+	"d":            programming,
+	"dart":         programming,
+	"diff":         data,
+	"dockerfile":   programming,
+	"dot":          markup,
+	"dotenv":       data,
+	"duckdb":       sqlGroup,
+	"ebnf":         data,
+	"ejs":          markup,
+	"elisp":        programming,
+	"elixir":       programming,
+	"elm":          programming,
+	"erb":          markup,
+	"erlang":       programming,
+	"fennel":       programming,
+	"fish":         programming,
+	"forth":        programming,
+	"fortran":      programming,
+	"freemarker":   markup,
+	"fsharp":       programming,
+	"gas":          programming,
+	"gdscript":     programming,
+	"gherkin":      markup,
+	"gitconfig":    data,
+	"gitignore":    data,
+	"gleam":        programming,
+	"glsl":         programming,
+	"go":           programming,
+	"gotemplate":   markup,
+	"graphql":      query,
+	"groovy":       programming,
+	"hack":         programming,
+	"haml":         markup,
+	"handlebars":   markup,
+	"hare":         programming,
+	"haskell":      programming,
+	"haxe":         programming,
+	"hcl":          data,
+	"heex":         markup,
+	"hlsl":         programming,
+	"html":         markup,
+	"http":         data,
+	"idris":        programming,
+	"ini":          data,
+	"java":         programming,
+	"javascript":   programming,
+	"jinja":        markup,
+	"jq":           query,
+	"json":         data,
+	"jsonnet":      data,
+	"jsp":          markup,
+	"julia":        programming,
+	"just":         programming,
+	"kdl":          data,
+	"kotlin":       programming,
+	"lean":         programming,
+	"less":         markup,
+	"linkerscript": programming,
+	"liquid":       markup,
+	"llvm":         programming,
+	"lua":          programming,
+	"luau":         programming,
+	"makefile":     programming,
+	"markdown":     markup,
+	"matlab":       programming,
+	"mdx":          markup,
+	"mermaid":      markup,
+	"meson":        programming,
+	"metal":        programming,
+	"mojo":         programming,
+	"mustache":     markup,
+	"mysql":        sqlGroup,
+	"nextflow":     programming,
+	"nginx":        data,
+	"nim":          programming,
+	"ninja":        programming,
+	"nix":          programming,
+	"nushell":      programming,
+	"objc":         programming,
+	"ocaml":        programming,
+	"odin":         programming,
+	"opencl":       programming,
+	"openscad":     programming,
+	"oracle":       sqlGroup,
+	"org":          markup,
+	"pascal":       programming,
+	"perl":         programming,
+	"php":          programming,
+	"plantuml":     markup,
+	"plpgsql":      sqlGroup,
+	"po":           data,
+	"pod":          markup,
+	"postgres":     sqlGroup,
+	"powershell":   programming,
+	"prisma":       data,
+	"prolog":       programming,
+	"properties":   data,
+	"protobuf":     data,
+	"pug":          markup,
+	"puppet":       programming,
+	"purescript":   programming,
+	"python":       programming,
+	"r":            programming,
+	"raku":         programming,
+	"razor":        markup,
+	"regex":        query,
+	"rego":         programming,
+	"rescript":     programming,
+	"rocq":         programming,
+	"roff":         markup,
+	"rst":          markup,
+	"ruby":         programming,
+	"rust":         programming,
+	"sas":          programming,
+	"sass":         markup,
+	"scala":        programming,
+	"scheme":       programming,
+	"scss":         markup,
+	"shell":        programming,
+	"shellsession": programming,
+	"slim":         markup,
+	"smalltalk":    programming,
+	"smarty":       markup,
+	"solidity":     programming,
+	"sparql":       query,
+	"sql":          sqlGroup,
+	"sqlite3":      sqlGroup,
+	"sqlserver":    sqlGroup,
+	"standardml":   programming,
+	"starlark":     programming,
+	"stylus":       markup,
+	"surrealql":    query,
+	"svelte":       markup,
+	"swift":        programming,
+	"tcl":          programming,
+	"tex":          markup,
+	"textile":      markup,
+	"thrift":       data,
+	"tla":          programming,
+	"toml":         data,
+	"trino":        sqlGroup,
+	"twig":         markup,
+	"typescript":   programming,
+	"typst":        markup,
+	"usql":         sqlGroup,
+	"v":            programming,
+	"vala":         programming,
+	"vba":          programming,
+	"vbnet":        programming,
+	"vbscript":     programming,
+	"velocity":     markup,
+	"verilog":      programming,
+	"vhdl":         programming,
+	"vimscript":    programming,
+	"vue":          markup,
+	"webassembly":  programming,
+	"wgsl":         programming,
+	"wikitext":     markup,
+	"wolfram":      programming,
+	"xml":          markup,
+	"yaml":         data,
+	"yql":          query,
+	"zig":          programming,
 }
 
 // writeJSON writes v to file as indented JSON.

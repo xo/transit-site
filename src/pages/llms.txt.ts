@@ -9,7 +9,7 @@ export const GET: APIRoute = async ({ site }) => {
   const lines = [
     "# transit",
     "",
-    "> transit is a pure Go port of tree-sitter, with no cgo. It parses code incrementally, runs queries, finds injections and highlights 157 languages, each a Go package. A program that imports it needs only the Go toolchain.",
+    "> transit is a pure Go port of tree-sitter, with no cgo. It parses code incrementally, runs queries, finds injections and highlights 197 languages, each a Go package. A program that imports it needs only the Go toolchain.",
     "",
     "Each link below is the Markdown of a page. Each tutorial holds a complete program and its expected output. The API reference is at https://pkg.go.dev/github.com/xo/transit. The code is at https://github.com/xo/transit. /llms-full.txt holds every page in one file.",
   ];

@@ -8,36 +8,35 @@ import (
 
 func TestParseLanguages(t *testing.T) {
 	t.Parallel()
-	out := []byte("NAME   ALIASES   EXTENSIONS\n" +
-		"bash   sh shell  .sh .bash\n" +
-		"jsdoc\n" +
-		"go     golang    .go\n")
+	out := []byte(`[
+  {"name": "erb", "aliases": ["html+erb"], "extensions": [".erb"], "filenames": [".erb", "Erbfile"], "interpreters": [], "package": "example.com/a", "source": "https://example.com/b"},
+  {"name": "go", "aliases": [], "extensions": [], "filenames": [], "interpreters": [], "package": "example.com/c", "source": "https://example.com/d"}
+]`)
 	got, err := parseLanguages(out)
 	if err != nil {
 		t.Fatal(err)
 	}
 	want := []Language{
-		{Name: "bash", Aliases: []string{"sh", "shell"}, Extensions: []string{".sh", ".bash"}},
-		{Name: "jsdoc", Aliases: []string{}, Extensions: []string{}},
-		{Name: "go", Aliases: []string{"golang"}, Extensions: []string{".go"}},
+		{Name: "erb", Aliases: []string{"html+erb"}, Extensions: []string{".erb", "Erbfile"}, Package: "example.com/a", Source: "https://example.com/b"},
+		{Name: "go", Aliases: []string{}, Extensions: []string{}, Package: "example.com/c", Source: "https://example.com/d"},
 	}
-	if len(got) != len(want) {
-		t.Fatalf("got %d languages, want %d", len(got), len(want))
+	equal := func(a, b Language) bool {
+		return a.Name == b.Name && a.Package == b.Package && a.Source == b.Source &&
+			slices.Equal(a.Aliases, b.Aliases) && slices.Equal(a.Extensions, b.Extensions)
 	}
-	for i := range want {
-		if got[i].Name != want[i].Name || !slices.Equal(got[i].Aliases, want[i].Aliases) ||
-			!slices.Equal(got[i].Extensions, want[i].Extensions) {
-			t.Errorf("language %d: got %+v, want %+v", i, got[i], want[i])
+	if !slices.EqualFunc(got, want, equal) {
+		t.Errorf("got %+v, want %+v", got, want)
+	}
+	for _, bad := range []string{"NAME ALIASES", "[]", `[{"name": "go"}]`} {
+		if _, err := parseLanguages([]byte(bad)); err == nil {
+			t.Errorf("%s: got no error", bad)
 		}
-	}
-	if _, err := parseLanguages([]byte("LANGUAGE\n")); err == nil {
-		t.Error("a wrong header: got no error")
 	}
 }
 
-// TestPackages checks that the table of packages has each language of the
-// command of go.mod, and no other.
-func TestPackages(t *testing.T) {
+// TestGroups checks that the table of groups has each language of the command
+// of go.mod, and no other.
+func TestGroups(t *testing.T) {
 	t.Parallel()
 	table, err := languages(t.Context())
 	if err != nil {
@@ -48,7 +47,7 @@ func TestPackages(t *testing.T) {
 		names = append(names, l.Name)
 	}
 	slices.Sort(names)
-	if keys := slices.Sorted(maps.Keys(packages)); !slices.Equal(names, keys) {
+	if keys := slices.Sorted(maps.Keys(groups)); !slices.Equal(names, keys) {
 		t.Errorf("the command has the languages\n%q\nand the table has\n%q", names, keys)
 	}
 }

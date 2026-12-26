@@ -1,5 +1,5 @@
 {
-  "version": "0.14.1",
+  "version": "0.15.0",
   "languages": [
     {
       "name": "abap",
@@ -11,6 +11,17 @@
       "source": "https://github.com/xo/transit",
       "group": "Programming languages",
       "sample": "CLASS zcl_circle DEFINITION PUBLIC FINAL CREATE PUBLIC.\n  PUBLIC SECTION.\n    TYPES ty_radii TYPE STANDARD TABLE OF f WITH EMPTY KEY.\n    CLASS-METHODS total\n      IMPORTING it_radii        TYPE ty_radii\n      RETURNING VALUE(rv_total) TYPE f\n      RAISING   cx_sy_arithmetic_error.\nENDCLASS.\n\nCLASS zcl_circle IMPLEMENTATION.\n  METHOD total.\n* Add the areas of the circles.\n    LOOP AT it_radii ASSIGNING FIELD-SYMBOL(\u003cradius\u003e) WHERE table_line \u003e 0.\n      rv_total = rv_total + '3.14159' * \u003cradius\u003e ** 2.\n    ENDLOOP.\n  ENDMETHOD.\nENDCLASS.\n\nSTART-OF-SELECTION.\n  DATA(lv_total) = zcl_circle=\u003etotal( VALUE #( ( 1 ) ( 2 ) ) ).\n  IF sy-subrc = 0 AND lv_total IS NOT INITIAL.\n    WRITE: / |total: { lv_total DECIMALS = 2 }|. \" one line\n  ENDIF.\n"
+    },
+    {
+      "name": "actionscript",
+      "aliases": [],
+      "extensions": [
+        ".as"
+      ],
+      "package": "github.com/xo/transit/grammars/actionscript",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "package com.example {\n    import flash.display.Sprite;\n    import flash.events.Event;\n\n    [SWF(width=\"640\", height=\"480\", frameRate=\"30\")]\n    public class Ball extends Sprite {\n        private static const GRAVITY:Number = 0.5;\n        private var speed:Number = 0;\n\n        public function Ball(color:uint = 0xFF6600) {\n            graphics.beginFill(color);\n            graphics.drawCircle(0, 0, 20);\n            graphics.endFill();\n            addEventListener(Event.ENTER_FRAME, onFrame);\n        }\n\n        private function onFrame(e:Event):void {\n            speed += GRAVITY;\n            y += speed;\n            if (y \u003e stage.stageHeight - 20) {\n                speed = -speed * 0.9; // Bounce.\n                trace(\"bounce at \" + y);\n            }\n        }\n    }\n}\n"
     },
     {
       "name": "ada",
@@ -29,6 +40,50 @@
       "sample": "with Ada.Text_IO; use Ada.Text_IO;\n\n--  Print the area of some circles.\nprocedure Main is\n   type Circle is record\n      Radius : Float := 1.0;\n   end record;\n\n   type Circles is array (Positive range \u003c\u003e) of Circle;\n\n   function Area (C : in Circle) return Float is\n     (3.14159 * C.Radius ** 2)\n     with Pre =\u003e C.Radius \u003e= 0.0;\n\n   Shapes : constant Circles := (1 =\u003e (Radius =\u003e 1.5), 2 =\u003e (Radius =\u003e 2.0));\n   Total  : Float := 0.0;\nbegin\n   for I in Shapes'Range loop\n      Total := Total + Area (Shapes (I));\n   end loop;\n   Put_Line (\"total:\" \u0026 Float'Image (Total));\nexception\n   when Constraint_Error =\u003e Put_Line (\"bad shape\");\nend Main;\n"
     },
     {
+      "name": "agda",
+      "aliases": [],
+      "extensions": [
+        ".agda"
+      ],
+      "package": "github.com/xo/transit/grammars/agda",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "module Vector where\n\nopen import Data.Nat using (ℕ; zero; suc; _+_)\nopen import Relation.Binary.PropositionalEquality using (_≡_; refl; cong)\n\n-- A list with its length in the type.\ndata Vec (A : Set) : ℕ → Set where\n  []  : Vec A zero\n  _∷_ : ∀ {n} → A → Vec A n → Vec A (suc n)\n\ninfixr 5 _∷_ _++_\n\n_++_ : ∀ {A m n} → Vec A m → Vec A n → Vec A (m + n)\n[]       ++ ys = ys\n(x ∷ xs) ++ ys = x ∷ (xs ++ ys)\n\n+-identityʳ : ∀ n → n + 0 ≡ n\n+-identityʳ zero    = refl\n+-identityʳ (suc n) = cong suc (+-identityʳ n)\n"
+    },
+    {
+      "name": "antlr",
+      "aliases": [
+        "antlr4",
+        "antlr3",
+        "g3"
+      ],
+      "extensions": [
+        ".g4",
+        ".g3"
+      ],
+      "package": "github.com/xo/transit/grammars/antlr",
+      "source": "https://github.com/xo/transit",
+      "group": "Data and configuration",
+      "sample": "/** The areas of shapes. */\ngrammar Shapes;\noptions { language = Java; }\n\n@header {\npackage shapes;\n}\n\nfile : shape* EOF ;\n\nshape\n    : 'circle' '(' r=expr ')'            # Circle\n    | 'rect' '(' w=expr ',' h=expr ')'   # Rect\n    ;\n\nexpr\n    : expr op=('*' | '/') expr\n    | expr op=('+' | '-') expr\n    | NUMBER {System.out.println($NUMBER.text);}\n    ;\n\nNUMBER : DIGIT+ ('.' DIGIT+)? ;\nfragment DIGIT : [0-9] ;\nWS : [ \\t\\r\\n]+ -\u003e skip ;\nCOMMENT : '//' ~[\\r\\n]* -\u003e channel(HIDDEN) ;\n"
+    },
+    {
+      "name": "apacheconf",
+      "aliases": [
+        "htaccess",
+        "httpd"
+      ],
+      "extensions": [
+        ".apacheconf",
+        ".htaccess",
+        "httpd.conf",
+        "apache2.conf"
+      ],
+      "package": "github.com/xo/transit/grammars/apacheconf",
+      "source": "https://github.com/xo/transit",
+      "group": "Data and configuration",
+      "sample": "# The site of shapes.\n\u003cVirtualHost *:80\u003e\n    ServerName shapes.example.com\n    DocumentRoot \"/var/www/shapes\"\n    ErrorLog ${APACHE_LOG_DIR}/shapes.log\n    LogFormat \"%h %t \\\"%r\\\" %\u003es \\\"%{Referer}i\\\"\" short\n\n    \u003cDirectory \"/var/www/shapes\"\u003e\n        Options -Indexes +FollowSymLinks\n        AllowOverride None\n        Require all granted\n    \u003c/Directory\u003e\n\n    \u003cIfModule mod_rewrite.c\u003e\n        RewriteEngine On\n        RewriteCond %{HTTPS} off\n        RewriteCond %{REQUEST_FILENAME} !-f\n        RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]\n    \u003c/IfModule\u003e\n\n    \u003cFilesMatch \"\\.(png|svg)$\"\u003e\n        ExpiresDefault \"access plus 7 days\"\n    \u003c/FilesMatch\u003e\n\u003c/VirtualHost\u003e\n"
+    },
+    {
       "name": "apex",
       "aliases": [],
       "extensions": [
@@ -39,6 +94,17 @@
       "source": "https://github.com/xo/transit",
       "group": "Programming languages",
       "sample": "/** Finds the shapes of an account. */\npublic with sharing class ShapeService {\n    private static final Integer MAX_ROWS = 200;\n    public Decimal total { get; private set; }\n\n    @AuraEnabled(cacheable=true)\n    public static List\u003cShape__c\u003e findShapes(Id accountId, Set\u003cString\u003e kinds) {\n        List\u003cShape__c\u003e shapes = [\n            SELECT Id, Name, Radius__c, Account__r.Name\n            FROM Shape__c\n            WHERE Account__c = :accountId AND Kind__c IN :kinds\n            ORDER BY Name ASC NULLS LAST\n            LIMIT :MAX_ROWS\n        ];\n        if (shapes.isEmpty()) {\n            throw new AuraHandledException('No shapes for ' + accountId);\n        }\n        for (Shape__c s : shapes) {\n            s.Area__c = 3.14159 * s.Radius__c * s.Radius__c; // the area\n        }\n        update shapes;\n        return shapes;\n    }\n}\n"
+    },
+    {
+      "name": "applescript",
+      "aliases": [],
+      "extensions": [
+        ".applescript"
+      ],
+      "package": "github.com/xo/transit/grammars/applescript",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "#!/usr/bin/osascript\n-- Renames the selected files of the Finder.\nproperty prefix : \"photo\"\n\non run\n\tset n to 0\n\ttell application \"Finder\"\n\t\tset theItems to selection as alias list\n\t\trepeat with theItem in theItems\n\t\t\tset n to n + 1\n\t\t\tset name of theItem to my newName(theItem, n)\n\t\tend repeat\n\tend tell\n\tdo shell script \"echo renamed | logger -t rename\"\n\tdisplay notification (n as text) \u0026 \" files\" with title \"Rename\"\nend run\n\non newName(theItem, n)\n\ttry\n\t\tset ext to name extension of (info for theItem)\n\ton error msg\n\t\tlog \"no extension: \" \u0026 msg\n\t\treturn missing value\n\tend try\n\treturn prefix \u0026 \"-\" \u0026 n \u0026 \".\" \u0026 ext\nend newName\n"
     },
     {
       "name": "asciidoc",
@@ -59,12 +125,10 @@
       "name": "asm",
       "aliases": [
         "assembly",
-        "nasm",
-        "gas"
+        "nasm"
       ],
       "extensions": [
         ".asm",
-        ".s",
         ".nasm"
       ],
       "package": "github.com/xo/transit/grammars/asm",
@@ -82,6 +146,22 @@
       "source": "https://github.com/xo/transit",
       "group": "Markup and templates",
       "sample": "---\n// A list of the shapes with an area.\nimport Layout from '../layouts/Layout.astro';\nimport type { Shape } from '../types';\n\ninterface Props { title: string; shapes: Shape[] }\nconst { title, shapes = [] } = Astro.props;\nconst large = shapes.filter((s) =\u003e s.area \u003e 10);\n---\n\n\u003cLayout title={title}\u003e\n  \u003ch1 class:list={[\"title\", { empty: large.length === 0 }]}\u003e{title}\u003c/h1\u003e\n  \u003cul\u003e\n    {large.map((shape) =\u003e (\n      \u003cli id={`shape-${shape.id}`}\u003e{shape.name}: {shape.area.toFixed(2)}\u003c/li\u003e\n    ))}\n  \u003c/ul\u003e\n  \u003c!-- The counter runs in the browser. --\u003e\n  \u003cCounter client:visible count={large.length} /\u003e\n\u003c/Layout\u003e\n\n\u003cstyle lang=\"scss\"\u003e\n  .title { color: red; \u0026.empty { color: gray; } }\n\u003c/style\u003e\n"
+    },
+    {
+      "name": "autohotkey",
+      "aliases": [
+        "autohotkey2",
+        "ahk2"
+      ],
+      "extensions": [
+        ".ahk",
+        ".ahkl",
+        ".ah2"
+      ],
+      "package": "github.com/xo/transit/grammars/autohotkey",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "#Requires AutoHotkey v2.0\n#SingleInstance Force\n\n; Win+N starts Notepad, or activates its window.\n#n::{\n    if WinExist(\"ahk_class Notepad\")\n        WinActivate\n    else\n        Run \"notepad.exe\"\n}\n\n^!t::Send FormatTime(, \"yyyy-MM-dd\")\n\n::btw::by the way\n\n#HotIf WinActive(\"ahk_exe code.exe\")\nF1::ShowTip(\"Lines: \" CountLines(A_Clipboard))\n#HotIf\n\nCountLines(text) {\n    count := 0\n    loop parse text, \"`n\"\n        count += 1\n    return count\n}\n\nShowTip(message, delay := 1500) {\n    ToolTip message\n    SetTimer () =\u003e ToolTip(), -delay\n}\n"
     },
     {
       "name": "awk",
@@ -173,6 +253,19 @@
       "source": "https://github.com/xo/transit",
       "group": "Programming languages",
       "sample": "#include \u003cstdio.h\u003e\n#define MAX 16\n\n/* A point on the plane. */\ntypedef struct {\n\tint x, y;\n} point;\n\nstatic int sum(const point *p, size_t n) {\n\tint total = 0;\n\tfor (size_t i = 0; i \u003c n; i++) {\n\t\ttotal += p[i].x * p[i].y; // area\n\t}\n\treturn total;\n}\n\nint main(void) {\n\tpoint pts[MAX] = {{1, 2}, {3, 4}};\n\tprintf(\"%d\\n\", sum(pts, 2));\n\treturn 0;\n}\n"
+    },
+    {
+      "name": "capnp",
+      "aliases": [
+        "capnproto"
+      ],
+      "extensions": [
+        ".capnp"
+      ],
+      "package": "github.com/xo/transit/grammars/capnp",
+      "source": "https://github.com/xo/transit",
+      "group": "Data and configuration",
+      "sample": "@0xb3f1c2a49d5e6f70;\n\nusing Cxx = import \"/capnp/c++.capnp\";\n$Cxx.namespace(\"shapes\");\n\n# A shape with an area.\nstruct Shape {\n  name @0 :Text;\n  tags @1 :List(Text);\n  kind :union {\n    circle @2 :Float64;  # the radius\n    rect :group {\n      width @3 :Float64 = 1.0;\n      height @4 :Float64 = 1.0;\n    }\n  }\n}\n\nenum Unit { meter @0; inch @1; }\n\ninterface Store {\n  get @0 (name :Text, unit :Unit = meter) -\u003e (shape :Shape);\n  put @1 (shape :Shape) -\u003e stream;\n}\nconst maxShapes :UInt32 = 1024;\n"
     },
     {
       "name": "clickhouse",
@@ -485,7 +578,6 @@
       ],
       "extensions": [
         ".env",
-        ".env",
         ".env.example",
         ".env.local"
       ],
@@ -504,6 +596,17 @@
       "source": "https://github.com/xo/transit",
       "group": "SQL",
       "sample": "-- Read a CSV file and summarize it.\nCREATE TABLE trips AS\n    SELECT * FROM read_csv('trips.csv', header = true);\n\nSELECT\n    date_trunc('month', pickup_at) AS month,\n    count(*) AS trips,\n    round(avg(fare), 2) AS mean_fare\nFROM trips\nWHERE fare \u003e 0\nGROUP BY ALL\nORDER BY month;\n"
+    },
+    {
+      "name": "ebnf",
+      "aliases": [],
+      "extensions": [
+        ".ebnf"
+      ],
+      "package": "github.com/xo/transit/grammars/ebnf",
+      "source": "https://github.com/xo/transit",
+      "group": "Data and configuration",
+      "sample": "(* The language of shapes, in the notation of ISO 14977. *)\nfile    = { shape } ;\nshape   = kind, \"(\", [ number, { \",\", number } ], \")\", \";\" ;\nkind    = \"circle\" | \"rect\" | \"line\" ;\nnumber  = [ \"-\" ], digit, { digit }, [ \".\", 2 * digit ] ;\ndigit   = \"0\" | \"1\" | \"2\" | \"3\" | \"4\"\n        | \"5\" | \"6\" | \"7\" | \"8\" | \"9\" ;\nspace   = ? US-ASCII character 32 ? ;\n\n(* The same names, in the notation of W3C. *)\nShape   ::= Kind '(' (Number (',' Number)*)? ')' ';'\nKind    ::= 'circle' | 'rect' | 'line'\nNumber  ::= '-'? [0-9]+ ('.' [0-9] [0-9])?\nSpace   ::= #x20 | #x9\n"
     },
     {
       "name": "ejs",
@@ -530,7 +633,6 @@
         ".eld",
         ".emacs",
         ".abbrev_defs",
-        ".emacs",
         ".emacs.desktop",
         ".gnus",
         ".spacemacs",
@@ -602,6 +704,17 @@
       "sample": "-module(shapes).\n-export([area/1, main/0]).\n\n%% A shape with an area.\n-record(circle, {radius = 1.0 :: float()}).\n\n-spec area(#circle{}) -\u003e float().\narea(#circle{radius = R}) -\u003e\n    math:pi() * R * R.\n\nmain() -\u003e\n    Shapes = [#circle{radius = 1.5}, #circle{radius = 2.0}],\n    Total = lists:sum([area(S) || S \u003c- Shapes]),\n    io:format(\"total: ~.2f, count: ~p~n\", [Total, length(Shapes)]).\n"
     },
     {
+      "name": "fennel",
+      "aliases": [],
+      "extensions": [
+        ".fnl"
+      ],
+      "package": "github.com/xo/transit/grammars/fennel",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": ";; A small inventory in Fennel.\n(local fennel (require :fennel))\n\n(fn new-inventory [name ?items]\n  \"Returns an inventory with a name and its items.\"\n  {: name :items (or ?items []) :total 0})\n\n(fn add! [inv item ...]\n  (when (not= item nil)\n    (table.insert inv.items item)\n    (set inv.total (+ inv.total item.price))\n    (add! inv ...)))\n\n(let [inv (new-inventory \"shop\")]\n  (add! inv {:name :apple :price 0.5} {:name :pear :price 1.25})\n  (each [i {: name : price} (ipairs inv.items)]\n    (print (string.format \"%d: %s costs %.2f\\n\" i name price)))\n  (match (length inv.items)\n    0 (print \"empty\")\n    n (print (.. \"items: \" n \" total: \" inv.total)))\n  (icollect [_ v (ipairs inv.items)]\n    (if (\u003e v.price 1) v.name)))\n"
+    },
+    {
       "name": "fish",
       "aliases": [],
       "extensions": [
@@ -611,6 +724,23 @@
       "source": "https://github.com/xo/transit",
       "group": "Programming languages",
       "sample": "# Show the size of each file of a folder.\nfunction sizes --argument dir\n    if test -z \"$dir\"\n        set dir .\n    end\n    for f in $dir/*\n        if test -f $f\n            set -l bytes (stat -c %s $f)\n            printf '%8d %s\\n' $bytes (basename $f)\n        else if test -d $f\n            echo \"$f/ is a folder\"\n        end\n    end | sort -n\nend\n\nset -gx PATH $HOME/bin $PATH\nsizes ~/src; and echo done; or echo \"failed: $status\"\n"
+    },
+    {
+      "name": "forth",
+      "aliases": [
+        "gforth"
+      ],
+      "extensions": [
+        ".fth",
+        ".4th",
+        ".forth",
+        ".fr",
+        ".frt"
+      ],
+      "package": "github.com/xo/transit/grammars/forth",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "\\ Prints the greatest common divisor and the first Fibonacci numbers.\n: gcd ( a b -- n )\n  begin dup while tuck mod repeat drop ;\n\nvariable calls\n20 constant limit\n\n: fib ( n -- fib )\n  1 calls +!\n  dup 2 \u003c if drop 1 exit then\n  dup 1- recurse swap 2 - recurse + ;\n\n: .fibs {: n -- :}\n  n 0 ?do\n    i 8 mod 0= if cr then\n    i fib 6 .r\n  loop ;\n\n: main ( -- )\n  .\" gcd: \" 48 36 gcd . cr\n  limit .fibs\n  s\" Calls: \" type calls @ u. [char] ! emit cr ;\n\nmain\n"
     },
     {
       "name": "fortran",
@@ -634,6 +764,19 @@
       "sample": "module shapes\n  implicit none\n  ! A shape with an area.\n  type :: circle\n    real :: radius = 0.0\n  end type circle\ncontains\n  pure function area(c) result(a)\n    type(circle), intent(in) :: c\n    real :: a\n    a = 3.14159 * c%radius**2\n  end function area\nend module shapes\n\nprogram main\n  use shapes\n  type(circle) :: s(2)\n  integer :: i\n  real :: total = 0.0\n  s = [circle(1.5), circle(2.0)]\n  do i = 1, size(s)\n    total = total + area(s(i))\n  end do\n  print '(A, F0.2, A, I0)', 'total: ', total, ', count: ', size(s)\nend program main\n"
     },
     {
+      "name": "freemarker",
+      "aliases": [],
+      "extensions": [
+        ".ftl",
+        ".ftlh",
+        ".ftlx"
+      ],
+      "package": "github.com/xo/transit/grammars/freemarker",
+      "source": "https://github.com/xo/transit",
+      "group": "Markup and templates",
+      "sample": "\u003c#-- The page of the products. --\u003e\n\u003c#ftl output_format=\"HTML\"\u003e\n\u003c#import \"/lib/layout.ftl\" as layout\u003e\n\u003c#assign total = products?size, limit = 10\u003e\n\u003c#macro price value currency=\"EUR\"\u003e\n  \u003cb\u003e${value?string[\"0.00\"]} ${currency}\u003c/b\u003e\n\u003c/#macro\u003e\n\u003c@layout.page title=\"Products of ${shop.name!'our shop'}\"\u003e\n  \u003ch1\u003e${title?cap_first}\u003c/h1\u003e\n  \u003c#if products?? \u0026\u0026 total gt 0\u003e\n    \u003cul\u003e\n    \u003c#list products[0..*limit] as product\u003e\n      \u003cli class=\"${product?item_parity}\"\u003e\n        \u003ca href=\"/p/${product.id?c}\"\u003e${product.name?html}\u003c/a\u003e\n        \u003c@price value=product.price /\u003e\n        \u003c#if product.tags?seq_contains(\"new\")\u003enew\u003c#sep\u003e, \u003c/#sep\u003e\u003c/#if\u003e\n      \u003c/li\u003e\n    \u003c#else\u003e\n      \u003cli\u003eNo products.\u003c/li\u003e\n    \u003c/#list\u003e\n    \u003c/ul\u003e\n  \u003c/#if\u003e\n  \u003cp\u003e${.now?date?iso_utc}\u003c/p\u003e\n\u003c/@layout.page\u003e\n"
+    },
+    {
       "name": "fsharp",
       "aliases": [
         "f#",
@@ -650,6 +793,19 @@
       "source": "https://github.com/xo/transit",
       "group": "Programming languages",
       "sample": "module Shapes\n\nopen System\n\n// A shape with an area.\ntype Shape =\n    | Circle of radius: float\n    | Square of side: float\n\nlet area shape =\n    match shape with\n    | Circle r -\u003e Math.PI * r * r\n    | Square s -\u003e s * s\n\n[\u003cEntryPoint\u003e]\nlet main argv =\n    let shapes = [ Circle 1.5; Square 2.0 ]\n    let total = shapes |\u003e List.sumBy area\n    printfn $\"total: %.2f{total}, count: {List.length shapes}\"\n    0\n"
+    },
+    {
+      "name": "gas",
+      "aliases": [
+        "gnu-asm"
+      ],
+      "extensions": [
+        ".s"
+      ],
+      "package": "github.com/xo/transit/grammars/gas",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "# Writes a message with a system call of Linux on x86-64.\n        .equ    SYS_WRITE, 1\n        .equ    STDOUT, 1\n\n        .section .rodata\nmsg:    .ascii  \"Hello, world!\\n\"\n        .set    len, . - msg\n\n        .text\n        .globl  _start\n        .type   _start, @function\n_start:\n        movq    $SYS_WRITE, %rax\n        movq    $STDOUT, %rdi\n        leaq    msg(%rip), %rsi         # the address of the message\n        movq    $len, %rdx\n        syscall\n        testq   %rax, %rax\n        js      1f\n        xorl    %edi, %edi\n        jmp     2f\n1:      movl    $1, %edi                # the call failed\n2:      movl    $60, %eax\n        syscall\n        .size   _start, .-_start\n"
     },
     {
       "name": "gdscript",
@@ -778,6 +934,23 @@
       "sample": "// Package shapes measures shapes.\npackage shapes\n\nimport (\n\t\"fmt\"\n\t\"math\"\n)\n\n// Circle is a circle with a radius.\ntype Circle struct {\n\tRadius float64 `json:\"radius\"`\n}\n\n// Area returns the area of c.\nfunc (c Circle) Area() float64 {\n\treturn math.Pi * c.Radius * c.Radius\n}\n\nfunc Describe(shapes ...interface{ Area() float64 }) string {\n\tvar total float64\n\tfor i, s := range shapes {\n\t\ttotal += s.Area()\n\t\t_ = i\n\t}\n\treturn fmt.Sprintf(\"total: %.2f, ok=%t\", total, true)\n}\n"
     },
     {
+      "name": "gotemplate",
+      "aliases": [
+        "go-text-template",
+        "go-html-template"
+      ],
+      "extensions": [
+        ".gotmpl",
+        ".tmpl",
+        ".gohtml",
+        "_helpers.tpl"
+      ],
+      "package": "github.com/xo/transit/grammars/gotemplate",
+      "source": "https://github.com/xo/transit",
+      "group": "Markup and templates",
+      "sample": "{{/* The page of a list of products. */}}\n{{ define \"content\" }}\n\u003ch1 class=\"title\"\u003e{{ .Title | printf \"%s: products\" }}\u003c/h1\u003e\n{{- $total := len .Products }}\n{{ if and .User (gt $total 0) }}\n  \u003cul\u003e\n  {{ range $i, $p := .Products }}\n    \u003cli id=\"p-{{ $i }}\"{{ if $p.OnSale }} class=\"sale\"{{ end }}\u003e\n      \u003ca href=\"/products/{{ $p.ID }}\"\u003e{{ $p.Name }}\u003c/a\u003e\n      {{ with $p.Price }}\u003cb\u003e{{ printf \"%.2f\" . }}\u003c/b\u003e{{ end }}\n    \u003c/li\u003e\n  {{ else }}\n    \u003cli\u003eNo products.\u003c/li\u003e\n  {{ end }}\n  \u003c/ul\u003e\n{{ else if eq $.Mode \"guest\" }}\n  \u003cp\u003eLog in to see {{ $total }} products.\u003c/p\u003e\n{{ end }}\n{{ template \"footer\" . }}\n{{- end }}\n"
+    },
+    {
       "name": "graphql",
       "aliases": [
         "gql",
@@ -812,6 +985,21 @@
       "sample": "package shapes\n\n// A shape with an area.\nclass Circle {\n    double radius = 1.0\n\n    double area() {\n        Math.PI * radius * radius\n    }\n}\n\ndef shapes = [new Circle(radius: 1.5), new Circle(radius: 2)]\ndef total = shapes.sum { it.area() }\nprintln \"total: ${String.format('%.2f', total)}, count: ${shapes.size()}\"\n"
     },
     {
+      "name": "hack",
+      "aliases": [
+        "hhvm",
+        "hacklang"
+      ],
+      "extensions": [
+        ".hack",
+        ".hhi"
+      ],
+      "package": "github.com/xo/transit/grammars/hack",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "\u003c?hh\nnamespace App\\Users;\n\nuse namespace HH\\Lib\\{C, Vec};\n\nfinal class UserStore {\n  private dict\u003cint, string\u003e $names = dict[1 =\u003e 'Ann', 2 =\u003e 'Bo'];\n\n  // Reads one name.\n  \u003c\u003c__Memoize\u003e\u003e\n  public async function genName(int $id): Awaitable\u003c?string\u003e {\n    return $this-\u003enames[$id] ?? null;\n  }\n\n  public function render(): :xhp:html:element {\n    $items = Vec\\map($this-\u003enames, $name ==\u003e \u003cli\u003e{$name}\u003c/li\u003e);\n    return \u003cul class=\"users\"\u003e{$items}\u003c/ul\u003e;\n  }\n}\n\n\u003c\u003c__EntryPoint\u003e\u003e\nasync function main(): Awaitable\u003cvoid\u003e {\n  $name = await (new UserStore())-\u003egenName(1);\n  echo \"Hello, {$name}!\\n\";\n}\n"
+    },
+    {
       "name": "haml",
       "aliases": [],
       "extensions": [
@@ -837,6 +1025,17 @@
       "source": "https://github.com/xo/transit",
       "group": "Markup and templates",
       "sample": "{{!-- A list of the people of a team. --}}\n\u003cdiv class=\"team\"\u003e\n  \u003ch1\u003e{{title}}\u003c/h1\u003e\n  {{#if people}}\n    \u003cul\u003e\n    {{#each people as |person index|}}\n      \u003cli class=\"{{#if person.active}}active{{/if}}\"\u003e\n        {{index}}: {{person.firstName}} {{person.lastName}}\n        {{{person.bio}}}\n        {{link \"Profile\" href=(concat \"/people/\" person.id)}}\n      \u003c/li\u003e\n    {{/each}}\n    \u003c/ul\u003e\n  {{else}}\n    {{\u003e empty-list reason=\"No people.\"}}\n  {{/if}}\n\u003c/div\u003e\n"
+    },
+    {
+      "name": "hare",
+      "aliases": [],
+      "extensions": [
+        ".ha"
+      ],
+      "package": "github.com/xo/transit/grammars/hare",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "use fmt;\nuse io;\nuse os;\n\ntype point = struct {\n\tx: int,\n\ty: int,\n};\n\ntype overflow = !void;\n\n// Adds two points.\nexport fn add(a: point, b: *point) (point | overflow) = {\n\tif (a.x \u003e 0x7fff) {\n\t\treturn overflow;\n\t};\n\treturn point { x = a.x + b.x, y = a.y + b.y };\n};\n\nexport fn main() void = {\n\tconst p = add(point { x = 1, ... }, \u0026point { x = 2, y = 3 })!;\n\tfor (let i = 0z; i \u003c len(os::args); i += 1) {\n\t\tfmt::printfln(\"{}: {}\", i, os::args[i])!;\n\t};\n};\n"
     },
     {
       "name": "haskell",
@@ -883,6 +1082,19 @@
       "source": "https://github.com/xo/transit",
       "group": "Data and configuration",
       "sample": "# A bucket for the shapes.\nvariable \"region\" {\n  type    = string\n  default = \"us-east-1\"\n}\n\nresource \"aws_s3_bucket\" \"shapes\" {\n  bucket = \"shapes-${var.region}\"\n  tags = {\n    Name  = \"shapes\"\n    Count = length(var.names)\n  }\n}\n\noutput \"arns\" {\n  value = [for b in aws_s3_bucket.shapes[*] : b.arn if b.bucket != \"\"]\n}\n"
+    },
+    {
+      "name": "heex",
+      "aliases": [],
+      "extensions": [
+        ".heex",
+        ".eex",
+        ".leex"
+      ],
+      "package": "github.com/xo/transit/grammars/heex",
+      "source": "https://github.com/xo/transit",
+      "group": "Markup and templates",
+      "sample": "\u003c%!-- The page of the products. --%\u003e\n\u003cLayouts.app flash={@flash} current_scope={@current_scope}\u003e\n  \u003c.header\u003e\n    {gettext(\"Products\")} \u003cspan class=\"count\"\u003e({length(@products)})\u003c/span\u003e\n    \u003c:actions\u003e\n      \u003c.button :if={@admin?} phx-click={JS.push(\"new\", value: %{kind: \"book\"})}\u003e\n        New product\n      \u003c/.button\u003e\n    \u003c/:actions\u003e\n  \u003c/.header\u003e\n\n  \u003c.table id=\"products\" rows={@products} row_click={\u0026JS.navigate(~p\"/products/#{\u00261}\")}\u003e\n    \u003c:col :let={product} label=\"Name\"\u003e{product.name}\u003c/:col\u003e\n    \u003c:col :let={product} label=\"Price\"\u003e{Number.to_currency(product.price)}\u003c/:col\u003e\n  \u003c/.table\u003e\n\n  \u003c%= if @products == [] do %\u003e\n    \u003cp class=\"empty\"\u003eThere are no products.\u003c/p\u003e\n  \u003c% end %\u003e\n\n  \u003c.form for={@form} id=\"search\" phx-change=\"search\" {@rest}\u003e\n    \u003c.input field={@form[:query]} type=\"text\" placeholder=\"Search \u0026hellip;\" /\u003e\n  \u003c/.form\u003e\n\u003c/Layouts.app\u003e\n"
     },
     {
       "name": "hlsl",
@@ -932,6 +1144,19 @@
       "source": "https://github.com/xo/transit",
       "group": "Data and configuration",
       "sample": "### Measure a shape.\nPOST https://shapes.example.com/api/measure?unit=cm HTTP/1.1\nContent-Type: application/json\nAuthorization: Bearer {{token}}\n\n{\"name\": \"circle\", \"radius\": 1.5}\n\n###\nHTTP/1.1 200 OK\nContent-Type: application/json\n\n{\"name\": \"circle\", \"area\": 7.07}\n"
+    },
+    {
+      "name": "idris",
+      "aliases": [
+        "idris2"
+      ],
+      "extensions": [
+        ".idr"
+      ],
+      "package": "github.com/xo/transit/grammars/idris",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "module Main\n\nimport Data.Vect\n\n%default total\n\n||| Add two vectors of the same length.\naddVect : Num a =\u003e Vect n a -\u003e Vect n a -\u003e Vect n a\naddVect []        []        = []\naddVect (x :: xs) (y :: ys) = x + y :: addVect xs ys\n\nrecord Point where\n  constructor MkPoint\n  x, y : Double\n\nnorm : Point -\u003e Double\nnorm p = sqrt (p.x * p.x + p.y * p.y)\n\nmain : IO ()\nmain = do\n  let v = addVect [1, 2, 3] [4, 5, 6]\n  putStrLn \"sum: \\{show v}, norm: \\{show (norm (MkPoint 3.0 4.0))}\"\n"
     },
     {
       "name": "ini",
@@ -1005,6 +1230,17 @@
       "sample": "{% extends \"base.html\" %}\n\n{# A list of the users that are active. #}\n{% block content %}\n  \u003ch1\u003e{{ title|upper }}\u003c/h1\u003e\n  \u003cul\u003e\n  {%- for user in users if user.active %}\n    \u003cli class=\"{{ loop.cycle('odd', 'even') }}\"\u003e\n      {{ user.name|default(\"anonymous\")|e }} ({{ user.posts|length }})\n    \u003c/li\u003e\n  {%- else %}\n    \u003cli\u003eNo users.\u003c/li\u003e\n  {%- endfor %}\n  \u003c/ul\u003e\n  {% if page is defined and page \u003e 1 %}\n    \u003ca href=\"?page={{ page - 1 }}\"\u003eBack\u003c/a\u003e\n  {% endif %}\n{% endblock %}\n"
     },
     {
+      "name": "jq",
+      "aliases": [],
+      "extensions": [
+        ".jq"
+      ],
+      "package": "github.com/xo/transit/grammars/jq",
+      "source": "https://github.com/xo/transit",
+      "group": "Other query languages",
+      "sample": "# The area of each shape, by kind.\nimport \"lib/geometry\" as geo;\n\ndef round2: . * 100 | round / 100;\n\ndef area($pi):\n  if .kind == \"circle\" then $pi * .radius * .radius\n  elif .kind == \"rect\" then .width * .height\n  else error(\"unknown kind: \\(.kind)\")\n  end;\n\n[.shapes[] | select(.hidden | not)]\n| group_by(.kind)\n| map({\n    kind: .[0].kind,\n    count: length,\n    \"total area\": (map(area(3.14159)) | add | round2),\n    names: ([.[].name // \"none\" | ascii_upcase] | join(\", \"))\n  })\n| sort_by(-.count)\n| reduce .[] as $row ({}; .[$row.kind] = $row)\n"
+    },
+    {
       "name": "json",
       "aliases": [
         "jsonc",
@@ -1039,6 +1275,22 @@
       "source": "https://github.com/xo/transit",
       "group": "Data and configuration",
       "sample": "// A deployment of a web service.\nlocal replicas = 3;\nlocal labels(name) = { app: name, tier: 'web' };\n\n{\n  apiVersion: 'apps/v1',\n  kind: 'Deployment',\n  metadata: {\n    name: 'web',\n    labels: labels('web'),\n  },\n  spec: {\n    replicas: replicas,\n    template+: {\n      containers: [\n        { name: c, image: 'nginx:%s' % std.extVar('tag') }\n        for c in ['web', 'proxy']\n      ],\n    },\n  },\n  hidden:: if replicas \u003e 1 then 'many' else 'one',\n}\n"
+    },
+    {
+      "name": "jsp",
+      "aliases": [
+        "jspf"
+      ],
+      "extensions": [
+        ".jsp",
+        ".jspf",
+        ".tag",
+        ".tagf"
+      ],
+      "package": "github.com/xo/transit/grammars/jsp",
+      "source": "https://github.com/xo/transit",
+      "group": "Markup and templates",
+      "sample": "\u003c%-- The page of the products. --%\u003e\n\u003c%@ page contentType=\"text/html;charset=UTF-8\" import=\"java.util.List\" %\u003e\n\u003c%@ taglib prefix=\"c\" uri=\"jakarta.tags.core\" %\u003e\n\u003c%@ taglib prefix=\"fn\" uri=\"jakarta.tags.functions\" %\u003e\n\u003c%! private static final int LIMIT = 10; %\u003e\n\u003chtml\u003e\n\u003cbody\u003e\n  \u003ch1\u003e${fn:escapeXml(title)}\u003c/h1\u003e\n  \u003cc:if test=\"${not empty products and fn:length(products) gt 0}\"\u003e\n    \u003cul\u003e\n    \u003cc:forEach var=\"p\" items=\"${products}\" varStatus=\"s\"\u003e\n      \u003cli class=\"${s.index % 2 == 0 ? 'even' : 'odd'}\"\u003e${p.name}: ${p.price}\u003c/li\u003e\n    \u003c/c:forEach\u003e\n    \u003c/ul\u003e\n  \u003c/c:if\u003e\n  \u003c%\n    List\u003cString\u003e tags = (List\u003cString\u003e) request.getAttribute(\"tags\");\n    for (int i = 0; i \u003c Math.min(tags.size(), LIMIT); i++) {\n  %\u003e\n    \u003cspan\u003e\u003c%= tags.get(i) %\u003e\u003c/span\u003e\n  \u003c% } %\u003e\n  \u003cjsp:include page=\"footer.jsp\" /\u003e\n\u003c/body\u003e\n\u003c/html\u003e\n"
     },
     {
       "name": "julia",
@@ -1097,6 +1349,19 @@
       "sample": "package shapes\n\nimport kotlin.math.PI\n\n// A shape with an area.\nsealed interface Shape {\n    fun area(): Double\n}\n\ndata class Circle(val radius: Double = 1.0) : Shape {\n    override fun area(): Double = PI * radius * radius\n}\n\nfun main() {\n    val shapes = listOf(Circle(1.5), Circle(2.0))\n    val total = shapes.sumOf { it.area() }\n    println(\"total: ${\"%.2f\".format(total)}, count: ${shapes.size}\")\n}\n"
     },
     {
+      "name": "lean",
+      "aliases": [
+        "lean3"
+      ],
+      "extensions": [
+        ".lean"
+      ],
+      "package": "github.com/xo/transit/grammars/lean",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "import Mathlib.Data.Nat.Basic\n\n/-- A binary tree with a value in each node. -/\ninductive Tree (α : Type) where\n  | leaf : Tree α\n  | node (left : Tree α) (value : α) (right : Tree α)\n\nnamespace Tree\n\ndef size {α : Type} : Tree α → Nat\n  | leaf =\u003e 0\n  | node l _ r =\u003e l.size + 1 + r.size\n\n@[simp] theorem size_leaf {α : Type} : (leaf : Tree α).size = 0 := rfl\n\ntheorem size_pos (l r : Tree Nat) (x : Nat) : 0 \u003c (node l x r).size := by\n  simp [size]\n  omega\n\nend Tree\n\n#eval s!\"size: {(Tree.node .leaf 1 .leaf).size}\"\n"
+    },
+    {
       "name": "less",
       "aliases": [
         "less-css"
@@ -1110,6 +1375,20 @@
       "sample": "// The colors of the shapes.\n@primary: #3366cc;\n@radius: 4px;\n\n.rounded(@r: @radius) {\n  border-radius: @r;\n}\n\n.shape {\n  color: darken(@primary, 10%);\n  .rounded(8px);\n\n  \u0026:hover {\n    color: @primary;\n  }\n}\n"
     },
     {
+      "name": "linkerscript",
+      "aliases": [],
+      "extensions": [
+        ".ld",
+        ".lds",
+        ".lds.s",
+        "ld.script"
+      ],
+      "package": "github.com/xo/transit/grammars/linkerscript",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "/* The memory of a small microcontroller. */\nENTRY(Reset_Handler)\n\nMEMORY\n{\n    FLASH (rx)  : ORIGIN = 0x08000000, LENGTH = 256K\n    RAM   (rwx) : ORIGIN = 0x20000000, LENGTH = 64K\n}\n\n_estack = ORIGIN(RAM) + LENGTH(RAM);\n\nSECTIONS\n{\n    .text : ALIGN(4)\n    {\n        KEEP(*(.isr_vector))\n        *(.text .text.*)\n        *(.rodata .rodata.*)\n        _etext = .;\n    } \u003e FLASH\n\n    .data : { *(.data .data.*) } \u003e RAM AT \u003e FLASH\n\n    /DISCARD/ : { *(.comment) }\n}\n"
+    },
+    {
       "name": "liquid",
       "aliases": [],
       "extensions": [
@@ -1121,6 +1400,19 @@
       "sample": "{% comment %}A list of the products of a collection.{% endcomment %}\n{% assign sale = collection.products | where: \"available\", true %}\n\u003ch1\u003e{{ collection.title | upcase }}\u003c/h1\u003e\n\u003cul\u003e\n{%- for product in sale limit: 4 %}\n  \u003cli class=\"{% cycle 'odd', 'even' %}\"\u003e\n    \u003ca href=\"{{ product.url }}\"\u003e{{ product.title | escape }}\u003c/a\u003e\n    {% if product.price \u003e 1000 and product.tags contains \"sale\" %}\n      \u003cspan\u003e{{ product.price | money }}\u003c/span\u003e\n    {% else %}\n      {{ product.price | default: 0 | money }}\n    {% endif %}\n  \u003c/li\u003e\n{%- else %}\n  \u003cli\u003eNo products.\u003c/li\u003e\n{%- endfor %}\n\u003c/ul\u003e\n{% render \"footer\", year: \"now\" | date: \"%Y\" %}\n"
     },
     {
+      "name": "llvm",
+      "aliases": [
+        "llvm-ir"
+      ],
+      "extensions": [
+        ".ll"
+      ],
+      "package": "github.com/xo/transit/grammars/llvm",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "; The sum of the numbers from 1 to %n.\ntarget triple = \"x86_64-unknown-linux-gnu\"\n\n@.fmt = private unnamed_addr constant [4 x i8] c\"%d\\0A\\00\", align 1\n\ndeclare i32 @printf(ptr noundef, ...)\n\ndefine i32 @sum(i32 noundef %n) #0 {\nentry:\n  %empty = icmp slt i32 %n, 1\n  br i1 %empty, label %exit, label %loop\n\nloop:\n  %i = phi i32 [ 1, %entry ], [ %next, %loop ]\n  %sum = phi i32 [ 0, %entry ], [ %total, %loop ]\n  %total = add nsw i32 %sum, %i\n  %next = add nuw nsw i32 %i, 1\n  %done = icmp eq i32 %i, %n\n  br i1 %done, label %exit, label %loop\n\nexit:\n  %result = phi i32 [ 0, %entry ], [ %total, %loop ]\n  %unused = call i32 (ptr, ...) @printf(ptr @.fmt, i32 %result)\n  ret i32 %result\n}\n"
+    },
+    {
       "name": "lua",
       "aliases": [],
       "extensions": [
@@ -1130,6 +1422,17 @@
       "source": "https://github.com/xo/transit",
       "group": "Programming languages",
       "sample": "-- A shape with an area.\nlocal Circle = {}\nCircle.__index = Circle\n\nfunction Circle.new(radius)\n  return setmetatable({ radius = radius or 1 }, Circle)\nend\n\nfunction Circle:area()\n  return math.pi * self.radius ^ 2\nend\n\nlocal shapes = { Circle.new(1.5), Circle.new(2) }\nlocal total = 0\nfor _, s in ipairs(shapes) do\n  total = total + s:area()\nend\nprint(string.format(\"total: %.2f, count: %d\", total, #shapes))\n"
+    },
+    {
+      "name": "luau",
+      "aliases": [],
+      "extensions": [
+        ".luau"
+      ],
+      "package": "github.com/xo/transit/grammars/luau",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "--!strict\nlocal Players = game:GetService(\"Players\")\n\nexport type Score = {\n    name: string,\n    points: number,\n    tags: { string }?,\n}\n\nlocal scores: { [number]: Score } = {}\n\n-- Adds points to the score of a player.\nlocal function award(player: Player, points: number): number\n    local score = scores[player.UserId] or { name = player.Name, points = 0 }\n    score.points += points\n    scores[player.UserId] = score\n    print(`{player.Name} has {score.points} points`)\n    return if score.points \u003e 100 then 100 else score.points\nend\n\nPlayers.PlayerAdded:Connect(function(player: Player)\n    award(player, 10)\nend)\n"
     },
     {
       "name": "makefile",
@@ -1227,6 +1530,18 @@
       "source": "https://github.com/xo/transit",
       "group": "Programming languages",
       "sample": "#include \u003cmetal_stdlib\u003e\nusing namespace metal;\n\nstruct VertexOut {\n    float4 position [[position]];\n    float2 uv;\n};\n\n// Draws a quad from four corners.\nvertex VertexOut quad_vertex(uint id [[vertex_id]],\n                             constant float2 *corners [[buffer(0)]])\n{\n    VertexOut out;\n    out.position = float4(corners[id], 0.0, 1.0);\n    out.uv = corners[id] * 0.5 + 0.5;\n    return out;\n}\n\nfragment half4 quad_fragment(VertexOut in [[stage_in]],\n                             texture2d\u003chalf\u003e image [[texture(0)]])\n{\n    constexpr sampler s(filter::linear, address::clamp_to_edge);\n    return image.sample(s, in.uv);\n}\n"
+    },
+    {
+      "name": "mojo",
+      "aliases": [],
+      "extensions": [
+        ".mojo",
+        ".🔥"
+      ],
+      "package": "github.com/xo/transit/grammars/mojo",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "from std.collections import List\n\ntrait Shape:\n    fn area(self) -\u003e Float64: ...\n\n@fieldwise_init\nstruct Rect(Copyable, Shape):\n    \"\"\"A rectangle with two sides.\"\"\"\n    var width: Float64\n    var height: Float64\n\n    fn area(self) -\u003e Float64:\n        return self.width * self.height\n\n    fn scale(mut self, factor: Float64):\n        self.width *= factor\n\ndef total[T: Shape, //](shapes: List[T]) raises -\u003e Float64:\n    var sum = 0.0\n    for shape in shapes:\n        sum += shape.area()  # Adds one area.\n    return sum\n\ndef main() raises:\n    var shapes = [Rect(2.0, 3.5), Rect(1, 4)]\n    print(\"total:\", total(shapes))\n"
     },
     {
       "name": "mustache",
@@ -1381,6 +1696,31 @@
       "sample": "package main\n\nimport \"core:fmt\"\n\nShape :: union { Circle, Square }\nCircle :: struct { radius: f32 }\nSquare :: struct { side: f32 }\n\n// area returns the area of a shape.\narea :: proc(shape: Shape) -\u003e (result: f32) {\n\tswitch s in shape {\n\tcase Circle: result = 3.14159 * s.radius * s.radius\n\tcase Square: result = s.side * s.side\n\t}\n\treturn\n}\n\nmain :: proc() {\n\tshapes := [?]Shape{Circle{radius = 1.5}, Square{side = 2}}\n\tfor shape, i in shapes {\n\t\tfmt.printfln(\"%d: %.2f\", i, area(shape))\n\t}\n}\n"
     },
     {
+      "name": "opencl",
+      "aliases": [
+        "opencl-c"
+      ],
+      "extensions": [
+        ".opencl",
+        ".clcpp"
+      ],
+      "package": "github.com/xo/transit/grammars/opencl",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "#pragma OPENCL EXTENSION cl_khr_fp64 : enable\n#define RADIUS 2\n\n__constant sampler_t smp = CLK_NORMALIZED_COORDS_FALSE | CLK_FILTER_NEAREST;\n\n// Blurs an image with the mean of the pixels around each pixel.\n__kernel __attribute__((reqd_work_group_size(8, 8, 1)))\nvoid blur(__read_only image2d_t src, __write_only image2d_t dst) {\n    const int2 pos = (int2)(get_global_id(0), get_global_id(1));\n    float4 sum = (float4)(0.0f);\n    int count = 0;\n\n    for (int y = -RADIUS; y \u003c= RADIUS; y++) {\n        for (int x = -RADIUS; x \u003c= RADIUS; x++) {\n            sum += read_imagef(src, smp, pos + (int2)(x, y));\n            count++;\n        }\n    }\n\n    sum.xyz /= (float)count;\n    write_imagef(dst, pos, sum);\n}\n"
+    },
+    {
+      "name": "openscad",
+      "aliases": [],
+      "extensions": [
+        ".scad"
+      ],
+      "package": "github.com/xo/transit/grammars/openscad",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "// A box with a lid and rounded corners.\nuse \u003cMCAD/boxes.scad\u003e\n\nsize = [60, 40, 20];  // [10:100]\nwall = 2;\n$fn = 48;\n\nfunction inner(v, t) = [for (x = v) x - 2 * t];\n\nmodule rounded(size, r = 3) {\n    linear_extrude(height = size.z)\n        offset(r = r)\n            square([size.x - 2 * r, size.y - 2 * r], center = true);\n}\n\ndifference() {\n    rounded(size);\n    translate([0, 0, wall])\n        rounded(inner(size, wall));\n    #cylinder(h = wall * 3, d = 5, center = true);\n}\n\nif (wall \u003c 1) {\n    echo(\"The wall is thin:\", wall);\n}\n"
+    },
+    {
       "name": "oracle",
       "aliases": [
         "plsql",
@@ -1488,6 +1828,31 @@
       "source": "https://github.com/xo/transit",
       "group": "SQL",
       "sample": "DECLARE\n  total numeric := 0;\n  r record;\nBEGIN\n  FOR r IN SELECT amount FROM payments WHERE customer_id = $1 LOOP\n    total := total + r.amount;\n  END LOOP;\n  IF total \u003e 1000 THEN\n    RAISE NOTICE 'big spender: %', $1;\n  END IF;\n  RETURN total;\nEND;\n"
+    },
+    {
+      "name": "po",
+      "aliases": [
+        "gettext"
+      ],
+      "extensions": [
+        ".po",
+        ".pot"
+      ],
+      "package": "github.com/xo/transit/grammars/po",
+      "source": "https://github.com/xo/transit",
+      "group": "Data and configuration",
+      "sample": "# French translations for the package files.\nmsgid \"\"\nmsgstr \"\"\n\"Project-Id-Version: files 1.4\\n\"\n\"Language: fr\\n\"\n\"Content-Type: text/plain; charset=UTF-8\\n\"\n\"Plural-Forms: nplurals=2; plural=(n \u003e 1);\\n\"\n\n#. The title of the main window.\n#: src/window.c:42\nmsgctxt \"title\"\nmsgid \"Open a file\"\nmsgstr \"Ouvrir un fichier\"\n\n#: src/copy.c:108 src/move.c:77\n#, fuzzy, c-format\n#| msgid \"%d file was copied\"\nmsgid \"%d file copied to %s\\n\"\nmsgid_plural \"%d files copied to %s\\n\"\nmsgstr[0] \"%d fichier copié vers %s\\n\"\nmsgstr[1] \"%d fichiers copiés vers %s\\n\"\n\n#~ msgid \"Close\"\n#~ msgstr \"Fermer\"\n"
+    },
+    {
+      "name": "pod",
+      "aliases": [],
+      "extensions": [
+        ".pod"
+      ],
+      "package": "github.com/xo/transit/grammars/pod",
+      "source": "https://github.com/xo/transit",
+      "group": "Markup and templates",
+      "sample": "=head1 NAME\n\nText::Trim - remove white space from strings\n\n=head1 SYNOPSIS\n\n  use Text::Trim qw(trim);\n  my $name = trim(\"  Ann \");\n\n=head2 trim($text)\n\nReturns B\u003ca copy\u003e of I\u003c$text\u003e. See L\u003cperlfunc/chomp\u003e and\nL\u003cthe home page|https://example.com/trim\u003e.\n\n=over 4\n\n=item * It is safe when C\u003c\u003c $text-\u003eisa('Text') \u003e\u003e is true.\n\n=item * It reads the file F\u003c/etc/trim.conf\u003e.\n\n=back\n\n=cut\n\nsub trim { my $s = shift; $s =~ s/^\\s+|\\s+$//g; return $s }\n"
     },
     {
       "name": "postgres",
@@ -1723,6 +2088,44 @@
       "sample": "type status = Loading | Failed(string) | Ready({name: string, age?: int})\n\nlet describe = status =\u003e\n  switch status {\n  | Loading =\u003e \"Loading...\"\n  | Failed(message) =\u003e `Error: ${message}`\n  | Ready({name, age: ?Some(age)}) if age \u003e 17 =\u003e name ++ \" is an adult\"\n  | Ready({name}) =\u003e name\n  }\n\n// A button that counts its clicks.\nmodule Counter = {\n  @react.component\n  let make = (~label: string, ~start: int=0) =\u003e {\n    let (count, setCount) = React.useState(() =\u003e start)\n\n    \u003cbutton className=\"counter\" onClick={_ =\u003e setCount(n =\u003e n + 1)}\u003e\n      {`${label}: ${count-\u003eInt.toString}`-\u003eReact.string}\n    \u003c/button\u003e\n  }\n}\n"
     },
     {
+      "name": "rocq",
+      "aliases": [],
+      "extensions": [
+        ".coq"
+      ],
+      "package": "github.com/xo/transit/grammars/rocq",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "From Coq Require Import List Arith.\nImport ListNotations.\n\n(** The sum of a list of numbers. *)\nFixpoint sum (l : list nat) : nat :=\n  match l with\n  | [] =\u003e 0\n  | x :: xs =\u003e x + sum xs\n  end.\n\nLemma sum_app : forall l1 l2 : list nat,\n  sum (l1 ++ l2) = sum l1 + sum l2.\nProof.\n  intros l1 l2. induction l1 as [| x xs IH]; simpl.\n  - reflexivity.\n  - rewrite IH. apply Nat.add_assoc.\nQed.\n\nCompute sum [1; 2; 3].\n"
+    },
+    {
+      "name": "roff",
+      "aliases": [],
+      "extensions": [
+        ".roff",
+        ".man",
+        ".mdoc",
+        ".tmac",
+        ".1",
+        ".2",
+        ".3",
+        ".4",
+        ".5",
+        ".6",
+        ".7",
+        ".8",
+        ".9",
+        ".1m",
+        ".1x",
+        ".3pm",
+        ".3x"
+      ],
+      "package": "github.com/xo/transit/grammars/roff",
+      "source": "https://github.com/xo/transit",
+      "group": "Markup and templates",
+      "sample": ".\\\" The manual page of the command copy.\n.TH COPY 1 \"May 2024\" \"files 1.4\" \"User Commands\"\n.SH NAME\ncopy \\- copy a file\n.SH SYNOPSIS\n.B copy\n[\\fB\\-v\\fR] [\\fB\\-o\\fR \\fIdirectory\\fR]\n.IR source ...\n.SH DESCRIPTION\nThe command\n.B copy\nwrites each \\fIsource\\fR to the directory \\(lqout\\(rq.\n.if n .ad l\n.TP\n.BR \\-v \", \" \\-\\-verbose\nPrint the name of each file.\n.TP\n.BI \\-o \" directory\"\nWrite the files to\n.IR directory .\n.SH \"SEE ALSO\"\n.BR cp (1),\n.UR https://example.com/files\nthe home page\n.UE\n"
+    },
+    {
       "name": "rst",
       "aliases": [
         "restructuredtext"
@@ -1769,6 +2172,17 @@
       "source": "https://github.com/xo/transit",
       "group": "Programming languages",
       "sample": "use std::fmt;\n\n/// A circle with a radius.\n#[derive(Debug, Clone, Copy)]\npub struct Circle {\n    radius: f64,\n}\n\nimpl Circle {\n    pub const fn new(radius: f64) -\u003e Self {\n        Self { radius }\n    }\n}\n\nimpl fmt::Display for Circle {\n    fn fmt(\u0026self, f: \u0026mut fmt::Formatter\u003c'_\u003e) -\u003e fmt::Result {\n        write!(f, \"circle({})\", self.radius)\n    }\n}\n\npub fn total\u003c'a\u003e(shapes: impl Iterator\u003cItem = \u0026'a Circle\u003e) -\u003e f64 {\n    // Sum the areas.\n    shapes.map(|c| std::f64::consts::PI * c.radius.powi(2)).sum()\n}\n"
+    },
+    {
+      "name": "sas",
+      "aliases": [],
+      "extensions": [
+        ".sas"
+      ],
+      "package": "github.com/xo/transit/grammars/sas",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "/* Report the sales of one year. */\n%let year = 2024;\n\ndata work.sales;\n  infile \"sales.csv\" dlm=',' firstobs=2;\n  input region $ sold date9. amount;\n  format sold yymmdd10. amount dollar12.2;\n  if year(sold) = \u0026year and amount \u003e 0 then output;\nrun;\n\n* Sum the sales by region;\nproc sql;\n  create table totals as\n    select region, sum(amount) as total\n    from work.sales\n    group by region\n    order by total desc;\nquit;\n\n%macro show(ds, n=10);\n  title \"Top \u0026n of \u0026ds\";\n  proc print data=\u0026ds(obs=\u0026n) noobs;\n  run;\n%mend show;\n\n%show(totals, n=5)\n"
     },
     {
       "name": "sass",
@@ -1882,6 +2296,19 @@
       "sample": "doctype html\nhtml lang=\"en\"\n  head\n    title = @title\n    scss:\n      .price { \u0026:hover { color: red; } }\n  body\n    / A list of the products that are on sale.\n    h1#title Sale of #{Date.today.year}\n    - if @products.any?\n      ul.products data-count=@products.size\n        - @products.each do |product|\n          li.product: a href=product_path(product) = product.name\n          span.price title=\"Price\" = number_to_currency(product.price)\n    - else\n      p No products.\n    javascript:\n      document.title = \"Sale\";\n"
     },
     {
+      "name": "smalltalk",
+      "aliases": [
+        "pharo"
+      ],
+      "extensions": [
+        ".st"
+      ],
+      "package": "github.com/xo/transit/grammars/smalltalk",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "\"A bank account in the chunk format.\"\nObject subclass: #Account\n\tinstanceVariableNames: 'balance owner'\n\tclassVariableNames: ''\n\tpackage: 'Bank'!\n\n!Account methodsFor: 'transactions'!\ndeposit: anAmount\n\t\"Adds an amount to the balance.\"\n\tanAmount \u003c= 0 ifTrue: [^self error: 'It''s not a deposit'].\n\tbalance := balance + anAmount! !\n\n| account total |\naccount := Account new.\naccount deposit: 100; deposit: 16rFF.\ntotal := #(1 2.5 3) inject: 0 into: [:sum :each | sum + each].\n(1 to: 3) do: [:i | Transcript show: i printString; cr].\n[account deposit: -1]\n\ton: Error\n\tdo: [:e | Transcript show: e messageText; tab; show: #failed].\nTranscript show: 'Total: ' , total printString , ' ', $! asString!\n"
+    },
+    {
       "name": "smarty",
       "aliases": [],
       "extensions": [
@@ -1958,6 +2385,19 @@
       "source": "https://github.com/xo/transit",
       "group": "SQL",
       "sample": "-- Orders of a customer, with a running total.\nCREATE OR ALTER PROCEDURE dbo.CustomerOrders\n    @CustomerId INT\nAS\nBEGIN\n    SET NOCOUNT ON;\n    SELECT TOP (10) o.OrderId, o.Total,\n           SUM(o.Total) OVER (ORDER BY o.OrderDate) AS RunningTotal\n      FROM dbo.Orders AS o\n     WHERE o.CustomerId = @CustomerId\n     ORDER BY o.OrderDate DESC;\nEND;\nGO\n"
+    },
+    {
+      "name": "standardml",
+      "aliases": [],
+      "extensions": [
+        ".sml",
+        ".sig",
+        ".fun"
+      ],
+      "package": "github.com/xo/transit/grammars/standardml",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "(* A binary search tree with integer keys. *)\nsignature TREE =\nsig\n  type 'a tree\n  val empty : 'a tree\n  val insert : int * 'a * 'a tree -\u003e 'a tree\nend\n\nstructure Tree :\u003e TREE =\nstruct\n  datatype 'a tree = Leaf | Node of 'a tree * (int * 'a) * 'a tree\n\n  val empty = Leaf\n\n  fun insert (k, v, Leaf) = Node (Leaf, (k, v), Leaf)\n    | insert (k, v, Node (l, (k', v'), r)) =\n        if k \u003c k' then Node (insert (k, v, l), (k', v'), r)\n        else if k \u003e k' then Node (l, (k', v'), insert (k, v, r))\n        else Node (l, (k, v), r)\nend\n\nval names = foldl (fn ((k, v), t) =\u003e Tree.insert (k, v, t)) Tree.empty\n  [(3, \"three\"), (1, \"one\"), (~2, \"minus two\\n\")]\n"
     },
     {
       "name": "starlark",
@@ -2070,6 +2510,17 @@
       "sample": "\\documentclass{article}\n\\usepackage{amsmath}\n\n% The area of a shape.\n\\newcommand{\\area}[1]{A_{#1}}\n\n\\begin{document}\n\\section{Circles}\nA circle of radius $r$ has the area\n\\[\n  \\area{c} = \\pi r^2 .\n\\]\nFor $r = 1.5$, the area is about \\textbf{7.07}.\n\\end{document}\n"
     },
     {
+      "name": "textile",
+      "aliases": [],
+      "extensions": [
+        ".textile"
+      ],
+      "package": "github.com/xo/transit/grammars/textile",
+      "source": "https://github.com/xo/transit",
+      "group": "Markup and templates",
+      "sample": "h1. Release notes\n\np(intro). Version *1.4* is a _small_ release. See the \"home page\":https://example.com/files\nor the wiki page [[Install|how to install it]].\n\nh2(#changes). Changes\n\n* The command @files copy@ keeps the dates\n** This works on Linux(TM) and on macOS\n* The option -old- is gone, and +new+ replaces it\n\n|_. Command |_. Meaning |\n| copy | Copies a file |\n|\\2. Two more come in 1.5 |\n\nbc(ruby). files = Dir.glob(\"*.txt\")\nfiles.each { |f| puts f }\n\nbq. Test the copy before you delete the source.\n\n\u003cpre\u003e\u003ccode class=\"sh\"\u003e\nfiles copy --all /src /dst\n\u003c/code\u003e\u003c/pre\u003e\n\n!screenshot.png(The main window)!\n"
+    },
+    {
       "name": "thrift",
       "aliases": [],
       "extensions": [
@@ -2079,6 +2530,21 @@
       "source": "https://github.com/xo/transit",
       "group": "Data and configuration",
       "sample": "include \"shared.thrift\"\n\nnamespace go tutorial\n\n/** The operations of the calculator. */\nenum Operation {\n  ADD = 1,\n  SUBTRACT = 2,\n}\n\nstruct Work {\n  1: i32 num1 = 0,\n  2: required i32 num2,\n  3: Operation op,\n  4: optional string comment,\n}\n\nservice Calculator extends shared.SharedService {\n  void ping(),\n  i32 calculate(1: i32 logid, 2: Work w) throws (1: InvalidOperation ouch),\n  oneway void zip(),\n}\n"
+    },
+    {
+      "name": "tla",
+      "aliases": [
+        "tlaplus",
+        "tla+",
+        "pluscal"
+      ],
+      "extensions": [
+        ".tla"
+      ],
+      "package": "github.com/xo/transit/grammars/tla",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "---- MODULE Counter ----\nEXTENDS Naturals, TLC\nCONSTANT N\n\n(* --algorithm Count\nvariables total = 0;\nprocess Worker \\in 1..N\nbegin\n  Add:\n    await total \u003c N;\n    total := total + 1;\nend process;\nend algorithm; *)\n\nVARIABLE x\nvars == \u003c\u003cx\u003e\u003e\n\nInit == x = 0\nNext == /\\ x \u003c N\n        /\\ x' = x + 1  \\* the next value\nSpec == Init /\\ [][Next]_vars /\\ WF_vars(Next)\n\nTypeOK == x \\in 0..N\nTHEOREM Spec =\u003e []TypeOK\n====\n"
     },
     {
       "name": "toml",
@@ -2179,6 +2645,18 @@
       "sample": "module main\n\nimport os\n\n@[heap]\nstruct User {\n\tname string\n\tage  int\n}\n\n// greet returns a greeting for the user.\nfn (u User) greet() string {\n\treturn 'Hello, ${u.name}! You are ${u.age} years old.'\n}\n\nfn main() {\n\tusers := [User{'Ann', 31}, User{ name: 'Bob', age: 17 }]\n\tfor user in users.filter(it.age \u003e= 18) {\n\t\tprintln(user.greet())\n\t}\n\tprintln(os.read_file('notes.txt') or {\n\t\teprintln('error: ${err}')\n\t\texit(1)\n\t})\n}\n"
     },
     {
+      "name": "vala",
+      "aliases": [],
+      "extensions": [
+        ".vala",
+        ".vapi"
+      ],
+      "package": "github.com/xo/transit/grammars/vala",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "using Gtk;\n\n/** A window with a counter. */\npublic class Counter : Gtk.ApplicationWindow {\n    private int count = 0;\n\n    [CCode (notify = false)]\n    public string label { get; set; default = \"Clicks\"; }\n\n    public signal void changed (int count);\n\n    public Counter (Gtk.Application app) {\n        Object (application: app, title: \"Counter\");\n        var button = new Button.with_label (label);\n        button.clicked.connect (() =\u003e {\n            count++;\n            button.label = @\"$label: $(count)\";\n            changed (count);\n        });\n        this.child = button;\n    }\n}\n"
+    },
+    {
       "name": "vba",
       "aliases": [],
       "extensions": [
@@ -2205,6 +2683,32 @@
       "source": "https://github.com/xo/transit",
       "group": "Programming languages",
       "sample": "Imports System.Collections.Generic\n\n' A shape with an area.\nPublic Class Circle\n    Public Property Radius As Double\n\n    Public Sub New(radius As Double)\n        Me.Radius = radius\n    End Sub\n\n    Public Function Area() As Double\n        Return Math.PI * Radius ^ 2\n    End Function\nEnd Class\n\nModule Program\n    Sub Main()\n        Dim shapes As New List(Of Circle) From {New Circle(1.5), New Circle(2)}\n        Dim total = 0.0\n        For Each s In shapes\n            total += s.Area()\n        Next\n        Console.WriteLine($\"total: {total:F2}, count: {shapes.Count}\")\n    End Sub\nEnd Module\n"
+    },
+    {
+      "name": "vbscript",
+      "aliases": [],
+      "extensions": [
+        ".vbs",
+        ".vbscript"
+      ],
+      "package": "github.com/xo/transit/grammars/vbscript",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "Option Explicit\n\n' Lists the large files of a folder.\nConst MinSize = 1048576\nDim fso, folder, file, count\n\nSet fso = CreateObject(\"Scripting.FileSystemObject\")\nSet folder = fso.GetFolder(WScript.Arguments(0))\ncount = 0\n\nFor Each file In folder.Files\n    If file.Size \u003e= MinSize And Not IsHidden(file) Then\n        WScript.Echo file.Name \u0026 \": \" \u0026 FormatNumber(file.Size / 1024, 0) \u0026 \" KB\"\n        count = count + 1\n    End If\nNext\n\nMsgBox count \u0026 \" files\", vbInformation, \"Done\"\n\nFunction IsHidden(ByVal f)\n    IsHidden = (f.Attributes And 2) \u003c\u003e 0\nEnd Function\n"
+    },
+    {
+      "name": "velocity",
+      "aliases": [
+        "vm"
+      ],
+      "extensions": [
+        ".vm",
+        ".vtl"
+      ],
+      "package": "github.com/xo/transit/grammars/velocity",
+      "source": "https://github.com/xo/transit",
+      "group": "Markup and templates",
+      "sample": "#* The page of a list of products. *#\n#set ($title = \"Products of $!{shop.name}\")\n#macro (price $value $currency)\n  \u003cb\u003e$number.format(\"0.00\", $value) $currency\u003c/b\u003e\n#end\n#parse(\"header.vm\")\n\u003ch1 style=\"color: #336699\"\u003e$title\u003c/h1\u003e\n#if ($products \u0026\u0026 $products.size() \u003e 0)\n  \u003cul\u003e\n  #foreach ($p in $products)\n    ## The first product has its own class.\n    \u003cli#if ($foreach.first) class=\"first\"#end\u003e\n      \u003ca href=\"/p/${p.id}\"\u003e$esc.html($p.name)\u003c/a\u003e: #price($p.price \"EUR\")\n      #if ($p.tags[0] eq \"new\")(new)#{else}(#$foreach.count)#end\n    \u003c/li\u003e\n  #end\n  \u003c/ul\u003e\n#else\n  \u003cp\u003eThere are no products.\u003c/p\u003e\n#end\n#[[\u003cscript\u003e$(\"#list\").show();\u003c/script\u003e]]#\n"
     },
     {
       "name": "verilog",
@@ -2307,6 +2811,35 @@
       "source": "https://github.com/xo/transit",
       "group": "Programming languages",
       "sample": "struct Particle {\n    position: vec2f,\n    velocity: vec2f,\n}\n\nstruct Params {\n    delta: f32,\n}\n\n@group(0) @binding(0) var\u003cuniform\u003e params: Params;\n@group(0) @binding(1) var\u003cstorage, read_write\u003e particles: array\u003cParticle\u003e;\n\nconst SPEED_LIMIT = 2.5;\n\n// Moves each particle, and keeps it in the box from -1 to 1.\n@compute @workgroup_size(64)\nfn main(@builtin(global_invocation_id) id: vec3u) {\n    var p = particles[id.x];\n    p.velocity = clamp(p.velocity, vec2f(-SPEED_LIMIT), vec2f(SPEED_LIMIT));\n    p.position += p.velocity * params.delta;\n    if any(abs(p.position) \u003e vec2f(1.0)) {\n        p.velocity = -p.velocity;\n    }\n    particles[id.x] = p;\n}\n"
+    },
+    {
+      "name": "wikitext",
+      "aliases": [],
+      "extensions": [
+        ".wikitext",
+        ".mediawiki",
+        ".wiki"
+      ],
+      "package": "github.com/xo/transit/grammars/wikitext",
+      "source": "https://github.com/xo/transit",
+      "group": "Markup and templates",
+      "sample": "{{Infobox software\n| name     = Files\n| released = {{Start date|2024|5|1}}\n}}\n'''Files''' is a ''small'' program that copies [[Computer file|files]].\u003cref name=\"home\"\u003e[https://example.com/files The home page]\u003c/ref\u003e\n\n== Usage ==\n# Install the package.\n# Run the command \u003ccode\u003efiles copy\u003c/code\u003e.\n\n\u003csyntaxhighlight lang=\"bash\"\u003e\nfiles copy --all /src /dst\n\u003c/syntaxhighlight\u003e\n\n=== Options ===\n{| class=\"wikitable\"\n! Option !! Meaning\n|-\n| \u003cnowiki\u003e--all\u003c/nowiki\u003e || Copies each file\n|-\n| style=\"color: red\" | -f || Replaces a file\n|}\n\u003c!-- Add the other options. --\u003e\n[[Category:Software]]\n"
+    },
+    {
+      "name": "wolfram",
+      "aliases": [],
+      "extensions": [
+        ".wl",
+        ".wls",
+        ".wlt",
+        ".mt",
+        ".ma",
+        ".mathematica"
+      ],
+      "package": "github.com/xo/transit/grammars/wolfram",
+      "source": "https://github.com/xo/transit",
+      "group": "Programming languages",
+      "sample": "(* ::Package:: *)\n(* A small package for random walks. *)\nBeginPackage[\"Walk`\"]\n\nRandomWalk::usage = \"RandomWalk[n] gives a walk with n steps.\";\nRandomWalk::neg = \"The number of steps `1` is negative.\";\n\nBegin[\"`Private`\"]\n\nOptions[RandomWalk] = {\"Start\" -\u003e {0, 0}, \"Scale\" -\u003e 1.5};\n\nRandomWalk[n_Integer?NonNegative, OptionsPattern[]] := Module[{steps, angle},\n  angle = RandomReal[{0, 2 Pi}, n];\n  steps = OptionValue[\"Scale\"] {Cos[#], Sin[#]} \u0026 /@ angle;\n  FoldList[Plus, OptionValue[\"Start\"], steps]\n]\nRandomWalk[n_] /; n \u003c 0 := (Message[RandomWalk::neg, n]; $Failed)\n\nEnd[]\nEndPackage[]\n\nwalk = RandomWalk[100, \"Scale\" -\u003e 2];\nstats = \u003c|\"length\" -\u003e Length[walk], \"end\" -\u003e walk[[-1]]|\u003e;\nListLinePlot[walk, PlotStyle -\u003e Thick, AspectRatio -\u003e Automatic]\n"
     },
     {
       "name": "xml",

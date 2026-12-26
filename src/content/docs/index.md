@@ -1,6 +1,6 @@
 ---
 title: tree-sitter in pure Go, with no cgo
-description: transit is a pure Go port of tree-sitter. It parses code incrementally, runs queries, finds injections and highlights 157 languages. A program that imports it needs only the Go toolchain.
+description: transit is a pure Go port of tree-sitter. It parses code incrementally, runs queries, finds injections and highlights 197 languages. A program that imports it needs only the Go toolchain.
 hero:
   title: transit
   tagline: tree-sitter in pure Go
@@ -33,7 +33,7 @@ toolchain and nothing else.
   The parser, the tree, the tree cursor and the query engine are a port of the C
   runtime of upstream, file by file. The module imports only the Go standard
   library.
-- **157 languages as Go packages**\
+- **197 languages as Go packages**\
   Go, Rust, Python, TypeScript, C, HTML, JSON, many dialects of SQL and more. A
   program builds only the grammars that it imports. See
   [Languages](/guides/languages/).
